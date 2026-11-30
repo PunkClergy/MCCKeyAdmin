@@ -1,4 +1,26 @@
 export const titles = {
+	"userCenter/K7": {
+		"zhCn": "K7工具",
+		"enUs": "K7 Tool",
+		"msMy": "Alat K7",
+		"ptBr": "Ferramenta K7",
+		"taSg": "K7 கருவி",
+		"thTh": "เครื่องมือ K7",
+		"idId": "Alat K7",
+		"miNz": "Taputapu K7",
+		"esEs": "Herramienta K7",
+	},
+	"userCenter/userGuide": {
+		"zhCn": "使用指南",
+		"enUs": "User Guide",
+		"msMy": "Panduan Pengguna",
+		"ptBr": "Guia do Usuário",
+		"taSg": "பயனர் வழிகாட்டி",
+		"thTh": "คู่มือการใช้งาน",
+		"idId": "Panduan Pengguna",
+		"miNz": "Aratohu Kaiwhakamahi",
+		"esEs": "Guía del usuario",
+	},
 	"zoneCenter/rolePermission": {
 		"zhCn": "角色与权限",
 		"enUs": "Role Perms",

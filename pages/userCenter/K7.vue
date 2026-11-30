@@ -271,6 +271,7 @@
 	import {
 		tips
 	} from '@/utils/langtips.js'
+	import { titles } from '@/utils/langtitle.js'
 	import { getLang } from '@/utils/lang.js'
 	// const { byGet, byPost } = require('../../../utils/request/http')
 
@@ -319,6 +320,9 @@
 		},
 		onShow() {
 			this.lang = getLang()
+			uni.setNavigationBarTitle({
+				title: titles['userCenter/K7'][this.lang]
+			})
 		},
 		methods: {
 			toggleDemo() {

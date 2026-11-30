@@ -86,6 +86,7 @@
 		tips
 	} from '@/utils/langtips.js'
 	import { getLang } from '@/utils/lang.js'
+	import { titles } from '@/utils/langtitle.js'
 
 	const filter_sort = [{
 			value: 'asc',
@@ -170,6 +171,9 @@
 		},
 		onShow() {
 			this.lang = getLang()
+			uni.setNavigationBarTitle({
+				title: titles['userCenter/userGuide'][this.lang]
+			})
 			this.buildFilters()
 			this.initialQuickEntry()
 		},
