@@ -527,7 +527,7 @@
 			convertNode(node, depth) {
 				const res = {
 					id: node.id,
-					name: node.name,
+					name: node.multiName,
 					namezhCn: node.namezhCn,
 					nameenUs: node.nameenUs,
 					checked: !!node.checked,
