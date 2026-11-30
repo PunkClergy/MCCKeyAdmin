@@ -1,6 +1,7 @@
 <script>
 	import { tips } from '@/utils/langtips.js'
 	import { initLang } from '@/utils/lang.js'
+	import { installModalDefaults } from '@/utils/modal.js'
 	export default {
 
 		// 全局数据（替代原 data，UniApp 推荐用 globalData）
@@ -60,6 +61,8 @@
 		onLaunch(options) {
 			// 语言兜底：检测不到 / 非法 / 历史脏值一律回落英语 enUs，并纠正回写
 			const L = initLang()
+			// 确认框按钮文案统一走词库，避免系统默认的「确定 / 取消」
+			installModalDefaults()
 			// 1. 检查更新（仅微信小程序端生效，其他端自动忽略）
 
 			if (uni.canIUse('getUpdateManager')) {
