@@ -2,9 +2,9 @@
     "name" : "WiseLink Auto Global",
     "appid" : "__UNI__1B5BB05",
     "description" : "WiseLink Auto Global empowers car rental enterprises, auto financial risk control, shared mobility, online car-hailing and logistics fleets with core digital car key technology. We provide a complete integrated software and hardware solution covering self-driving rental, vehicle risk control, time-sharing travel and fleet management. It supports unmanned vehicle pick-up & return, remote vehicle control and real-time trajectory tracking. Custom cloud solutions for fuel monitoring, battery level detection and driving behavior analysis are also available. Proven and mature system serving over 500,000 users worldwide, helping global automotive businesses achieve digital, unmanned and intelligent operation.",
-    "versionName" : "1.3.5",
+    "versionName" : "1.4.0",
     "package" : "net.wiselink.auto",
-    "versionCode" : 261114,
+    "versionCode" : 261130,
     "transformPx" : false,
     "app-plus" : {
         /* 5+App特有相关 */
@@ -23,9 +23,7 @@
             "Bluetooth" : {},
             "Barcode" : {},
             "Camera" : {},
-            "FaceID" : {},
-            "FacialRecognitionVerify" : {},
-            "Fingerprint" : {},
+            /* Google Play 16KB 页面大小要求：实人认证/FaceID/Fingerprint 未适配（libaliyunaf.so、libfacedevice.so 为 4KB 对齐），且海外版无对应功能调用，故移除 */
             "Share" : {},
             "OAuth" : {},
             "VideoPlayer" : {}
@@ -42,7 +40,7 @@
                 ],
                 "targetSdkVersion" : 36,
                 "compileSdkVersion" : 36,
-                "minSdkVersion" : 23,
+                "minSdkVersion" : 24,
                 "package" : "net.wiselink.auto",
                 /* android打包配置 */
                 "permissions" : [
