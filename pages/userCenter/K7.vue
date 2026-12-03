@@ -336,6 +336,9 @@
 	// APN：给慢固件留 20s；补发只留 2 次，避免像开关锁那样 4 次补发把设备写哑
 	const APN_TIMEOUT = 20000;
 	const APN_REPEAT = 2;
+	// 寻车（B400 鸣笛）实测只有"先 B101 上电/解除"之后设备才执行，
+	// 开锁(B510 开门+上电)不解除这个状态。置 false 可关掉这条预处理。
+	const WARMUP_BEFORE_FINDCAR = true;
 
 	/**
 	 * 检测动作 → 蓝牙指令
@@ -945,6 +948,26 @@
 							this.appendTestLog('[BN] 03 发送帧 ' + line.slice(6));
 						}
 					});
+					// 寻车前先补一条 B101 上电：实测只有"先上电/解除"之后 B400 鸣笛才会被设备执行，
+					// 开锁(B510 开门+上电)不解除这个状态。想关掉预处理，把 WARMUP_BEFORE_FINDCAR 置 false。
+					if (WARMUP_BEFORE_FINDCAR && action.sendType === ble.SEND_TYPE.LOOK_FOR_CAR) {
+						this.appendTestLog('[BN] 04 寻车前自动上电（B101，解除断电/布防态）');
+						try {
+							const pre = await ble.sendOnce({
+								idc,
+								pwd: cipher,
+								type: ble.SEND_TYPE.RELEASECAR,
+								timeout: 8000,
+								repeat: 2
+							});
+							const preHex = typeof pre.resultCode === 'number' ?
+								'0x' + pre.resultCode.toString(16).toUpperCase().padStart(2, '0') : '--';
+							this.appendTestLog('[BN] 04 上电结果 resultCode=' + preHex);
+						} catch (e) {
+							this.appendTestLog('[BN] 04 上电失败：' + this.bleErrText(e) + '，继续发寻车');
+						}
+						await new Promise(r => setTimeout(r, 300));
+					}
 					const res = await ble.sendOnce({
 						idc,
 						pwd: cipher,
