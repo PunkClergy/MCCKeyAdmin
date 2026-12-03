@@ -328,7 +328,6 @@
 	import { titles } from '@/utils/langtitle.js'
 	import { getLang } from '@/utils/lang.js'
 	import ble from '@/utils/ble/ble-manager.js'
-	import { setHttpDebug } from '@/utils/request/http'
 	// const { byGet, byPost } = require('../../../utils/request/http')
 
 	const MAX_LOG_COUNT = 50;
@@ -439,43 +438,24 @@
 				title: titles['userCenter/K7'][this.lang]
 			})
 			ble.setStateListener(state => {
-				console.log('[K7] 蓝牙状态变化', state)
 				this.bleState = state
 			})
-			// 设备帧级日志（tx/rx 十六进制）直接打到控制台
-			ble.setLogListener(line => console.log('[BLE] ' + line))
-			ble.setLogEnabled(true)
-			console.log('[K7] onShow', {
-				lang: this.lang,
-				channel: this.channel,
-				isDeviceBound: this.isDeviceBound,
-				idc: this.checkForm.idc
-			})
-			// 本页调试期打开请求日志（含 URL / 入参 / statusCode / 响应体），离开页面自动关闭
-			setHttpDebug(true)
 		},
 		onUnload() {
-			console.log('[K7] onUnload：释放蓝牙连接、关闭日志开关')
 			ble.setStateListener(null)
-			ble.setLogListener(null)
-			ble.setLogEnabled(false)
 			ble.release()
-			setHttpDebug(false)
 		},
 		methods: {
 			toggleDemo() {
-				console.log('[K7] 点击 示例图 开关', { isShowDemo: this.isShowDemo })
 				this.isShowDemo = !this.isShowDemo
 			},
 			previewDemoImg(e) {
-				console.log('[K7] 点击 预览示例图')
 				const src = e.currentTarget.dataset.src;
 				uni.previewImage({
 					urls: [src]
 				})
 			},
 			previewUploadImg(e) {
-				console.log('[K7] 点击 预览已上传图')
 				const url = e.currentTarget.dataset.url;
 				uni.previewImage({
 					urls: [url],
@@ -483,7 +463,6 @@
 				})
 			},
 			deleteImage(e) {
-				console.log('[K7] 点击 删除图片', e.currentTarget.dataset)
 				const {
 					group,
 					index
@@ -500,7 +479,6 @@
 				})
 			},
 			updateImgReadyState() {
-				console.log('[K7] 重算必传图片是否齐全')
 				const {
 					imageGroups
 				} = this;
@@ -512,10 +490,8 @@
 					imageGroups.constantPower.length > 0 &&
 					imageGroups.emergencyArea.length > 0;
 				this.allRequiredImgReady = ready
-					console.log('[K7] 必传图片状态', { ready, groups: Object.keys(this.imageGroups).map(k => k + ':' + this.imageGroups[k].length) })
 			},
 			chooseGroupImage(e) {
-				console.log('[K7] 点击 选择图片', e.currentTarget.dataset)
 				const {
 					group,
 					max
@@ -546,7 +522,6 @@
 				})
 			},
 			async handleBatchUploadImages() {
-				console.log('[K7] 点击 批量上传图片', { sn: this.deviceInfo && this.deviceInfo.sn })
 				const {
 					imageGroups,
 					deviceInfo
@@ -648,7 +623,6 @@
 						success: (uploadRes) => {
 							try {
 								const data = JSON.parse(uploadRes.data);
-								console.log('[K7] 上传单张返回', { groupKey, code: data.code, msg: data.msg })
 							if (data.code === 1000) resolve();
 								else reject(data.msg || this.tips.UploadFailedRetry[this.lang]);
 							} catch (e) {
@@ -660,11 +634,9 @@
 				});
 			},
 			checkAllRequiredImages() {
-				console.log('[K7] 检查必传图片', { allRequiredImgReady: this.allRequiredImgReady })
 				return this.allRequiredImgReady;
 			},
 			checkCanSubmit() {
-				console.log('[K7] 重算提交可用性')
 				const {
 					networkTestStatus,
 					isDeviceBound,
@@ -683,13 +655,11 @@
 				this.isNetworkTestFinished = allTestFinish
 				const canSubmit = isDeviceBound && isImageUploaded && allTestFinish;
 				this.canSubmitFinalCheck = canSubmit
-					console.log('[K7] 提交可用性', { canSubmit, isDeviceBound: this.isDeviceBound, isImageUploaded: this.isImageUploaded, allTestFinish })
 				if (allTestFinish) {
 					this.appendTestLog('🎉 ' + this.tips.AllTestsComplete[this.lang]);
 				}
 			},
 			validateBeforeOperate() {
-				console.log('[K7] 前置校验开始')
 				const {
 					checkForm,
 					isDeviceBound
@@ -720,7 +690,6 @@
 				return true;
 			},
 			async handleDeviceBind() {
-				console.log('[K7] 点击 绑定设备', { idc: this.checkForm.idc, code: this.checkForm.code })
 				const CHECK_URL = 'https://k1sw.wiselink.net.cn/k7Api/isIdcCheck';
 				const BIND_URL = 'https://k1sw.wiselink.net.cn/k7Api/getBluetoothKey';
 
@@ -733,7 +702,6 @@
 
 				try {
 					const userInfo = uni.getStorageSync('userKey') || {};
-					console.log(userInfo,'0000')
 					const token = userInfo.token || '';
 					const {
 						idc,
@@ -763,7 +731,6 @@
 						});
 					});
 
-					console.log('[K7] idc 校验返回', checkRes && checkRes.data)
 					if (checkRes?.data?.code === 1000) {
 						uni.showModal({
 							title: this.tips.ResultTitle[this.lang],
@@ -779,7 +746,6 @@
 					});
 
 					const bindResult = await new Promise((resolve, reject) => {
-						console.log('[K7] 准备请求蓝牙密钥接口 getBluetoothKey')
 						uni.request({
 							url: BIND_URL,
 							method: 'GET',
@@ -795,11 +761,9 @@
 						});
 					});
 
-					console.log('[K7] 蓝牙密钥返回', bindResult)
 					if (bindResult.code === 1000) {
 						this.isDeviceBound = true
 						this.deviceInfo = bindResult.content || {}
-							console.log('[K7] 绑定成功 deviceInfo', this.deviceInfo, { blueKey: !!(this.deviceInfo && (this.deviceInfo.blueKey || this.deviceInfo.bluePwd || this.deviceInfo.pwd || this.deviceInfo.key || this.deviceInfo.bluetoothKey)) })
 						this.$nextTick(() => {
 							this.updateImgReadyState();
 							this.checkCanSubmit();
@@ -818,7 +782,6 @@
 						});
 					}
 				} catch (error) {
-					console.error('设备绑定全流程异常：', error);
 					uni.showModal({
 						title: this.tips.ResultTitle[this.lang],
 						content: this.tips.BindRequestError[this.lang],
@@ -833,11 +796,9 @@
 
 			// 切换检测通道
 			setChannel(e) {
-				console.log('[K7] 点击 切换检测通道', e.currentTarget.dataset)
 				const channel = e.currentTarget.dataset.channel;
 				if (!channel || channel === this.channel) return;
 				this.channel = channel;
-				console.log('[K7] 通道已切换为', this.channel)
 				if (channel === 'network') {
 					ble.release();
 					this.bleState = 'idle';
@@ -859,32 +820,21 @@
 			getBleCipher() {
 				const d = this.deviceInfo || {};
 				const fields = ['blueKey', 'bluePwd', 'pwd', 'key', 'bluetoothKey'];
-				let picked = '';
 				let raw = '';
 				for (let i = 0; i < fields.length; i++) {
 					const v = d[fields[i]];
 					if (v != null && v !== '') {
-						picked = fields[i];
 						raw = String(v);
 						break;
 					}
 				}
 				// 去掉引号/空白/0x 前缀，统一大写，避免后端带格式被误判
 				const cipher = raw.replace(/[\s"'`]/g, '').replace(/^0[xX]/, '').toUpperCase();
-				console.log('[K7] 蓝牙密文解析', {
-					field: picked || '(未取到)',
-					len: cipher.length,
-					bytes: cipher.length / 2,
-					isHex: /^[0-9A-F]+$/.test(cipher),
-					sample: cipher.slice(0, 8),
-					deviceInfoKeys: Object.keys(d)
-				})
 				return cipher;
 			},
 
 			// 统一入口：按当前通道分流
 			handleTest(e) {
-				console.log('[K7] 点击 检测按钮', { testType: e.currentTarget.dataset.type, channel: this.channel })
 				if (this.channel === 'bluetooth') {
 					this.runBleTest(e);
 					return;
@@ -917,20 +867,13 @@
 					});
 					if (res && res.code === 1000 && res.content) {
 						this.deviceInfo = Object.assign({}, this.deviceInfo, res.content);
-						console.log('[K7] 蓝牙密钥已刷新', {
-							blueKey: String(this.deviceInfo.blueKey || '').slice(0, 8)
-						})
-					} else {
-						console.log('[K7] 蓝牙密钥刷新未通过，沿用缓存', res && res.code)
 					}
 				} catch (e) {
 					// 刷新失败不影响主流程，继续用缓存里的密钥
-					console.warn('[K7] 蓝牙密钥刷新异常，沿用缓存', e && e.message)
 				}
 			},
 
 			async runBleTest(e) {
-				console.log('[K7] 蓝牙检测开始', { state: this.bleState, idc: this.getBleIdc() })
 				if (!this.validateBeforeOperate()) return;
 				const testType = e.currentTarget.dataset.type;
 				const action = BLE_ACTION_MAP[testType];
@@ -952,18 +895,15 @@
 				});
 
 				try {
-					console.log('[K7] 蓝牙下发指令', { sendType: action.sendType, hasCipher: !!cipher, testType })
 					const res = await ble.sendOnce({
 						idc,
 						pwd: cipher,
 						type: action.sendType
 					});
-					console.log('[K7] 蓝牙回包', res)
 					const success = res.resultCode === 0;
 					this.setTestStatus(action.command, success ? 'success' : 'fail');
 					this.appendTestLog((success ? '✅ ' : '❌ ') + tag + ' ' + this.bleResultText(res));
 				} catch (err) {
-					console.error('[K7] 蓝牙检测异常', err)
 					this.setTestStatus(action.command, 'fail');
 					this.appendTestLog('❌ ' + tag + ' ' + this.bleErrText(err));
 					uni.showModal({
@@ -1008,12 +948,10 @@
 			/* ================= APN 配置（蓝牙 debugType 0x05） ================= */
 
 			toggleApn() {
-				console.log('[K7] 点击 APN 面板开关', { apnPanel: this.apnPanel })
 				this.apnPanel = !this.apnPanel;
 			},
 
 			async handleSetApn() {
-				console.log('[K7] 点击 保存 APN', { idc: this.getBleIdc(), apn: this.apnForm.apn, userLen: (this.apnForm.user || '').length, passLen: (this.apnForm.pass || '').length })
 				if (this.apnSaving) return;
 				if (!this.validateBeforeOperate()) return;
 				const apn = (this.apnForm.apn || '').trim();
@@ -1038,7 +976,6 @@
 				this.appendTestLog('🔵 ' + tag + ' ' + tips.ApnConfigLabel[this.lang] + ' ' + apn);
 
 				try {
-					console.log('[K7] APN 下发', { idc, apn, user, pass })
 					const res = await ble.sendApn({
 						idc,
 						apn,
@@ -1046,7 +983,6 @@
 						pass,
 						once: true
 					});
-					console.log('[K7] APN 回包', res)
 					const done = !!(res && res.result && res.result.DebugRes === 1);
 					this.appendTestLog((done ? '✅ ' : '❌ ') + tag + ' ' + (done ? tips.ApnSuccess[this.lang] : tips.ApnFail[this.lang]));
 					uni.hideLoading();
@@ -1073,7 +1009,6 @@
 			},
 
 			handleNetworkTest(e) {
-				console.log('[K7] 网络检测开始', { testType: e.currentTarget.dataset.type, isDeviceBound: this.isDeviceBound, sn: this.deviceInfo && this.deviceInfo.sn })
 				if (!this.validateBeforeOperate()) return;
 				const testType = e.currentTarget.dataset.type;
 				const commandMap = {
@@ -1088,7 +1023,6 @@
 				this.executeNetworkTestAction(command, testType);
 			},
 			async executeNetworkTestAction(command, testType) {
-				console.log('[K7] 网络检测执行', { command, testType })
 				const {
 					deviceInfo,
 					checkForm,
@@ -1109,13 +1043,6 @@
 					code: deviceInfo.code,
 					_timestamp: Date.now()
 				};
-				console.log('[K7][NET] 下发指令', {
-					action: actionName,
-					testType,
-					command,
-					url: reqUrl,
-					payload: reqData
-				});
 
 				uni.showLoading({
 					title: this.tips.ExecutingCommand[this.lang]
@@ -1124,22 +1051,15 @@
 				try {
 					// 注意：http 层 resolve 的是响应体本身（res.data），不是 { data, statusCode } 包装
 					const body = await u_operation(reqData);
-					console.log('[K7][NET] 接口返回', body);
 					const resData = body || {};
 					if (resData.code === 1000) {
 						this.setTestStatus(command, 'success');
 						this.appendTestLog('✅ ' + this.tips.LogNetworkTag[this.lang] + ' ' + this.tips.ActionSuccessLog[this.lang].replace('{action}', actionName));
 					} else {
-						console.warn('[K7][NET] 判定失败', {
-							code: resData.code,
-							msg: resData.msg,
-							content: resData.content
-						});
 						this.setTestStatus(command, 'fail');
 						this.appendTestLog('❌ ' + this.tips.LogNetworkTag[this.lang] + ' ' + this.tips.ActionFailLog[this.lang].replace('{action}', actionName).replace('{reason}', resData.msg || this.tips.UnknownReason[this.lang]));
 					}
 				} catch (err) {
-					console.error('[K7][NET] 请求异常', err);
 					this.setTestStatus(command, 'fail');
 					this.appendTestLog('❌ ' + this.tips.LogNetworkTag[this.lang] + ' ' + this.tips.ActionFailLog[this.lang].replace('{action}', actionName).replace('{reason}', (err && (err.msg || err.errMsg)) || this.tips.UnknownReason[this.lang]));
 				} finally {
@@ -1147,7 +1067,6 @@
 				}
 			},
 			setTestStatus(command, status) {
-				console.log('[K7] 更新检测状态', { command, status })
 				const statusKeyMap = {
 					3: 'lockStatus',
 					1: 'unlockStatus',
@@ -1162,7 +1081,6 @@
 				}
 			},
 			async handleSubmitFinalCheck() {
-				console.log('[K7] 点击 提交检测结果', { idc: this.checkForm.idc, canSubmit: this.canSubmitFinalCheck })
 				const {
 					checkForm
 				} = this;
@@ -1194,7 +1112,6 @@
 						});
 					});
 					const resData = res?.data || {};
-					console.log('[K7] 提交检测结果返回', resData)
 					if (resData.code === 1000) {
 						uni.showModal({
 							title: this.tips.SubmitSuccessTitle[this.lang],
@@ -1214,7 +1131,6 @@
 						this.appendTestLog('❌ ' + this.tips.SubmitFailedToast[this.lang] + '：' + (resData.msg || this.tips.UnknownError[this.lang]));
 					}
 				} catch (err) {
-					console.error('提交检测结果失败：', err);
 					uni.showToast({
 						title: this.tips.RequestExceptionRetry[this.lang],
 						icon: 'none'
@@ -1243,7 +1159,6 @@
 				return map[command] || command;
 			},
 			appendTestLog(content) {
-				console.log('[K7][LOG] ' + content)
 				const time = new Date().toLocaleTimeString();
 				let logList = [`[${time}] ${content}`, ...this.testLogList];
 				if (logList.length > MAX_LOG_COUNT) {
