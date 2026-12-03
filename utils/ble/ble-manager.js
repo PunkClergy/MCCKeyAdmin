@@ -49,7 +49,6 @@ const SEND_TYPE = {
 	CATCHCAR: 11,
 	READ_VIN: 12,
 	READ_OIL: 13,
-	DEBUG: 14,
 	OPEN_TRUNK: 15,
 	UP_WND: 16,
 	DOWN_WND: 17,
@@ -62,7 +61,7 @@ const SEND_TYPE = {
 /** 每种指令期望的回包 controlType（0 表示不校验） */
 const EXPECT_TYPE = {
 	1: 4, 2: 4, 3: 4, 4: 4, 5: 4, 10: 4, 11: 4, 15: 4, 16: 4, 17: 4,
-	6: 1, 7: 2, 8: 3, 12: 5, 13: 6, 14: 7, 18: 8, 19: 9, 20: 10, 21: 11
+	6: 1, 7: 2, 8: 3, 12: 5, 13: 6, 18: 8, 19: 9, 20: 10, 21: 11
 }
 
 /** 连接状态 */
@@ -968,7 +967,6 @@ function buildCommand(sendType, pwd) {
 		case SEND_TYPE.READ_CAR_MAIN: return cmds.getDeviceCarMAIN()
 		case SEND_TYPE.READ_DEV_MAIN: return cmds.getDeviceDevMAIN()
 		case SEND_TYPE.READ_DEV_SPINFO: return cmds.getDeviceDevSPINFO()
-		case SEND_TYPE.DEBUG: return cmds.getDEBUGDataCmd()
 		default: throw bleError(ERR.SEND_FAILED, {
 			reason: 'unknown sendType ' + sendType
 		})
@@ -1025,7 +1023,6 @@ function failPending(err) {
  * @param {Number} opt.type SEND_TYPE 里的值
  * @param {Number} [opt.timeout] 整体等应答时间
  * @param {Number} [opt.repeat] 同一帧最多发几次（默认 4）
- * @param {String} [opt.hex] 预组帧（APN 等带参指令），此时 type 只用来取期望回包类型
  * @returns {Promise<{controlType:Number,resultCode:Number,resultKey:String,result:*,serial:Number}>}
  */
 async function send(opt) {
@@ -1047,21 +1044,16 @@ async function send(opt) {
 	let hex
 	if (expectType === 4 && !pwd) throw bleError(ERR.NO_CIPHER)
 	// 先组包一次，拿到流水号；重试时复用同一帧（保持流水号一致，设备按流水号去重）
-	// opt.hex 用于带参数的自定义帧（如 APN 修改），此时 type 只用来取期望回包类型
-	if (opt.hex) {
-		hex = opt.hex
-	} else {
-		try {
-			hex = buildCommand(type, pwd)
-		} catch (e) {
-			// 组包失败（典型是 blueKey 不是 16/32 位十六进制）统一成可识别的错误码
-			if (e && e.code === 'INVALID_CIPHER') {
-				throw bleError(ERR.INVALID_CIPHER, e.extra)
-			}
-			throw bleError(ERR.SEND_FAILED, {
-				reason: String((e && e.message) || e)
-			})
+	try {
+		hex = buildCommand(type, pwd)
+	} catch (e) {
+		// 组包失败（典型是 blueKey 不是 16/32 位十六进制）统一成可识别的错误码
+		if (e && e.code === 'INVALID_CIPHER') {
+			throw bleError(ERR.INVALID_CIPHER, e.extra)
 		}
+		throw bleError(ERR.SEND_FAILED, {
+			reason: String((e && e.message) || e)
+		})
 	}
 	const serial = cmds.getLastSerialNum()
 
@@ -1206,24 +1198,6 @@ async function linkProbe() {
 		log('link probe fail', String((e && e.message) || e))
 		return false
 	}
-}
-
-/**
- * 修改设备 APN（debugType 0x05）
- *
- * @param {Object} opt {idc, apn, user, pass, once}
- * @returns {Promise<{result:{DebugType:Number,DebugRes:Number}}>} DebugRes 1=成功
- */
-function sendApn(opt) {
-	const o = opt || {}
-	const content = [o.apn == null ? '' : o.apn, o.user == null ? '' : o.user, o.pass == null ? '' : o.pass].join(',')
-	const req = {
-		idc: o.idc,
-		type: SEND_TYPE.DEBUG,
-		hex: cmds.getApnDebugCmd(content),
-		timeout: o.timeout
-	}
-	return o.once ? sendOnce(req) : send(req)
 }
 
 /**
@@ -1398,7 +1372,6 @@ export default {
 	send,
 	sendOnce,
 	probeOnce,
-	sendApn,
 	connect,
 	release,
 	shutdown,
@@ -1419,7 +1392,6 @@ export {
 	send,
 	sendOnce,
 	probeOnce,
-	sendApn,
 	connect,
 	release,
 	shutdown,

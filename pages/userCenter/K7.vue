@@ -213,38 +213,6 @@
 						<text class="channel-hint">{{tips.BleHint[lang]}}</text>
 						<text class="channel-hint channel-hint--sub">{{tips.BleOnceHint[lang]}}</text>
 					</view>
-					<!-- APN 配置（仅蓝牙通道，设备 debugType 0x05） -->
-					<view class="apn-panel" v-if="channel === 'bluetooth'">
-						<view class="apn-row click-effect" @tap="toggleApn">
-							<text class="apn-label">{{tips.ApnConfigLabel[lang]}}</text>
-							<text :class="['apn-arrow', apnPanel ? 'apn-arrow--up' : '']">›</text>
-						</view>
-						<view class="apn-body" v-if="apnPanel">
-							<view class="apn-field">
-								<text class="apn-field__label">{{tips.ApnFieldApn[lang]}}</text>
-								<input class="apn-field__input" v-model="apnForm.apn" maxlength="30"
-									:placeholder="tips.ApnFieldApn[lang]" placeholder-class="apn-ph" />
-							</view>
-							<view class="apn-field">
-								<text class="apn-field__label">{{tips.ApnFieldUser[lang]}}</text>
-								<input class="apn-field__input" v-model="apnForm.user" maxlength="20"
-									:placeholder="tips.ApnFieldUser[lang]" placeholder-class="apn-ph" />
-							</view>
-							<view class="apn-field">
-								<text class="apn-field__label">{{tips.ApnFieldPwd[lang]}}</text>
-								<input class="apn-field__input" v-model="apnForm.pass" maxlength="20"
-									:placeholder="tips.ApnFieldPwd[lang]" placeholder-class="apn-ph" />
-							</view>
-							<view class="apn-actions">
-								<view class="channel-btn channel-btn--ghost click-effect" @tap="toggleApn">
-									<text class="channel-btn__text channel-btn__text--ghost">{{tips.Cancel[lang]}}</text>
-								</view>
-								<view class="channel-btn click-effect" @tap="handleSetApn">
-									<text class="channel-btn__text">{{tips.Save[lang]}}</text>
-								</view>
-							</view>
-						</view>
-					</view>
 				</view>
 
 				<!-- ===== 网络检测 ===== -->
@@ -401,15 +369,7 @@
 				isSubmitting: false,
 				// 检测通道：network 走后台接口，bluetooth 走手机直连设备
 				channel: 'network',
-				bleState: 'idle',
-				// APN 配置（debugType 0x05）
-				apnPanel: false,
-				apnSaving: false,
-				apnForm: {
-					apn: '',
-					user: '',
-					pass: ''
-				}
+				bleState: 'idle'
 			}
 		},
 		computed: {
@@ -945,69 +905,6 @@
 				return text;
 			},
 
-			/* ================= APN 配置（蓝牙 debugType 0x05） ================= */
-
-			toggleApn() {
-				this.apnPanel = !this.apnPanel;
-			},
-
-			async handleSetApn() {
-				if (this.apnSaving) return;
-				if (!this.validateBeforeOperate()) return;
-				const apn = (this.apnForm.apn || '').trim();
-				if (!apn) {
-					uni.showToast({
-						title: tips.ApnRequired[this.lang],
-						icon: 'none'
-					});
-					return;
-				}
-				const idc = this.getBleIdc();
-				if (!idc) return;
-				const user = (this.apnForm.user || '').trim();
-				const pass = (this.apnForm.pass || '').trim();
-				const tag = tips.LogBleTag[this.lang];
-
-				this.apnSaving = true;
-				uni.showLoading({
-					title: tips.ExecutingCommand[this.lang],
-					mask: true
-				});
-				this.appendTestLog('🔵 ' + tag + ' ' + tips.ApnConfigLabel[this.lang] + ' ' + apn);
-
-				try {
-					const res = await ble.sendApn({
-						idc,
-						apn,
-						user,
-						pass,
-						once: true
-					});
-					const done = !!(res && res.result && res.result.DebugRes === 1);
-					this.appendTestLog((done ? '✅ ' : '❌ ') + tag + ' ' + (done ? tips.ApnSuccess[this.lang] : tips.ApnFail[this.lang]));
-					uni.hideLoading();
-					uni.showToast({
-						title: done ? tips.ApnSuccess[this.lang] : tips.ApnFail[this.lang],
-						icon: 'none'
-					});
-					if (done) {
-						this.apnPanel = false;
-					}
-				} catch (err) {
-					const msg = this.bleErrText(err);
-					this.appendTestLog('❌ ' + tag + ' ' + msg);
-					uni.hideLoading();
-					uni.showModal({
-						title: tips.ResultTitle[this.lang],
-						content: msg,
-						showCancel: false
-					});
-				} finally {
-					uni.hideLoading();
-					this.apnSaving = false;
-				}
-			},
-
 			handleNetworkTest(e) {
 				if (!this.validateBeforeOperate()) return;
 				const testType = e.currentTarget.dataset.type;
@@ -1495,79 +1392,6 @@
 
 	.channel-btn__text--ghost {
 		color: #6b7280;
-	}
-
-	/* APN 配置 */
-	.apn-panel {
-		margin-top: 18rpx;
-		padding-top: 14rpx;
-		border-top: 1rpx solid #eef1f5;
-	}
-
-	.apn-row {
-		display: flex;
-		flex-direction: row;
-		align-items: center;
-		justify-content: space-between;
-		height: 56rpx;
-	}
-
-	.apn-label {
-		font-size: 24rpx;
-		color: #6b7280;
-	}
-
-	.apn-arrow {
-		font-size: 30rpx;
-		color: #b8bfcc;
-		transform: rotate(90deg);
-		transition: transform 0.2s;
-	}
-
-	.apn-arrow--up {
-		transform: rotate(-90deg);
-	}
-
-	.apn-body {
-		padding-top: 6rpx;
-	}
-
-	.apn-field {
-		display: flex;
-		flex-direction: row;
-		align-items: center;
-		height: 80rpx;
-		margin-bottom: 12rpx;
-		padding: 0 20rpx;
-		background-color: #f7f9fc;
-		border-radius: 12rpx;
-	}
-
-	.apn-field__label {
-		width: 150rpx;
-		font-size: 24rpx;
-		color: #9099a6;
-	}
-
-	.apn-field__input {
-		flex: 1;
-		font-size: 26rpx;
-		color: #1a1a1a;
-	}
-
-	.apn-ph {
-		color: #c3c9d4;
-	}
-
-	.apn-actions {
-		display: flex;
-		flex-direction: row;
-		justify-content: flex-end;
-		margin-top: 6rpx;
-	}
-
-	.apn-actions .channel-btn {
-		margin-left: 16rpx;
 	}
 
 	/* 网络检测 */

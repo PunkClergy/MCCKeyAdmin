@@ -187,73 +187,6 @@ function getNormalCmd(obdSerialNum) {
 	return pack(content)
 }
 
-/*---------------------------------------------------------------*/
-/*-------------------------Debug 指令----------------------------*/
-/*---------------------------------------------------------------*/
-
-let debugType = null
-let debugLen = null
-let debugPara = null
-
-function setDebugType(v) {
-	debugType = utils.shortToSingleBytes(v, true)
-}
-
-function setDebugLen(v) {
-	debugLen = utils.shortToSingleBytes(v, true)
-}
-
-function setDebugPara(v) {
-	if (debugType == null) return
-	if (debugType == 0x00) debugPara = utils.shortToSingleBytes(0, true)
-	else if (debugType == 0x01) debugPara = utils.stringToBytes(v + '0', true)
-	else if (debugType == 0x02) debugPara = utils.shortToSingleBytes(v, true)
-	else if (debugType == 0x03) debugPara = utils.shortToSingleBytes(v, true)
-	else if (debugType == 0x04) debugPara = utils.stringToBytes(v + '0', true)
-	else if (debugType == 0x05) debugPara = utils.stringToBytes(v + '', true)
-	else if (debugType == 0xa0) debugPara = utils.hexStringToArray(v)
-	else if (debugType == 0xa1) debugPara = utils.shortToSingleBytes(v, true)
-	else if (debugType == 0xf0) debugPara = v
-}
-
-function getDEBUGDataCmd() {
-	const serial = nextSerialBytes()
-	const time = utils.intToBytes(Math.floor(Date.now() / 1000), true)
-	const content = serial
-		.concat([0x09, 0x99])
-		.concat(debugType || [])
-		.concat(debugLen || [])
-		.concat(debugPara || [])
-		.concat(time)
-	return pack(content)
-}
-
-/**
- * APN 修改指令（debugType = 0x05）
- *
- * 报文：流水号(2) + 0999 + 05 + 参数长度(1) + "apn,user,pass" + 时间戳(4)
- * 设备端按「第一段=APN、第二段=用户名、第三段=密码」解析，回包 099A 的
- * DebugType=0x05 / DebugRes=1 表示成功。
- *
- * 与 Ride 端 btnBleChangeAPN 等价，只是把类型/长度/参数一次性组好，
- * 不再依赖三次 setDebugXxx 的全局态（少一个写错顺序的机会）。
- *
- * @param {String} content 形如 "apn,user,pass"
- * @returns {String} 完整帧（大写 hex）
- */
-function getApnDebugCmd(content) {
-	const para = utils.stringToBytes(String(content == null ? '' : content))
-	const serial = nextSerialBytes()
-	const time = utils.intToBytes(Math.floor(Date.now() / 1000), true)
-	const body = serial
-		.concat([0x09, 0x99])
-		.concat([0x05])
-		.concat([para.length & 0xff])
-		.concat(para)
-		.concat(time)
-	return pack(body)
-}
-
 export default {
 	getDeviceControlCmd,
 	getDeviceStateCmd,
@@ -266,11 +199,6 @@ export default {
 	getDeviceDevSPINFO,
 	getGPSDataCmd,
 	getNormalCmd,
-	setDebugType,
-	setDebugLen,
-	setDebugPara,
-	getDEBUGDataCmd,
-	getApnDebugCmd,
 	getLastSerialNum
 }
 
@@ -286,10 +214,5 @@ export {
 	getDeviceDevSPINFO,
 	getGPSDataCmd,
 	getNormalCmd,
-	setDebugType,
-	setDebugLen,
-	setDebugPara,
-	getDEBUGDataCmd,
-	getApnDebugCmd,
 	getLastSerialNum
 }

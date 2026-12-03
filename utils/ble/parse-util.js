@@ -174,9 +174,6 @@ function dispatcherState(cmd, data, hex, serialShort, lastControlCmd, DEFAULT_CO
 		case 0x020B: // 油量
 			callback(parseResult(6, serialShort, parseZisOIL(hex), true))
 			return
-		case 0x099A: // debug
-			callback(parseResult(7, serialShort, parseZisDebug(hex), true))
-			return
 		case 0x021B: // 胎压
 			callback(parseResult(8, serialShort, parseZisTIRE(hex), true))
 			return
@@ -541,36 +538,6 @@ function parseZisDevSPINFO(data) {
 	return bean
 }
 
-/** Debug 回包（DebugType 返回 0/1/2/3/4/0xA0/0xA1/0xF0 与结果码，文案由页面本地化） */
-function parseZisDebug(data) {
-	const bytes = utils.hexStringToArray(data)
-	const bean = {}
-	let n = 8
-	bean.DebugType = bytes[n]
-	const head = bytes[n + 1]
-	if (bean.DebugType === 0x02 && (head & 0xf0) === 0xf0) {
-		bean.DebugRes = head & 0x0f
-		return bean
-	}
-	bean.DebugRes = head === 0x01 ? 1 : 0
-	if (bean.DebugType === 0xf0 && head === 0x01) {
-		n += 2
-		bean.DebugRLen = bytes[n]
-		n++
-		const tmpRID = utils.bytesToInt(bytes[n], bytes[n + 1], bytes[n + 2], bytes[n + 3])
-		bean.DebugRID = utils.buf2hex(utils.intToBytes(tmpRID, true)).toUpperCase()
-		n += 4
-		const tmpRData = []
-		for (let i = 0; i < bean.DebugRLen; i++) {
-			tmpRData.push(bytes[n])
-			n++
-		}
-		bean.DebugRData = utils.buf2hex(tmpRData).toUpperCase()
-		bean.DebugRDataArray = tmpRData
-	}
-	return bean
-}
-
 /** 车辆状态原始数据 */
 function parseZisCarStatus(data) {
 	const bytes = utils.hexStringToArray(data)
@@ -680,7 +647,6 @@ export default {
 	parseZisCarMAIN,
 	parseZisDevMAIN,
 	parseZisDevSPINFO,
-	parseZisDebug,
 	parseControlResult,
 	getControlResultKey,
 	CONTROL_RESULT
@@ -700,7 +666,6 @@ export {
 	parseZisCarMAIN,
 	parseZisDevMAIN,
 	parseZisDevSPINFO,
-	parseZisDebug,
 	parseControlResult,
 	getControlResultKey,
 	CONTROL_RESULT
