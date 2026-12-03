@@ -52,13 +52,14 @@
                     "<uses-feature android:name=\"android.hardware.camera\" android:required=\"false\"/>",
                     "<uses-feature android:name=\"android.hardware.camera.autofocus\" android:required=\"false\"/>",
                     "<uses-permission android:name=\"android.permission.ACCESS_COARSE_LOCATION\"/>",
+                    /* Android 10/11 搜索 BLE 必须有精确定位，否则扫描结果为空；12+ 由 BLUETOOTH_SCAN 顶替，故限定 maxSdkVersion=30 */
+                    "<uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" android:maxSdkVersion=\"30\"/>",
                     "<uses-permission android:name=\"android.permission.BLUETOOTH\" android:maxSdkVersion=\"30\"/>",
                     "<uses-permission android:name=\"android.permission.BLUETOOTH_ADMIN\" android:maxSdkVersion=\"30\"/>",
                     "<uses-permission android:name=\"android.permission.BLUETOOTH_SCAN\" android:usesPermissionFlags=\"neverForLocation\"/>",
                     "<uses-permission android:name=\"android.permission.BLUETOOTH_CONNECT\"/>"
                 ],
                 "excludePermissions" : [
-                    "<uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\"/>",
                     "<uses-permission android:name=\"android.permission.ACCESS_BACKGROUND_LOCATION\"/>",
                     /* Google Play 政策：目标 API 33+ 不得请求媒体库宽泛权限，请改用系统照片选择器 */
                     "<uses-permission android:name=\"android.permission.READ_MEDIA_IMAGES\"/>",

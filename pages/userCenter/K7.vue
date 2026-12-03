@@ -193,16 +193,70 @@
 
 				<view class="section-divider"></view>
 
+				<!-- ===== 检测通道 ===== -->
+				<view class="channel-card">
+					<view class="channel-head">
+						<text class="channel-label">{{tips.TestChannel[lang]}}</text>
+						<text :class="['channel-state', bleStateClass]">{{bleStateText}}</text>
+					</view>
+					<view class="channel-switch">
+						<view :class="['channel-item', channel === 'network' ? 'channel-item--active' : '']"
+							@tap="setChannel" data-channel="network">
+							<text class="channel-item__text">{{tips.ChannelNetwork[lang]}}</text>
+						</view>
+						<view :class="['channel-item', channel === 'bluetooth' ? 'channel-item--active' : '']"
+							@tap="setChannel" data-channel="bluetooth">
+							<text class="channel-item__text">{{tips.ChannelBluetooth[lang]}}</text>
+						</view>
+					</view>
+					<view class="channel-foot" v-if="channel === 'bluetooth'">
+						<text class="channel-hint">{{tips.BleHint[lang]}}</text>
+						<text class="channel-hint channel-hint--sub">{{tips.BleOnceHint[lang]}}</text>
+					</view>
+					<!-- APN 配置（仅蓝牙通道，设备 debugType 0x05） -->
+					<view class="apn-panel" v-if="channel === 'bluetooth'">
+						<view class="apn-row click-effect" @tap="toggleApn">
+							<text class="apn-label">{{tips.ApnConfigLabel[lang]}}</text>
+							<text :class="['apn-arrow', apnPanel ? 'apn-arrow--up' : '']">›</text>
+						</view>
+						<view class="apn-body" v-if="apnPanel">
+							<view class="apn-field">
+								<text class="apn-field__label">{{tips.ApnFieldApn[lang]}}</text>
+								<input class="apn-field__input" v-model="apnForm.apn" maxlength="30"
+									:placeholder="tips.ApnFieldApn[lang]" placeholder-class="apn-ph" />
+							</view>
+							<view class="apn-field">
+								<text class="apn-field__label">{{tips.ApnFieldUser[lang]}}</text>
+								<input class="apn-field__input" v-model="apnForm.user" maxlength="20"
+									:placeholder="tips.ApnFieldUser[lang]" placeholder-class="apn-ph" />
+							</view>
+							<view class="apn-field">
+								<text class="apn-field__label">{{tips.ApnFieldPwd[lang]}}</text>
+								<input class="apn-field__input" v-model="apnForm.pass" maxlength="20"
+									:placeholder="tips.ApnFieldPwd[lang]" placeholder-class="apn-ph" />
+							</view>
+							<view class="apn-actions">
+								<view class="channel-btn channel-btn--ghost click-effect" @tap="toggleApn">
+									<text class="channel-btn__text channel-btn__text--ghost">{{tips.Cancel[lang]}}</text>
+								</view>
+								<view class="channel-btn click-effect" @tap="handleSetApn">
+									<text class="channel-btn__text">{{tips.Save[lang]}}</text>
+								</view>
+							</view>
+						</view>
+					</view>
+				</view>
+
 				<!-- ===== 网络检测 ===== -->
 				<view class="network-check-section">
 					<view class="section-title"><text
-							:class="['title-text', isNetworkTestFinished ? 'finished' : '']">{{tips.NetworkModeCheck[lang]}}</text></view>
+							:class="['title-text', isNetworkTestFinished ? 'finished' : '']">{{testSectionTitle}}</text></view>
 					<view class="network-test-container"
 						:style="{pointerEvents: isNetworkTestFinished ? 'none' : 'auto'}">
 						<view class="test-header"><text>{{tips.NetworkModeActions[lang]}}</text><text class="finish-tip"
 								v-if="isNetworkTestFinished">✅ {{tips.CompletedBadge[lang]}}</text></view>
 						<view class="test-btn-group">
-							<view class="test-btn-item click-effect" @tap="handleNetworkTest" data-type="lock">
+							<view class="test-btn-item click-effect" @tap="handleTest" data-type="lock">
 								<text>{{tips.UnlockCmd[lang]}}</text>
 								<text :class="['test-status', networkTestStatus.lockStatus]">
 									<text v-if="networkTestStatus.lockStatus ==='success'">{{tips.TestSuccess[lang]}}</text>
@@ -210,7 +264,7 @@
 									<text v-if="networkTestStatus.lockStatus ==='fail'">{{tips.TestFailed[lang]}}</text>
 								</text>
 							</view>
-							<view class="test-btn-item click-effect" @tap="handleNetworkTest" data-type="unlock">
+							<view class="test-btn-item click-effect" @tap="handleTest" data-type="unlock">
 								<text>{{tips.LockCmd[lang]}}</text>
 								<text :class="['test-status', networkTestStatus.unlockStatus]">
 									<text v-if="networkTestStatus.unlockStatus ==='success'">{{tips.TestSuccess[lang]}}</text>
@@ -218,7 +272,7 @@
 									<text v-if="networkTestStatus.unlockStatus ==='fail'">{{tips.TestFailed[lang]}}</text>
 								</text>
 							</view>
-							<view class="test-btn-item click-effect" @tap="handleNetworkTest" data-type="findCar">
+							<view class="test-btn-item click-effect" @tap="handleTest" data-type="findCar">
 								<text>{{tips.FindCarCmd[lang]}}</text>
 								<text :class="['test-status', networkTestStatus.findCarStatus]">
 									<text v-if="networkTestStatus.findCarStatus ==='success'">{{tips.TestSuccess[lang]}}</text>
@@ -226,7 +280,7 @@
 									<text v-if="networkTestStatus.findCarStatus ==='fail'">{{tips.TestFailed[lang]}}</text>
 								</text>
 							</view>
-							<view class="test-btn-item click-effect" @tap="handleNetworkTest" data-type="risk">
+							<view class="test-btn-item click-effect" @tap="handleTest" data-type="risk">
 								<text>{{tips.RiskBlockCmd[lang]}}</text>
 								<text :class="['test-status', networkTestStatus.riskStatus]">
 									<text v-if="networkTestStatus.riskStatus ==='success'">{{tips.TestSuccess[lang]}}</text>
@@ -234,7 +288,7 @@
 									<text v-if="networkTestStatus.riskStatus ==='fail'">{{tips.TestFailed[lang]}}</text>
 								</text>
 							</view>
-							<view class="test-btn-item click-effect" @tap="handleNetworkTest" data-type="cancelRisk">
+							<view class="test-btn-item click-effect" @tap="handleTest" data-type="cancelRisk">
 								<text>{{tips.CancelBlockCmd[lang]}}</text>
 								<text :class="['test-status', networkTestStatus.cancelRiskStatus]">
 									<text v-if="networkTestStatus.cancelRiskStatus ==='success'">{{tips.TestSuccess[lang]}}</text>
@@ -273,9 +327,39 @@
 	} from '@/utils/langtips.js'
 	import { titles } from '@/utils/langtitle.js'
 	import { getLang } from '@/utils/lang.js'
+	import ble from '@/utils/ble/ble-manager.js'
+	import { setHttpDebug } from '@/utils/request/http'
 	// const { byGet, byPost } = require('../../../utils/request/http')
 
 	const MAX_LOG_COUNT = 50;
+
+	/**
+	 * 检测动作 → 蓝牙指令
+	 * key 与网络通道的 operationType 对齐（lock=3 开锁 / unlock=1 锁车 / findCar=5 / risk=8 / cancelRisk=6），
+	 * 这样两条通道共用同一套测试状态与提交判定。
+	 */
+	const BLE_ACTION_MAP = {
+		lock: {
+			command: 3,
+			sendType: ble.SEND_TYPE.OPEN_DOOR_POWER
+		}, // 开锁：B510 开门+上电
+		unlock: {
+			command: 1,
+			sendType: ble.SEND_TYPE.CLOSE_DOOR
+		}, // 锁车：B501 锁门（注意管理端用断 3.3 口径，Ride 现网是 B500）
+		findCar: {
+			command: 5,
+			sendType: ble.SEND_TYPE.LOOK_FOR_CAR
+		}, // 找车：B400 鸣笛
+		risk: {
+			command: 8,
+			sendType: ble.SEND_TYPE.CATCHCAR
+		}, // 拦截：B100 断电
+		cancelRisk: {
+			command: 6,
+			sendType: ble.SEND_TYPE.RELEASECAR
+		} // 解除拦截：B101 上电
+	};
 
 	export default {
 		data() {
@@ -315,7 +399,38 @@
 				canSubmitFinalCheck: false,
 				c_k1sw_link: 'https://k1sw.wiselink.net.cn/',
 				isShowDemo: false,
-				isSubmitting: false
+				isSubmitting: false,
+				// 检测通道：network 走后台接口，bluetooth 走手机直连设备
+				channel: 'network',
+				bleState: 'idle',
+				// APN 配置（debugType 0x05）
+				apnPanel: false,
+				apnSaving: false,
+				apnForm: {
+					apn: '',
+					user: '',
+					pass: ''
+				}
+			}
+		},
+		computed: {
+			bleStateText() {
+				const map = {
+					idle: tips.BleStateIdle,
+					scanning: tips.BleStateScanning,
+					connecting: tips.BleStateConnecting,
+					connected: tips.BleStateConnected,
+					busy: tips.BleStateBusy
+				}
+				const dict = map[this.bleState] || tips.BleStateIdle
+				return dict[this.lang] || dict.enUs
+			},
+			bleStateClass() {
+				return 'channel-state--' + this.bleState
+			},
+			testSectionTitle() {
+				const dict = this.channel === 'bluetooth' ? tips.BluetoothModeCheck : tips.NetworkModeCheck
+				return dict[this.lang] || dict.enUs
 			}
 		},
 		onShow() {
@@ -323,18 +438,44 @@
 			uni.setNavigationBarTitle({
 				title: titles['userCenter/K7'][this.lang]
 			})
+			ble.setStateListener(state => {
+				console.log('[K7] 蓝牙状态变化', state)
+				this.bleState = state
+			})
+			// 设备帧级日志（tx/rx 十六进制）直接打到控制台
+			ble.setLogListener(line => console.log('[BLE] ' + line))
+			ble.setLogEnabled(true)
+			console.log('[K7] onShow', {
+				lang: this.lang,
+				channel: this.channel,
+				isDeviceBound: this.isDeviceBound,
+				idc: this.checkForm.idc
+			})
+			// 本页调试期打开请求日志（含 URL / 入参 / statusCode / 响应体），离开页面自动关闭
+			setHttpDebug(true)
+		},
+		onUnload() {
+			console.log('[K7] onUnload：释放蓝牙连接、关闭日志开关')
+			ble.setStateListener(null)
+			ble.setLogListener(null)
+			ble.setLogEnabled(false)
+			ble.release()
+			setHttpDebug(false)
 		},
 		methods: {
 			toggleDemo() {
+				console.log('[K7] 点击 示例图 开关', { isShowDemo: this.isShowDemo })
 				this.isShowDemo = !this.isShowDemo
 			},
 			previewDemoImg(e) {
+				console.log('[K7] 点击 预览示例图')
 				const src = e.currentTarget.dataset.src;
 				uni.previewImage({
 					urls: [src]
 				})
 			},
 			previewUploadImg(e) {
+				console.log('[K7] 点击 预览已上传图')
 				const url = e.currentTarget.dataset.url;
 				uni.previewImage({
 					urls: [url],
@@ -342,6 +483,7 @@
 				})
 			},
 			deleteImage(e) {
+				console.log('[K7] 点击 删除图片', e.currentTarget.dataset)
 				const {
 					group,
 					index
@@ -358,6 +500,7 @@
 				})
 			},
 			updateImgReadyState() {
+				console.log('[K7] 重算必传图片是否齐全')
 				const {
 					imageGroups
 				} = this;
@@ -369,8 +512,10 @@
 					imageGroups.constantPower.length > 0 &&
 					imageGroups.emergencyArea.length > 0;
 				this.allRequiredImgReady = ready
+					console.log('[K7] 必传图片状态', { ready, groups: Object.keys(this.imageGroups).map(k => k + ':' + this.imageGroups[k].length) })
 			},
 			chooseGroupImage(e) {
+				console.log('[K7] 点击 选择图片', e.currentTarget.dataset)
 				const {
 					group,
 					max
@@ -401,6 +546,7 @@
 				})
 			},
 			async handleBatchUploadImages() {
+				console.log('[K7] 点击 批量上传图片', { sn: this.deviceInfo && this.deviceInfo.sn })
 				const {
 					imageGroups,
 					deviceInfo
@@ -502,7 +648,8 @@
 						success: (uploadRes) => {
 							try {
 								const data = JSON.parse(uploadRes.data);
-								if (data.code === 1000) resolve();
+								console.log('[K7] 上传单张返回', { groupKey, code: data.code, msg: data.msg })
+							if (data.code === 1000) resolve();
 								else reject(data.msg || this.tips.UploadFailedRetry[this.lang]);
 							} catch (e) {
 								reject(this.tips.ParseException[this.lang]);
@@ -513,9 +660,11 @@
 				});
 			},
 			checkAllRequiredImages() {
+				console.log('[K7] 检查必传图片', { allRequiredImgReady: this.allRequiredImgReady })
 				return this.allRequiredImgReady;
 			},
 			checkCanSubmit() {
+				console.log('[K7] 重算提交可用性')
 				const {
 					networkTestStatus,
 					isDeviceBound,
@@ -534,15 +683,16 @@
 				this.isNetworkTestFinished = allTestFinish
 				const canSubmit = isDeviceBound && isImageUploaded && allTestFinish;
 				this.canSubmitFinalCheck = canSubmit
+					console.log('[K7] 提交可用性', { canSubmit, isDeviceBound: this.isDeviceBound, isImageUploaded: this.isImageUploaded, allTestFinish })
 				if (allTestFinish) {
 					this.appendTestLog('🎉 ' + this.tips.AllTestsComplete[this.lang]);
 				}
 			},
 			validateBeforeOperate() {
+				console.log('[K7] 前置校验开始')
 				const {
 					checkForm,
-					isDeviceBound,
-					isImageUploaded
+					isDeviceBound
 				} = this;
 				if (!checkForm.idc || !checkForm.code) {
 					uni.showToast({
@@ -558,16 +708,19 @@
 					});
 					return false;
 				}
-				if (!isImageUploaded) {
-					uni.showToast({
-						title: this.tips.PleaseUploadScenePhotos[this.lang],
-						icon: 'none'
-					});
-					return false;
-				}
+				// 暂时放开「必须先传照片才能检测」的限制（现场常需先验功能再拍照）
+				// 需要恢复时把下面这段的注释去掉即可
+				// if (!this.isImageUploaded) {
+				// 	uni.showToast({
+				// 		title: this.tips.PleaseUploadScenePhotos[this.lang],
+				// 		icon: 'none'
+				// 	});
+				// 	return false;
+				// }
 				return true;
 			},
 			async handleDeviceBind() {
+				console.log('[K7] 点击 绑定设备', { idc: this.checkForm.idc, code: this.checkForm.code })
 				const CHECK_URL = 'https://k1sw.wiselink.net.cn/k7Api/isIdcCheck';
 				const BIND_URL = 'https://k1sw.wiselink.net.cn/k7Api/getBluetoothKey';
 
@@ -580,6 +733,7 @@
 
 				try {
 					const userInfo = uni.getStorageSync('userKey') || {};
+					console.log(userInfo,'0000')
 					const token = userInfo.token || '';
 					const {
 						idc,
@@ -609,6 +763,7 @@
 						});
 					});
 
+					console.log('[K7] idc 校验返回', checkRes && checkRes.data)
 					if (checkRes?.data?.code === 1000) {
 						uni.showModal({
 							title: this.tips.ResultTitle[this.lang],
@@ -624,6 +779,7 @@
 					});
 
 					const bindResult = await new Promise((resolve, reject) => {
+						console.log('[K7] 准备请求蓝牙密钥接口 getBluetoothKey')
 						uni.request({
 							url: BIND_URL,
 							method: 'GET',
@@ -639,9 +795,11 @@
 						});
 					});
 
+					console.log('[K7] 蓝牙密钥返回', bindResult)
 					if (bindResult.code === 1000) {
 						this.isDeviceBound = true
 						this.deviceInfo = bindResult.content || {}
+							console.log('[K7] 绑定成功 deviceInfo', this.deviceInfo, { blueKey: !!(this.deviceInfo && (this.deviceInfo.blueKey || this.deviceInfo.bluePwd || this.deviceInfo.pwd || this.deviceInfo.key || this.deviceInfo.bluetoothKey)) })
 						this.$nextTick(() => {
 							this.updateImgReadyState();
 							this.checkCanSubmit();
@@ -671,7 +829,251 @@
 					this.isSubmitting = false;
 				}
 			},
+			/* ================= 蓝牙通道 ================= */
+
+			// 切换检测通道
+			setChannel(e) {
+				console.log('[K7] 点击 切换检测通道', e.currentTarget.dataset)
+				const channel = e.currentTarget.dataset.channel;
+				if (!channel || channel === this.channel) return;
+				this.channel = channel;
+				console.log('[K7] 通道已切换为', this.channel)
+				if (channel === 'network') {
+					ble.release();
+					this.bleState = 'idle';
+				}
+			},
+
+			// 蓝牙广播名：优先后端返回的 idc（如 19 + sn），没有才按 Ride 的规则用 19 前缀补
+			getBleIdc() {
+				const d = this.deviceInfo || {};
+				if (d.idc) return String(d.idc);
+				const base = String(this.checkForm.idc || d.sn || '');
+				if (!base) return '';
+				// 已经带 19 前缀的不重复拼
+				if (/^19\d{9,}$/.test(base)) return base;
+				return '19' + base;
+			},
+
+			// 控制密文：绑定接口下发的 blueKey，兼容几种历史字段名
+			getBleCipher() {
+				const d = this.deviceInfo || {};
+				const fields = ['blueKey', 'bluePwd', 'pwd', 'key', 'bluetoothKey'];
+				let picked = '';
+				let raw = '';
+				for (let i = 0; i < fields.length; i++) {
+					const v = d[fields[i]];
+					if (v != null && v !== '') {
+						picked = fields[i];
+						raw = String(v);
+						break;
+					}
+				}
+				// 去掉引号/空白/0x 前缀，统一大写，避免后端带格式被误判
+				const cipher = raw.replace(/[\s"'`]/g, '').replace(/^0[xX]/, '').toUpperCase();
+				console.log('[K7] 蓝牙密文解析', {
+					field: picked || '(未取到)',
+					len: cipher.length,
+					bytes: cipher.length / 2,
+					isHex: /^[0-9A-F]+$/.test(cipher),
+					sample: cipher.slice(0, 8),
+					deviceInfoKeys: Object.keys(d)
+				})
+				return cipher;
+			},
+
+			// 统一入口：按当前通道分流
+			handleTest(e) {
+				console.log('[K7] 点击 检测按钮', { testType: e.currentTarget.dataset.type, channel: this.channel })
+				if (this.channel === 'bluetooth') {
+					this.runBleTest(e);
+					return;
+				}
+				this.handleNetworkTest(e);
+			},
+
+			// 蓝牙控制前刷一次 blueKey：后端每次下发都可能是新密钥，
+			// 用绑定那一刻缓存的旧密钥，设备会校验不过直接丢包（表现就是写了没应答）
+			async refreshBlueKey() {
+				const idc = (this.checkForm && this.checkForm.idc) || '';
+				const code = (this.checkForm && this.checkForm.code) || '';
+				if (!idc || !code) return;
+				const token = (uni.getStorageSync('userKey') || {}).token || '';
+				try {
+					const res = await new Promise((resolve, reject) => {
+						uni.request({
+							url: 'https://k1sw.wiselink.net.cn/k7Api/getBluetoothKey',
+							method: 'GET',
+							data: {
+								sn: idc,
+								code
+							},
+							header: {
+								token
+							},
+							success: r => resolve(r.data),
+							fail: err => reject(err)
+						});
+					});
+					if (res && res.code === 1000 && res.content) {
+						this.deviceInfo = Object.assign({}, this.deviceInfo, res.content);
+						console.log('[K7] 蓝牙密钥已刷新', {
+							blueKey: String(this.deviceInfo.blueKey || '').slice(0, 8)
+						})
+					} else {
+						console.log('[K7] 蓝牙密钥刷新未通过，沿用缓存', res && res.code)
+					}
+				} catch (e) {
+					// 刷新失败不影响主流程，继续用缓存里的密钥
+					console.warn('[K7] 蓝牙密钥刷新异常，沿用缓存', e && e.message)
+				}
+			},
+
+			async runBleTest(e) {
+				console.log('[K7] 蓝牙检测开始', { state: this.bleState, idc: this.getBleIdc() })
+				if (!this.validateBeforeOperate()) return;
+				const testType = e.currentTarget.dataset.type;
+				const action = BLE_ACTION_MAP[testType];
+				if (!action) return;
+
+				// 一次性链路：点按钮 → 扫描连接 → 下发 → 等应答 → 断开，页面不保留连接
+				const idc = this.getBleIdc();
+				// 发指令前先取一次最新密钥（key 会变，旧 key 会被设备静默丢弃）
+				await this.refreshBlueKey();
+				const cipher = this.getBleCipher();
+				const actionName = this.getTestActionText(action.command);
+				const tag = tips.LogBleTag[this.lang];
+
+				this.setTestStatus(action.command, 'testing');
+				this.appendTestLog('🔵 ' + tag + ' ' + tips.StartActionLog[this.lang].replace('{action}', actionName).replace('{idc}', idc));
+				uni.showLoading({
+					title: tips.ExecutingCommand[this.lang],
+					mask: true
+				});
+
+				try {
+					console.log('[K7] 蓝牙下发指令', { sendType: action.sendType, hasCipher: !!cipher, testType })
+					const res = await ble.sendOnce({
+						idc,
+						pwd: cipher,
+						type: action.sendType
+					});
+					console.log('[K7] 蓝牙回包', res)
+					const success = res.resultCode === 0;
+					this.setTestStatus(action.command, success ? 'success' : 'fail');
+					this.appendTestLog((success ? '✅ ' : '❌ ') + tag + ' ' + this.bleResultText(res));
+				} catch (err) {
+					console.error('[K7] 蓝牙检测异常', err)
+					this.setTestStatus(action.command, 'fail');
+					this.appendTestLog('❌ ' + tag + ' ' + this.bleErrText(err));
+					uni.showModal({
+						title: tips.ResultTitle[this.lang],
+						content: this.bleErrText(err),
+						showCancel: false
+					});
+				} finally {
+					uni.hideLoading();
+				}
+			},
+
+			// 蓝牙错误码 → 本地化文案
+			bleErrText(err) {
+				const map = {};
+				map[ble.ERR.ADAPTER_OFF] = 'BleErrAdapterOff';
+				map[ble.ERR.UNSUPPORTED] = 'BleErrUnsupported';
+				map[ble.ERR.PERMISSION_DENIED] = 'BleErrPermission';
+				map[ble.ERR.NOT_FOUND] = 'BleErrNotFound';
+				map[ble.ERR.CONNECT_FAILED] = 'BleErrConnect';
+				map[ble.ERR.SEND_FAILED] = 'BleErrSend';
+				map[ble.ERR.NO_RESPONSE] = 'BleErrNoResponse';
+				map[ble.ERR.NO_CIPHER] = 'BleErrNoCipher';
+				map[ble.ERR.INVALID_CIPHER] = 'BleErrCipher';
+				map[ble.ERR.BUSY] = 'BleErrBusy';
+				map[ble.ERR.NOT_READY] = 'BleErrConnect';
+				const dict = tips[map[err && err.code] || 'BleErrConnect'] || tips.BleErrConnect;
+				return dict[this.lang] || dict.enUs;
+			},
+
+			// 解析结果 → 本地化文案（失败时带设备返回的十六进制结果码）
+			bleResultText(res) {
+				const dict = tips[res.resultKey] || tips.BleControlFailedCode;
+				let text = dict[this.lang] || dict.enUs;
+				if (text.indexOf('{code}') !== -1) {
+					const code = typeof res.resultCode === 'number' ? res.resultCode.toString(16).toUpperCase().padStart(2, '0') : '--';
+					text = text.replace('{code}', code);
+				}
+				return text;
+			},
+
+			/* ================= APN 配置（蓝牙 debugType 0x05） ================= */
+
+			toggleApn() {
+				console.log('[K7] 点击 APN 面板开关', { apnPanel: this.apnPanel })
+				this.apnPanel = !this.apnPanel;
+			},
+
+			async handleSetApn() {
+				console.log('[K7] 点击 保存 APN', { idc: this.getBleIdc(), apn: this.apnForm.apn, userLen: (this.apnForm.user || '').length, passLen: (this.apnForm.pass || '').length })
+				if (this.apnSaving) return;
+				if (!this.validateBeforeOperate()) return;
+				const apn = (this.apnForm.apn || '').trim();
+				if (!apn) {
+					uni.showToast({
+						title: tips.ApnRequired[this.lang],
+						icon: 'none'
+					});
+					return;
+				}
+				const idc = this.getBleIdc();
+				if (!idc) return;
+				const user = (this.apnForm.user || '').trim();
+				const pass = (this.apnForm.pass || '').trim();
+				const tag = tips.LogBleTag[this.lang];
+
+				this.apnSaving = true;
+				uni.showLoading({
+					title: tips.ExecutingCommand[this.lang],
+					mask: true
+				});
+				this.appendTestLog('🔵 ' + tag + ' ' + tips.ApnConfigLabel[this.lang] + ' ' + apn);
+
+				try {
+					console.log('[K7] APN 下发', { idc, apn, user, pass })
+					const res = await ble.sendApn({
+						idc,
+						apn,
+						user,
+						pass,
+						once: true
+					});
+					console.log('[K7] APN 回包', res)
+					const done = !!(res && res.result && res.result.DebugRes === 1);
+					this.appendTestLog((done ? '✅ ' : '❌ ') + tag + ' ' + (done ? tips.ApnSuccess[this.lang] : tips.ApnFail[this.lang]));
+					uni.hideLoading();
+					uni.showToast({
+						title: done ? tips.ApnSuccess[this.lang] : tips.ApnFail[this.lang],
+						icon: 'none'
+					});
+					if (done) {
+						this.apnPanel = false;
+					}
+				} catch (err) {
+					const msg = this.bleErrText(err);
+					this.appendTestLog('❌ ' + tag + ' ' + msg);
+					uni.hideLoading();
+					uni.showModal({
+						title: tips.ResultTitle[this.lang],
+						content: msg,
+						showCancel: false
+					});
+				} finally {
+					uni.hideLoading();
+					this.apnSaving = false;
+				}
+			},
+
 			handleNetworkTest(e) {
+				console.log('[K7] 网络检测开始', { testType: e.currentTarget.dataset.type, isDeviceBound: this.isDeviceBound, sn: this.deviceInfo && this.deviceInfo.sn })
 				if (!this.validateBeforeOperate()) return;
 				const testType = e.currentTarget.dataset.type;
 				const commandMap = {
@@ -686,6 +1088,7 @@
 				this.executeNetworkTestAction(command, testType);
 			},
 			async executeNetworkTestAction(command, testType) {
+				console.log('[K7] 网络检测执行', { command, testType })
 				const {
 					deviceInfo,
 					checkForm,
@@ -698,32 +1101,53 @@
 				}
 				this.setTestStatus(command, 'testing');
 				this.appendTestLog('🚗 ' + this.tips.LogNetworkTag[this.lang] + ' ' + this.tips.StartActionLog[this.lang].replace('{action}', actionName).replace('{idc}', checkForm.idc));
-				uni.showLoading({
-					title: this.tips.ExecutingCommand[this.lang]
-				});
 
-				const reqUrl = `${c_k1sw_link}${u_operation.URL}`;
+				const reqUrl = `${c_k1sw_link}dzBussinessMobileApi/operation`;
 				const reqData = {
 					sn: deviceInfo.sn,
 					operationType: command,
 					code: deviceInfo.code,
 					_timestamp: Date.now()
 				};
-				const response = await u_operation(reqData)
-				const resData = response.data || {};
-				if (resData.code === 1000) {
-					this.setTestStatus(command, 'success');
-					this.appendTestLog('✅ ' + this.tips.LogNetworkTag[this.lang] + ' ' + this.tips.ActionSuccessLog[this.lang].replace('{action}', actionName));
-				} else {
-					this.setTestStatus(command, 'fail');
-					this.appendTestLog('❌ ' + this.tips.LogNetworkTag[this.lang] + ' ' + this.tips.ActionFailLog[this.lang].replace('{action}', actionName).replace('{reason}', resData.msg || this.tips.UnknownReason[this.lang]));
-				}
+				console.log('[K7][NET] 下发指令', {
+					action: actionName,
+					testType,
+					command,
+					url: reqUrl,
+					payload: reqData
+				});
 
-				setTimeout(() => {
+				uni.showLoading({
+					title: this.tips.ExecutingCommand[this.lang]
+				});
+
+				try {
+					// 注意：http 层 resolve 的是响应体本身（res.data），不是 { data, statusCode } 包装
+					const body = await u_operation(reqData);
+					console.log('[K7][NET] 接口返回', body);
+					const resData = body || {};
+					if (resData.code === 1000) {
+						this.setTestStatus(command, 'success');
+						this.appendTestLog('✅ ' + this.tips.LogNetworkTag[this.lang] + ' ' + this.tips.ActionSuccessLog[this.lang].replace('{action}', actionName));
+					} else {
+						console.warn('[K7][NET] 判定失败', {
+							code: resData.code,
+							msg: resData.msg,
+							content: resData.content
+						});
+						this.setTestStatus(command, 'fail');
+						this.appendTestLog('❌ ' + this.tips.LogNetworkTag[this.lang] + ' ' + this.tips.ActionFailLog[this.lang].replace('{action}', actionName).replace('{reason}', resData.msg || this.tips.UnknownReason[this.lang]));
+					}
+				} catch (err) {
+					console.error('[K7][NET] 请求异常', err);
+					this.setTestStatus(command, 'fail');
+					this.appendTestLog('❌ ' + this.tips.LogNetworkTag[this.lang] + ' ' + this.tips.ActionFailLog[this.lang].replace('{action}', actionName).replace('{reason}', (err && (err.msg || err.errMsg)) || this.tips.UnknownReason[this.lang]));
+				} finally {
 					uni.hideLoading();
-				}, 8000);
+				}
 			},
 			setTestStatus(command, status) {
+				console.log('[K7] 更新检测状态', { command, status })
 				const statusKeyMap = {
 					3: 'lockStatus',
 					1: 'unlockStatus',
@@ -738,6 +1162,7 @@
 				}
 			},
 			async handleSubmitFinalCheck() {
+				console.log('[K7] 点击 提交检测结果', { idc: this.checkForm.idc, canSubmit: this.canSubmitFinalCheck })
 				const {
 					checkForm
 				} = this;
@@ -769,6 +1194,7 @@
 						});
 					});
 					const resData = res?.data || {};
+					console.log('[K7] 提交检测结果返回', resData)
 					if (resData.code === 1000) {
 						uni.showModal({
 							title: this.tips.SubmitSuccessTitle[this.lang],
@@ -817,6 +1243,7 @@
 				return map[command] || command;
 			},
 			appendTestLog(content) {
+				console.log('[K7][LOG] ' + content)
 				const time = new Date().toLocaleTimeString();
 				let logList = [`[${time}] ${content}`, ...this.testLogList];
 				if (logList.length > MAX_LOG_COUNT) {
@@ -1030,6 +1457,202 @@
 	button[disabled] {
 		background-color: #ccc !important;
 		color: #fff !important;
+	}
+
+	/* 检测通道 */
+	.channel-card {
+		margin: 30rpx 20rpx 0;
+		padding: 24rpx;
+		background-color: #fff;
+		border-radius: 16rpx;
+		box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+	}
+
+	.channel-head {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 18rpx;
+	}
+
+	.channel-label {
+		font-size: 28rpx;
+		font-weight: bold;
+		color: #1a1a1a;
+	}
+
+	.channel-state {
+		padding: 6rpx 18rpx;
+		border-radius: 100rpx;
+		font-size: 22rpx;
+		background-color: #f2f3f5;
+		color: #8a8f99;
+	}
+
+	.channel-state--scanning,
+	.channel-state--connecting {
+		background-color: #fff7e6;
+		color: #fa8c16;
+	}
+
+	.channel-state--connected {
+		background-color: #e6ffed;
+		color: #00b42a;
+	}
+
+	.channel-state--busy {
+		background-color: #e8f1ff;
+		color: #007aff;
+	}
+
+	.channel-switch {
+		display: flex;
+		flex-direction: row;
+		padding: 6rpx;
+		background-color: #f5f7fa;
+		border-radius: 100rpx;
+	}
+
+	.channel-item {
+		flex: 1;
+		height: 60rpx;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 100rpx;
+	}
+
+	.channel-item--active {
+		background-color: #fff;
+		box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+	}
+
+	.channel-item__text {
+		font-size: 26rpx;
+		color: #6b7280;
+	}
+
+	.channel-item--active .channel-item__text {
+		color: #007aff;
+		font-weight: bold;
+	}
+
+	.channel-foot {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		margin-top: 18rpx;
+	}
+
+	.channel-hint {
+		width: 100%;
+		font-size: 22rpx;
+		line-height: 1.5;
+		color: #9099a6;
+	}
+
+	.channel-hint--sub {
+		margin-top: 6rpx;
+		color: #a8b0bb;
+	}
+
+	.channel-btn {
+		flex-shrink: 0;
+		height: 58rpx;
+		padding: 0 30rpx;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 100rpx;
+		background-color: #007aff;
+	}
+
+	.channel-btn--ghost {
+		background-color: transparent;
+		border: 1rpx solid #d8dee8;
+	}
+
+	.channel-btn__text {
+		font-size: 24rpx;
+		color: #fff;
+	}
+
+	.channel-btn__text--ghost {
+		color: #6b7280;
+	}
+
+	/* APN 配置 */
+	.apn-panel {
+		margin-top: 18rpx;
+		padding-top: 14rpx;
+		border-top: 1rpx solid #eef1f5;
+	}
+
+	.apn-row {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		height: 56rpx;
+	}
+
+	.apn-label {
+		font-size: 24rpx;
+		color: #6b7280;
+	}
+
+	.apn-arrow {
+		font-size: 30rpx;
+		color: #b8bfcc;
+		transform: rotate(90deg);
+		transition: transform 0.2s;
+	}
+
+	.apn-arrow--up {
+		transform: rotate(-90deg);
+	}
+
+	.apn-body {
+		padding-top: 6rpx;
+	}
+
+	.apn-field {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		height: 80rpx;
+		margin-bottom: 12rpx;
+		padding: 0 20rpx;
+		background-color: #f7f9fc;
+		border-radius: 12rpx;
+	}
+
+	.apn-field__label {
+		width: 150rpx;
+		font-size: 24rpx;
+		color: #9099a6;
+	}
+
+	.apn-field__input {
+		flex: 1;
+		font-size: 26rpx;
+		color: #1a1a1a;
+	}
+
+	.apn-ph {
+		color: #c3c9d4;
+	}
+
+	.apn-actions {
+		display: flex;
+		flex-direction: row;
+		justify-content: flex-end;
+		margin-top: 6rpx;
+	}
+
+	.apn-actions .channel-btn {
+		margin-left: 16rpx;
 	}
 
 	/* 网络检测 */

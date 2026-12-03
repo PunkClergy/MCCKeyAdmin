@@ -2,6 +2,13 @@
 import { getLang } from '@/utils/lang.js'
 import { tips } from '@/utils/langtips.js'
 
+// 调试开关：打开后打印每次请求的完整出入参（排查接口问题用，正式版保持关闭）
+let httpDebug = false
+
+export function setHttpDebug(v) {
+	httpDebug = !!v
+}
+
 // 默认配置
 // loading 默认关闭：本层从未调用 uni.showLoading，若在 finally 里 hideLoading
 // 会把页面自己开的 loading 提前关掉，故不再由本层管理 loading。
@@ -77,6 +84,13 @@ class Http {
 				requestData = formData
 			}
 
+			if (httpDebug) {
+				console.log('[HTTP] → ' + mergedConfig.method + ' ' + url, {
+					data: requestData,
+					header: mergedConfig.header
+				})
+			}
+
 			const response = await uni.request({
 				url,
 				method: mergedConfig.method,
@@ -87,6 +101,10 @@ class Http {
 
 			const res = this.bindResponse(response)
 
+			if (httpDebug) {
+				console.log('[HTTP] ← ' + res.statusCode + ' ' + url, res.data)
+			}
+
 			// 处理业务逻辑
 			if (res.statusCode === 200) {
 				return res.data
@@ -95,6 +113,9 @@ class Http {
 			return Promise.reject(res.data)
 		} catch (error) {
 			// 统一错误处理
+			if (httpDebug) {
+				console.error('[HTTP] ✗ ' + url, error)
+			}
 			console.error('请求异常:', error)
 			this.handleError(error)
 			return Promise.reject(error)
