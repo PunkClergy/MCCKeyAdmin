@@ -11,6 +11,7 @@
  */
 import utils from './byte-util.js'
 import { getCrcTable } from './protocol-const.js'
+import { parseApnReply } from './apn.js'
 
 // 粘包缓存
 let packageContent = []
@@ -185,6 +186,9 @@ function dispatcherState(cmd, data, hex, serialShort, lastControlCmd, DEFAULT_CO
 			return
 		case 0x024B: // 车型特殊数据
 			callback(parseResult(11, serialShort, parseZisDevSPINFO(hex), true))
+			return
+		case 0x099A: // debug 回包（APN 修改走 debugType 0x05）
+			callback(parseResult(7, serialShort, parseApnReply(hex), true))
 			return
 		case 0x6001: { // 通用应答
 			if (data.length > 10) {

@@ -1021,6 +1021,8 @@ function failPending(err) {
  * @param {String} opt.idc 设备号（广播名，通常就是 IDC）
  * @param {String} opt.pwd 控制密文（后台下发的 blueKey，8 或 16 字节），读类指令可不传
  * @param {Number} opt.type SEND_TYPE 里的值
+ * @param {String} [opt.hex] 已组好的整帧（自带协议体的指令用，如 APN 的 0999），传了就不再按 type 组包
+ * @param {Number} [opt.expect] 期望回包的 controlType（配合 opt.hex 用，如 7 = debug）
  * @param {Number} [opt.timeout] 整体等应答时间
  * @param {Number} [opt.repeat] 同一帧最多发几次（默认 4）
  * @returns {Promise<{controlType:Number,resultCode:Number,resultKey:String,result:*,serial:Number}>}
@@ -1036,26 +1038,38 @@ async function send(opt) {
 
 	if (pending) throw bleError(ERR.BUSY)
 
-	const expectType = EXPECT_TYPE[type]
+	// 页面自带协议体的指令（目前只有 APN 的 0999 / debugType 0x05）可以直传整帧：
+	//   send({ idc, hex: '7E10…', expect: 7 })
+	// 只让「组包」这一步绕开，写包 / 分包 / 写类型 / 重试 / 等回包全部沿用下面同一套逻辑。
+	const presetHex = opt && opt.hex ? String(opt.hex).replace(/\s/g, '') : ''
+
+	const expectType = (opt && opt.expect) || EXPECT_TYPE[type]
 	if (!expectType) throw bleError(ERR.SEND_FAILED, {
 		reason: 'unknown type ' + type
 	})
 
 	let hex
-	if (expectType === 4 && !pwd) throw bleError(ERR.NO_CIPHER)
-	// 先组包一次，拿到流水号；重试时复用同一帧（保持流水号一致，设备按流水号去重）
-	try {
-		hex = buildCommand(type, pwd)
-	} catch (e) {
-		// 组包失败（典型是 blueKey 不是 16/32 位十六进制）统一成可识别的错误码
-		if (e && e.code === 'INVALID_CIPHER') {
-			throw bleError(ERR.INVALID_CIPHER, e.extra)
+	if (presetHex) {
+		hex = presetHex
+	} else {
+		if (expectType === 4 && !pwd) throw bleError(ERR.NO_CIPHER)
+		// 先组包一次，拿到流水号；重试时复用同一帧（保持流水号一致，设备按流水号去重）
+		try {
+			hex = buildCommand(type, pwd)
+		} catch (e) {
+			// 组包失败（典型是 blueKey 不是 16/32 位十六进制）统一成可识别的错误码
+			if (e && e.code === 'INVALID_CIPHER') {
+				throw bleError(ERR.INVALID_CIPHER, e.extra)
+			}
+			throw bleError(ERR.SEND_FAILED, {
+				reason: String((e && e.message) || e)
+			})
 		}
-		throw bleError(ERR.SEND_FAILED, {
-			reason: String((e && e.message) || e)
-		})
 	}
 	const serial = cmds.getLastSerialNum()
+	// 整帧落到日志里（页面可以通过 setLogListener 抓 'frame ' 开头的行），
+	// 排查"设备说授权无效"这类问题时，可以直接和现网 App 的抓包逐字节对比
+	log('frame', hex)
 
 	await ensureConnected(idc)
 

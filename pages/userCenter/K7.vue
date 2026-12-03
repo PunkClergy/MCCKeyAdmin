@@ -213,6 +213,38 @@
 						<text class="channel-hint">{{tips.BleHint[lang]}}</text>
 						<text class="channel-hint channel-hint--sub">{{tips.BleOnceHint[lang]}}</text>
 					</view>
+					<!-- APN 修改（蓝牙 debug 指令 debugType 0x05） -->
+					<view class="apn-panel" v-if="channel === 'bluetooth'">
+						<view class="apn-row click-effect" @tap="toggleApn">
+							<text class="apn-label">{{tips.ApnConfigLabel[lang]}}</text>
+							<text :class="['apn-arrow', apnPanel ? 'apn-arrow--up' : '']">›</text>
+						</view>
+						<view class="apn-body" v-if="apnPanel">
+							<view class="apn-field">
+								<text class="apn-field__label">{{tips.ApnFieldApn[lang]}}</text>
+								<input class="apn-field__input" v-model="apnForm.apn" maxlength="30"
+									:placeholder="tips.ApnFieldApn[lang]" placeholder-class="apn-ph" />
+							</view>
+							<view class="apn-field">
+								<text class="apn-field__label">{{tips.ApnFieldUser[lang]}}</text>
+								<input class="apn-field__input" v-model="apnForm.user" maxlength="20"
+									:placeholder="tips.ApnFieldUser[lang]" placeholder-class="apn-ph" />
+							</view>
+							<view class="apn-field">
+								<text class="apn-field__label">{{tips.ApnFieldPwd[lang]}}</text>
+								<input class="apn-field__input" v-model="apnForm.pass" maxlength="20"
+									:placeholder="tips.ApnFieldPwd[lang]" placeholder-class="apn-ph" />
+							</view>
+							<view class="apn-actions">
+								<view class="channel-btn channel-btn--ghost click-effect" @tap="toggleApn">
+									<text class="channel-btn__text channel-btn__text--ghost">{{tips.Cancel[lang]}}</text>
+								</view>
+								<view class="channel-btn click-effect" @tap="handleSetApn">
+									<text class="channel-btn__text">{{tips.Save[lang]}}</text>
+								</view>
+							</view>
+						</view>
+					</view>
 				</view>
 
 				<!-- ===== 网络检测 ===== -->
@@ -296,9 +328,14 @@
 	import { titles } from '@/utils/langtitle.js'
 	import { getLang } from '@/utils/lang.js'
 	import ble from '@/utils/ble/ble-manager.js'
+	// APN 修改（debugType 0x05）：组帧 / 解析 / 入参校验都在这一个文件里
+	import apn from '@/utils/ble/apn.js'
 	// const { byGet, byPost } = require('../../../utils/request/http')
 
 	const MAX_LOG_COUNT = 50;
+	// APN：给慢固件留 20s；补发只留 2 次，避免像开关锁那样 4 次补发把设备写哑
+	const APN_TIMEOUT = 20000;
+	const APN_REPEAT = 2;
 
 	/**
 	 * 检测动作 → 蓝牙指令
@@ -369,7 +406,15 @@
 				isSubmitting: false,
 				// 检测通道：network 走后台接口，bluetooth 走手机直连设备
 				channel: 'network',
-				bleState: 'idle'
+				bleState: 'idle',
+				// APN 修改（debugType 0x05）
+				apnPanel: false,
+				apnSaving: false,
+				apnForm: {
+					apn: '',
+					user: '',
+					pass: ''
+				}
 			}
 		},
 		computed: {
@@ -728,6 +773,12 @@
 							this.updateImgReadyState();
 							this.checkCanSubmit();
 						})
+						// 绑定返回里就把密钥打出来：这是本次检测后续所有蓝牙控制要用的那把钥匙
+						const bindCipher = this.getBleCipher();
+						const bindLine = '[KEY] 01 绑定返回密钥 key=' + (bindCipher || '(空)') +
+							' keyLen=' + bindCipher.length + ' idc=' + (this.getBleIdc() || '-');
+						this.appendTestLog(bindLine);
+						console.log(bindLine);
 						this.appendTestLog('✅ ' + this.tips.DeviceBoundSuccessLog[this.lang]);
 						uni.showModal({
 							title: this.tips.ResultTitle[this.lang],
@@ -777,20 +828,21 @@
 			},
 
 			// 控制密文：绑定接口下发的 blueKey，兼容几种历史字段名
-			getBleCipher() {
-				const d = this.deviceInfo || {};
+			pickCipherField(obj) {
+				if (!obj) return '';
+				if (typeof obj === 'string') return String(obj);
 				const fields = ['blueKey', 'bluePwd', 'pwd', 'key', 'bluetoothKey'];
-				let raw = '';
 				for (let i = 0; i < fields.length; i++) {
-					const v = d[fields[i]];
-					if (v != null && v !== '') {
-						raw = String(v);
-						break;
-					}
+					const v = obj[fields[i]];
+					if (v != null && v !== '') return String(v);
 				}
+				return '';
+			},
+
+			getBleCipher() {
+				const raw = this.pickCipherField(this.deviceInfo || {});
 				// 去掉引号/空白/0x 前缀，统一大写，避免后端带格式被误判
-				const cipher = raw.replace(/[\s"'`]/g, '').replace(/^0[xX]/, '').toUpperCase();
-				return cipher;
+				return raw.replace(/[\s"'`]/g, '').replace(/^0[xX]/, '').toUpperCase();
 			},
 
 			// 统一入口：按当前通道分流
@@ -807,7 +859,11 @@
 			async refreshBlueKey() {
 				const idc = (this.checkForm && this.checkForm.idc) || '';
 				const code = (this.checkForm && this.checkForm.code) || '';
-				if (!idc || !code) return;
+				if (!idc || !code) {
+					this.appendTestLog('[BN] 00 未填 IDC/code，跳过去密钥，直接用已有缓存');
+					return;
+				}
+				const before = this.getBleCipher();
 				const token = (uni.getStorageSync('userKey') || {}).token || '';
 				try {
 					const res = await new Promise((resolve, reject) => {
@@ -825,11 +881,31 @@
 							fail: err => reject(err)
 						});
 					});
-					if (res && res.code === 1000 && res.content) {
-						this.deviceInfo = Object.assign({}, this.deviceInfo, res.content);
+					// 后台包装方式历史上有 content / data / result 三种，key 也可能直接是字符串
+					const body = res || {};
+					const payload = body.content || body.data || body.result || null;
+					const keyRaw = this.pickCipherField(payload);
+					const ok = Number(body.code) === 1000 || String(body.code) === '1000';
+					this.appendTestLog('[BN] 00 取密钥 code=' + body.code + ' msg=' + (body.msg || '-') +
+						' 返回keyLen=' + keyRaw.replace(/[\s"'`]/g, '').replace(/^0[xX]/, '').length);
+					if (ok && payload) {
+						this.deviceInfo = Object.assign({}, this.deviceInfo, payload);
+						const after = this.getBleCipher();
+						const keyLine = '[KEY] 02 接口返回密钥 key=' + (after || '(空)') +
+							' keyLen=' + after.length + ' changed=' + (after !== before);
+						this.appendTestLog(keyLine);
+						console.log(keyLine);
+					} else {
+						this.appendTestLog('[BN] 00 接口没给出可用密钥，继续用缓存 tail=' +
+							(before ? before.slice(-4) : '(空)'));
+						this.appendTestLog('[KEY] 02 接口没给密钥，当前用的仍是 key=' + (before || '(空)'));
 					}
 				} catch (e) {
-					// 刷新失败不影响主流程，继续用缓存里的密钥
+					// 取密钥失败不拦主流程，但必须留痕：否则表现就是"设备回 06 无效授权"但看不出原因
+					this.appendTestLog('[BN] 00 取密钥请求失败：' +
+						((e && (e.errMsg || e.message)) || e) + '，继续用缓存 tail=' +
+						(before ? before.slice(-4) : '(空)'));
+					this.appendTestLog('[KEY] 02 请求失败，当前用的仍是 key=' + (before || '(空)'));
 				}
 			},
 
@@ -842,10 +918,18 @@
 				// 一次性链路：点按钮 → 扫描连接 → 下发 → 等应答 → 断开，页面不保留连接
 				const idc = this.getBleIdc();
 				// 发指令前先取一次最新密钥（key 会变，旧 key 会被设备静默丢弃）
+				const keyBefore = this.getBleCipher();
+				// 每次控制前从后台取一次最新密钥（key 会随绑定/换绑变化，旧 key 设备会判无效授权）
 				await this.refreshBlueKey();
 				const cipher = this.getBleCipher();
 				const actionName = this.getTestActionText(action.command);
 				const tag = tips.LogBleTag[this.lang];
+
+				// 控制类指令的排查日志：设备回 06 是"无效授权"，本质是密文对不上，
+				// 这里把 key 长度 / 是否刷新到新 key 打出来，能直接分清是 key 没取到还是设备不认
+				this.appendTestLog('[BN] 01 idc=' + idc + ' keyLen=' + cipher.length +
+					' keyTail=' + (cipher ? cipher.slice(-4) : '(空)') +
+					' keyChanged=' + (cipher !== keyBefore));
 
 				this.setTestStatus(action.command, 'testing');
 				this.appendTestLog('🔵 ' + tag + ' ' + tips.StartActionLog[this.lang].replace('{action}', actionName).replace('{idc}', idc));
@@ -855,14 +939,28 @@
 				});
 
 				try {
+					// 把引擎实际写出的整帧抓到页面日志里，方便和"能开锁的那个程序"抓的包逐字节对比
+					ble.setLogListener((line) => {
+						if (line.indexOf('frame ') === 0) {
+							this.appendTestLog('[BN] 03 发送帧 ' + line.slice(6));
+						}
+					});
 					const res = await ble.sendOnce({
 						idc,
 						pwd: cipher,
 						type: action.sendType
 					});
 					const success = res.resultCode === 0;
+					const codeHex = typeof res.resultCode === 'number' ?
+						'0x' + res.resultCode.toString(16).toUpperCase().padStart(2, '0') : '--';
+					this.appendTestLog('[BN] 02 resultCode=' + codeHex + ' controlType=' + res.controlType +
+						' serial=' + res.serial + ' keyLen=' + cipher.length);
 					this.setTestStatus(action.command, success ? 'success' : 'fail');
 					this.appendTestLog((success ? '✅ ' : '❌ ') + tag + ' ' + this.bleResultText(res));
+					if (!success && res.resultCode === 6) {
+						this.appendTestLog('[BN] 02 设备回 06 无效授权：这把 key 设备不认。' +
+							'与 APN、组帧无关，需要在后台重新绑定/重新下发密钥后再试');
+					}
 				} catch (err) {
 					this.setTestStatus(action.command, 'fail');
 					this.appendTestLog('❌ ' + tag + ' ' + this.bleErrText(err));
@@ -872,8 +970,153 @@
 						showCancel: false
 					});
 				} finally {
+					ble.setLogListener(null);
 					uni.hideLoading();
 				}
+			},
+
+			/* ==================== APN 修改（debugType 0x05） ==================== */
+			// 组帧 / 解析 / 校验全部在 utils/ble/apn.js（从参考实现抽离），发送复用 ble.sendOnce，
+			// 蓝牙底层（扫描 / 连接 / 分包 / 写类型 / 重试）一行没动。
+			// 日志统一 ' [APN] 序号 ' 前缀，序号后面跟相对点击时刻的耗时，真机排查按序号看断点在哪一步。
+
+			toggleApn() {
+				this.apnPanel = !this.apnPanel;
+				this.appendTestLog('[APN] 00 面板' + (this.apnPanel ? '展开' : '收起'));
+			},
+
+			async handleSetApn() {
+				if (this.apnSaving) {
+					this.appendTestLog('[APN] 00 忽略重复点击（发送中）');
+					return;
+				}
+				if (!this.validateBeforeOperate()) return;
+
+				const startedAt = Date.now();
+				const spent = () => (Date.now() - startedAt) + 'ms';
+				const log = (step, msg) => {
+					const line = '[APN] ' + step + ' ' + msg;
+					this.appendTestLog(line);
+					// 同时打控制台，HBuilderX 真机调试时能直接复制整段日志
+					console.log(line);
+				};
+
+				const apnName = (this.apnForm.apn || '').trim();
+				const userName = (this.apnForm.user || '').trim();
+				const passWord = (this.apnForm.pass || '').trim();
+				// 设备只认单串「APN,USERNAME,PASSWORD」，空用户名/密码就是连着的两个逗号
+				const composed = apnName + ',' + userName + ',' + passWord;
+
+				log('01', '入口 channel=' + this.channel + ' lang=' + this.lang);
+				log('02', '入参 APN=' + JSON.stringify(apnName) + '(' + apnName.length + '字) USER=' +
+					JSON.stringify(userName) + '(' + userName.length + '字) PASS=' +
+					JSON.stringify(passWord) + '(' + passWord.length + '字)');
+				log('03', '拼装成设备要求的单串: ' + JSON.stringify(composed));
+
+				const check = apn.checkApnInput(composed);
+				log('04', '校验 ok=' + check.ok + ' 逗号数=' + check.commaCount + ' reason=' + (check.reason || '-'));
+				if (!check.ok) {
+					log('04', '拦截：' + check.detail);
+					uni.showToast({
+						title: check.detail,
+						icon: 'none'
+					});
+					return;
+				}
+
+				const idc = this.getBleIdc();
+				if (!idc) {
+					log('05', '中断：没取到 IDC，无法发起蓝牙');
+					return;
+				}
+				log('05', 'IDC=' + idc);
+
+				let frame;
+				try {
+					frame = apn.buildApnFrame(composed);
+				} catch (e) {
+					log('06', '组帧失败: ' + ((e && e.message) || e));
+					uni.showModal({
+						title: tips.ApnFail[this.lang],
+						content: String((e && e.message) || e),
+						showCancel: false
+					});
+					return;
+				}
+				log('06', '组帧完成 ' + apn.describeApnFrame(frame));
+
+				this.apnSaving = true;
+				uni.showLoading({
+					title: tips.ExecutingCommand[this.lang],
+					mask: true
+				});
+
+				let res = null;
+				let failure = null;
+				try {
+					// 只把帧级日志（写入 / 回包 / 重试 / 分包）桥到页面，别把整段引擎日志刷进来
+					ble.setLogListener((line) => {
+						if (/write|packet|retry|notify|chunk/i.test(line)) {
+							this.appendTestLog('[APN-L] ' + line);
+						}
+					});
+					log('07', '开始发送 expect=7(debug) 帧长=' + frame.frameLen + 'B timeout=' +
+						APN_TIMEOUT + 'ms repeat=' + APN_REPEAT);
+					res = await ble.sendOnce({
+						idc,
+						hex: frame.hex,
+						expect: 7,
+						timeout: APN_TIMEOUT,
+						repeat: APN_REPEAT
+					});
+					log('08', '收到回包 controlType=' + (res && res.controlType) + ' serial=' +
+						(res && res.serial) + ' 耗时=' + spent());
+				} catch (e) {
+					failure = e;
+					log('09', '发送/等回包异常 code=' + ((e && e.code) || '-') + ' msg=' +
+						((e && e.message) || e) + ' 耗时=' + spent());
+					if (e && e.extra) log('09', '异常附加上下文=' + JSON.stringify(e.extra));
+				} finally {
+					ble.setLogListener(null);
+				}
+
+				let success = false;
+				if (res && res.result) {
+					const r = res.result;
+					const typeHex = typeof r.DebugType === 'number' ? r.DebugType.toString(16).toUpperCase() : '--';
+					log('10', '解析 DebugType=0x' + typeHex + '(' + r.DebugTypeText + ') DebugRes=' +
+						r.DebugRes + '(' + r.DebugResText + ')');
+					log('10', '回包原文 ' + r.rawHex);
+					success = r.success === true;
+				} else if (res) {
+					log('10', '回包结构异常：没有 result 字段，对象=' + JSON.stringify(res));
+				}
+
+				uni.hideLoading();
+				this.apnSaving = false;
+				log('11', '结束 success=' + success + ' 总耗时=' + spent());
+
+				if (success) {
+					this.appendTestLog('✅ ' + tips.LogBleTag[this.lang] + ' ' + tips.ApnSuccess[this.lang]);
+					uni.showToast({
+						title: tips.ApnSuccess[this.lang],
+						icon: 'none'
+					});
+					this.apnPanel = false;
+					return;
+				}
+
+				this.appendTestLog('❌ ' + tips.LogBleTag[this.lang] + ' ' + tips.ApnFail[this.lang]);
+				// 无回包是这台设备最常见的情况，单独提示排查方向
+				if (failure && failure.code === ble.ERR.NO_RESPONSE) {
+					log('11', '排查提示：设备没回 09 9A。先用开锁/状态查询确认链路是否通，' +
+						'链路通仍不回则大概率是这台固件不实现 0999/0x05');
+				}
+				uni.showModal({
+					title: tips.ResultTitle[this.lang],
+					content: failure ? this.bleErrText(failure) : tips.ApnFail[this.lang],
+					showCancel: false
+				});
 			},
 
 			// 蓝牙错误码 → 本地化文案
@@ -1392,6 +1635,79 @@
 
 	.channel-btn__text--ghost {
 		color: #6b7280;
+	}
+
+	/* APN 修改 */
+	.apn-panel {
+		margin-top: 18rpx;
+		padding-top: 14rpx;
+		border-top: 1rpx solid #eef1f5;
+	}
+
+	.apn-row {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		height: 56rpx;
+	}
+
+	.apn-label {
+		font-size: 24rpx;
+		color: #6b7280;
+	}
+
+	.apn-arrow {
+		font-size: 30rpx;
+		color: #b8bfcc;
+		transform: rotate(90deg);
+		transition: transform 0.2s;
+	}
+
+	.apn-arrow--up {
+		transform: rotate(-90deg);
+	}
+
+	.apn-body {
+		padding-top: 6rpx;
+	}
+
+	.apn-field {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		height: 80rpx;
+		margin-bottom: 12rpx;
+		padding: 0 20rpx;
+		background-color: #f7f9fc;
+		border-radius: 12rpx;
+	}
+
+	.apn-field__label {
+		width: 150rpx;
+		font-size: 24rpx;
+		color: #9099a6;
+	}
+
+	.apn-field__input {
+		flex: 1;
+		font-size: 26rpx;
+		color: #1a1a1a;
+	}
+
+	.apn-ph {
+		color: #c3c9d4;
+	}
+
+	.apn-actions {
+		display: flex;
+		flex-direction: row;
+		justify-content: flex-end;
+		margin-top: 6rpx;
+	}
+
+	.apn-actions .channel-btn {
+		margin-left: 16rpx;
 	}
 
 	/* 网络检测 */

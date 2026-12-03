@@ -54,6 +54,14 @@ function nextSerialBytes() {
 }
 
 /**
+ * 对外暴露流水号自增（2 字节，高位在前）
+ * @returns {Array}
+ */
+function nextSerial() {
+	return nextSerialBytes()
+}
+
+/**
  * 组包并转成大写十六进制字符串
  * @param {Array} content 内容字节
  * @returns {String}
@@ -61,6 +69,15 @@ function nextSerialBytes() {
 function pack(content) {
 	const bytes = utils.crcEncrypt(getCrcTable(), content, getHeader())
 	return utils.buf2hex(bytes)
+}
+
+/**
+ * 对外暴露「拼一帧」：给 apn.js 这类自带协议体的模块复用同一套包头 / CRC
+ * @param {Array} content 内容字节
+ * @returns {String} 十六进制报文
+ */
+function packFrame(content) {
+	return pack(content)
 }
 
 /*---------------------------------------------------------------*/
@@ -199,7 +216,9 @@ export default {
 	getDeviceDevSPINFO,
 	getGPSDataCmd,
 	getNormalCmd,
-	getLastSerialNum
+	getLastSerialNum,
+	packFrame,
+	nextSerial
 }
 
 export {
@@ -214,5 +233,7 @@ export {
 	getDeviceDevSPINFO,
 	getGPSDataCmd,
 	getNormalCmd,
-	getLastSerialNum
+	getLastSerialNum,
+	packFrame,
+	nextSerial
 }
