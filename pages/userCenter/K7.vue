@@ -19,11 +19,51 @@
 					<button class="bind-device-btn" :disabled="!checkForm.idc || !checkForm.code || isDeviceBound"
 						@tap="handleDeviceBind">{{tips.StartCheck[lang]}}</button>
 				</view>
+			</view>
 
-				<view class="section-divider"></view>
+			<!-- ===== APN 修改：独立卡片，视觉上与绑定 / 上传区分开 ===== -->
+			<view class="apn-card">
+				<view class="apn-card__head click-effect" @tap="toggleApn">
+					<view class="apn-card__title-wrap">
+						<text class="apn-card__dot"></text>
+						<text class="apn-card__title">{{tips.ApnConfigLabel[lang]}}</text>
+					</view>
+					<view :class="['apn-toggle', apnPanel ? 'apn-toggle--open' : '']">
+						<text class="apn-toggle__text">{{apnPanel ? tips.Collapse[lang] : tips.Expand[lang]}}</text>
+						<text :class="['apn-toggle__arrow', apnPanel ? 'apn-toggle__arrow--up' : '']"</text>
+					</view>
+				</view>
+				<text class="apn-note">{{tips.ApnBleOnly[lang]}}</text>
+				<view class="apn-body" v-if="apnPanel">
+					<view class="apn-field">
+						<text class="apn-field__label">{{tips.ApnFieldApn[lang]}}</text>
+						<input class="apn-field__input" v-model="apnForm.apn" maxlength="30"
+							:placeholder="tips.ApnFieldApn[lang]" placeholder-class="apn-ph" />
+					</view>
+					<view class="apn-field">
+						<text class="apn-field__label">{{tips.ApnFieldUser[lang]}}</text>
+						<input class="apn-field__input" v-model="apnForm.user" maxlength="20"
+							:placeholder="tips.ApnFieldUser[lang]" placeholder-class="apn-ph" />
+					</view>
+					<view class="apn-field">
+						<text class="apn-field__label">{{tips.ApnFieldPwd[lang]}}</text>
+						<input class="apn-field__input" v-model="apnForm.pass" maxlength="20"
+							:placeholder="tips.ApnFieldPwd[lang]" placeholder-class="apn-ph" />
+					</view>
+					<view class="apn-actions">
+						<view class="channel-btn channel-btn--ghost click-effect" @tap="toggleApn">
+							<text class="channel-btn__text channel-btn__text--ghost">{{tips.Cancel[lang]}}</text>
+						</view>
+						<view class="channel-btn click-effect" @tap="handleSetApn">
+							<text class="channel-btn__text">{{tips.Save[lang]}}</text>
+						</view>
+					</view>
+				</view>
+			</view>
 
-				<!-- ===== 图片上传 ===== -->
-				<view class="image-upload-section">
+			<!-- ===== 图片上传 / 通道 / 检测 ===== -->
+			<view class="main-content-card main-content-card--gap">
+					<view class="image-upload-section">
 					<view class="upload-title">{{tips.UploadScenePhotos[lang]}}</view>
 					<view class="upload-tip">{{tips.UploadTipK7[lang]}}</view>
 
@@ -244,38 +284,6 @@
 						<view :class="['channel-item', channel === 'bluetooth' ? 'channel-item--active' : '']"
 							@tap="setChannel" data-channel="bluetooth">
 							<text class="channel-item__text">{{tips.ChannelBluetooth[lang]}}</text>
-						</view>
-					</view>
-					<!-- APN 修改（蓝牙 debug 指令 debugType 0x05） -->
-					<view class="apn-panel" v-if="channel === 'bluetooth'">
-						<view class="apn-row click-effect" @tap="toggleApn">
-							<text class="apn-label">{{tips.ApnConfigLabel[lang]}}</text>
-							<text :class="['apn-arrow', apnPanel ? 'apn-arrow--up' : '']">›</text>
-						</view>
-						<view class="apn-body" v-if="apnPanel">
-							<view class="apn-field">
-								<text class="apn-field__label">{{tips.ApnFieldApn[lang]}}</text>
-								<input class="apn-field__input" v-model="apnForm.apn" maxlength="30"
-									:placeholder="tips.ApnFieldApn[lang]" placeholder-class="apn-ph" />
-							</view>
-							<view class="apn-field">
-								<text class="apn-field__label">{{tips.ApnFieldUser[lang]}}</text>
-								<input class="apn-field__input" v-model="apnForm.user" maxlength="20"
-									:placeholder="tips.ApnFieldUser[lang]" placeholder-class="apn-ph" />
-							</view>
-							<view class="apn-field">
-								<text class="apn-field__label">{{tips.ApnFieldPwd[lang]}}</text>
-								<input class="apn-field__input" v-model="apnForm.pass" maxlength="20"
-									:placeholder="tips.ApnFieldPwd[lang]" placeholder-class="apn-ph" />
-							</view>
-							<view class="apn-actions">
-								<view class="channel-btn channel-btn--ghost click-effect" @tap="toggleApn">
-									<text class="channel-btn__text channel-btn__text--ghost">{{tips.Cancel[lang]}}</text>
-								</view>
-								<view class="channel-btn click-effect" @tap="handleSetApn">
-									<text class="channel-btn__text">{{tips.Save[lang]}}</text>
-								</view>
-							</view>
 						</view>
 					</view>
 				</view>
@@ -1477,6 +1485,11 @@
 		box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.06);
 	}
 
+	/* 被 APN 卡片隔开的第二张主卡，需要自己带间距 */
+	.main-content-card--gap {
+		margin-top: 24rpx;
+	}
+
 	.section-divider {
 		height: 1rpx;
 		background-color: #f0f0f0;
@@ -1806,35 +1819,89 @@
 		color: #6b7280;
 	}
 
-	/* APN 修改 */
-	.apn-panel {
-		margin-top: 18rpx;
-		padding-top: 14rpx;
-		border-top: 1rpx solid #eef1f5;
+	/* APN 修改：独立卡片 */
+	.apn-card {
+		margin-top: 24rpx;
+		padding: 24rpx 28rpx;
+		background-color: #f7faff;
+		border: 1rpx solid #d9e7ff;
+		border-radius: 20rpx;
+		box-shadow: 0 6rpx 18rpx rgba(0, 90, 255, 0.07);
 	}
 
-	.apn-row {
+	.apn-card__head {
 		display: flex;
 		flex-direction: row;
 		align-items: center;
 		justify-content: space-between;
-		height: 56rpx;
+		padding: 6rpx 0 10rpx;
 	}
 
-	.apn-label {
+	.apn-card__title-wrap {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.apn-card__dot {
+		width: 8rpx;
+		height: 30rpx;
+		border-radius: 4rpx;
+		background-color: #007aff;
+		margin-right: 14rpx;
+	}
+
+	.apn-card__title {
+		font-size: 29rpx;
+		font-weight: bold;
+		color: #1a1a1a;
+	}
+
+	/* 明确的展开/收起入口：文字 + 箭头一起做成胶囊 */
+	.apn-toggle {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		padding: 8rpx 20rpx;
+		border-radius: 100rpx;
+		background-color: #e8f1ff;
+		border: 1rpx solid #cfe0ff;
+	}
+
+	.apn-toggle--open {
+		background-color: #fff;
+		border-color: #cfe0ff;
+	}
+
+	.apn-toggle__text {
 		font-size: 24rpx;
-		color: #6b7280;
+		color: #007aff;
+		font-weight: 500;
 	}
 
-	.apn-arrow {
-		font-size: 30rpx;
-		color: #b8bfcc;
-		transform: rotate(90deg);
+	.apn-toggle__arrow {
+		font-size: 26rpx;
+		color: #007aff;
+		margin-left: 8rpx;
+		line-height: 1;
 		transition: transform 0.2s;
 	}
 
-	.apn-arrow--up {
-		transform: rotate(-90deg);
+	.apn-toggle__arrow--up {
+		transform: rotate(180deg);
+	}
+
+	/* APN 段落的强制说明：只能蓝牙下发，别让现场误以为联网也能改 */
+	.apn-note {
+		display: block;
+		font-size: 22rpx;
+		color: #6b7a90;
+		line-height: 1.5;
+		background-color: #fff;
+		border-left: 4rpx solid #a9c8ff;
+		border-radius: 8rpx;
+		padding: 10rpx 14rpx;
+		margin: 4rpx 0 14rpx;
 	}
 
 	.apn-body {
@@ -1848,7 +1915,8 @@
 		height: 80rpx;
 		margin-bottom: 12rpx;
 		padding: 0 20rpx;
-		background-color: #f7f9fc;
+		background-color: #fff;
+		border: 1rpx solid #d9e7ff;
 		border-radius: 12rpx;
 	}
 
