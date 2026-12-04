@@ -7,12 +7,14 @@
 				<!-- ===== 设备绑定 ===== -->
 				<view class="device-bind-section">
 					<view class="form-item">
-						<text class="form-label">{{tips.DeviceSN[lang]}}：</text>
-						<input v-model="checkForm.idc" class="form-input" :placeholder="tips.PleaseEnterSN[lang]" />
+						<text class="form-label">{{tips.DeviceSN[lang]}}</text>
+						<input v-model="checkForm.idc" class="form-input" :placeholder="tips.PleaseEnterSN[lang]"
+							placeholder-class="form-ph" />
 					</view>
 					<view class="form-item">
-						<text class="form-label">{{tips.CodeLabel[lang]}}：</text>
-						<input v-model="checkForm.code" class="form-input" :placeholder="tips.PleaseEnterCode[lang]" />
+						<text class="form-label">{{tips.CodeLabel[lang]}}</text>
+						<input v-model="checkForm.code" class="form-input" :placeholder="tips.PleaseEnterCode[lang]"
+							placeholder-class="form-ph" />
 					</view>
 					<button class="bind-device-btn" :disabled="!checkForm.idc || !checkForm.code || isDeviceBound"
 						@tap="handleDeviceBind">{{tips.StartCheck[lang]}}</button>
@@ -29,7 +31,12 @@
 					<view class="category-upload-wrapper">
 						<!-- 1. 车辆名牌 -->
 						<view class="upload-item">
-							<view class="upload-label">{{tips.VehicleNamePlateReq[lang]}}</view>
+							<view class="upload-label-row">
+								<text class="upload-label">{{tips.VehicleNamePlateReq[lang]}}</text>
+								<text :class="['upload-count', imageGroups.namePlate.length ? 'upload-count--ok' : '']">
+									{{imageGroups.namePlate.length}}/9
+								</text>
+							</view>
 							<view class="image-list">
 								<view class="image-item demo-image-item" @tap="previewDemoImg"
 									data-src="https://k1sw.wiselink.net.cn/img/app2.0/k7/vehicle_nameplate.png">
@@ -51,7 +58,12 @@
 
 						<!-- 2. 钥匙焊接图 -->
 						<view class="upload-item">
-							<view class="upload-label">{{tips.KeyWeldingReq[lang]}}</view>
+							<view class="upload-label-row">
+								<text class="upload-label">{{tips.KeyWeldingReq[lang]}}</text>
+								<text :class="['upload-count', imageGroups.acc.length ? 'upload-count--ok' : '']">
+									{{imageGroups.acc.length}}/9
+								</text>
+							</view>
 							<view class="image-list">
 								<view class="image-item demo-image-item" @tap="previewDemoImg"
 									data-src="https://k1sw.wiselink.net.cn/img/app2.0/k7/key_welding_diagram.png">
@@ -73,7 +85,12 @@
 
 						<!-- 3. 风控线束图 -->
 						<view class="upload-item">
-							<view class="upload-label">{{tips.RiskWiringReq[lang]}}</view>
+							<view class="upload-label-row">
+								<text class="upload-label">{{tips.RiskWiringReq[lang]}}</text>
+								<text :class="['upload-count', imageGroups.constant.length ? 'upload-count--ok' : '']">
+									{{imageGroups.constant.length}}/9
+								</text>
+							</view>
 							<view class="image-list">
 								<view class="image-item demo-image-item" @tap="previewDemoImg"
 									data-src="https://k1sw.wiselink.net.cn/img/app2.0/k7/risk_control_wiring.png">
@@ -95,7 +112,12 @@
 
 						<!-- 4. 回避器图 -->
 						<view class="upload-item">
-							<view class="upload-label">{{tips.AvoiderReq[lang]}}</view>
+							<view class="upload-label-row">
+								<text class="upload-label">{{tips.AvoiderReq[lang]}}</text>
+								<text :class="['upload-count', imageGroups.ground.length ? 'upload-count--ok' : '']">
+									{{imageGroups.ground.length}}/9
+								</text>
+							</view>
 							<view class="image-list">
 								<view class="image-item demo-image-item" @tap="previewDemoImg"
 									data-src="https://k1sw.wiselink.net.cn/img/app2.0/k7/avoider_diagram.png">
@@ -117,7 +139,12 @@
 
 						<!-- 5. ACC接线图 独立分组 accWiring -->
 						<view class="upload-item">
-							<view class="upload-label">{{tips.AccWiringReq[lang]}}</view>
+							<view class="upload-label-row">
+								<text class="upload-label">{{tips.AccWiringReq[lang]}}</text>
+								<text :class="['upload-count', imageGroups.accWiring.length ? 'upload-count--ok' : '']">
+									{{imageGroups.accWiring.length}}/9
+								</text>
+							</view>
 							<view class="image-list">
 								<view class="image-item demo-image-item" @tap="previewDemoImg"
 									data-src="https://k1sw.wiselink.net.cn/img/app2.0/k7/acc_wiring_diagram.png">
@@ -139,7 +166,12 @@
 
 						<!-- 6. 常火接线图 独立分组 constantPower -->
 						<view class="upload-item">
-							<view class="upload-label">{{tips.ConstantPowerReq[lang]}}</view>
+							<view class="upload-label-row">
+								<text class="upload-label">{{tips.ConstantPowerReq[lang]}}</text>
+								<text :class="['upload-count', imageGroups.constantPower.length ? 'upload-count--ok' : '']">
+									{{imageGroups.constantPower.length}}/9
+								</text>
+							</view>
 							<view class="image-list">
 								<view class="image-item demo-image-item" @tap="previewDemoImg"
 									data-src="https://k1sw.wiselink.net.cn/img/app2.0/k7/constant_power_wiring.png">
@@ -163,7 +195,12 @@
 
 						<!-- 7. 应急感应区域图 独立分组 emergencyArea -->
 						<view class="upload-item">
-							<view class="upload-label">{{tips.EmergencyReq[lang]}}</view>
+							<view class="upload-label-row">
+								<text class="upload-label">{{tips.EmergencyReq[lang]}}</text>
+								<text :class="['upload-count', imageGroups.emergencyArea.length ? 'upload-count--ok' : '']">
+									{{imageGroups.emergencyArea.length}}/9
+								</text>
+							</view>
 							<view class="image-list">
 								<view class="image-item demo-image-item" @tap="previewDemoImg"
 									data-src="https://k1sw.wiselink.net.cn/img/app2.0/k7/emergency_sensing_area.png">
@@ -209,10 +246,6 @@
 							<text class="channel-item__text">{{tips.ChannelBluetooth[lang]}}</text>
 						</view>
 					</view>
-					<view class="channel-foot" v-if="channel === 'bluetooth'">
-						<text class="channel-hint">{{tips.BleHint[lang]}}</text>
-						<text class="channel-hint channel-hint--sub">{{tips.BleOnceHint[lang]}}</text>
-					</view>
 					<!-- APN 修改（蓝牙 debug 指令 debugType 0x05） -->
 					<view class="apn-panel" v-if="channel === 'bluetooth'">
 						<view class="apn-row click-effect" @tap="toggleApn">
@@ -247,64 +280,82 @@
 					</view>
 				</view>
 
-				<!-- ===== 网络检测 ===== -->
+				<!-- ===== 检测项 ===== -->
 				<view class="network-check-section">
-					<view class="section-title"><text
-							:class="['title-text', isNetworkTestFinished ? 'finished' : '']">{{testSectionTitle}}</text></view>
+					<view class="section-title">
+						<text :class="['title-text', isChannelTestFinished ? 'finished' : '']">{{testSectionTitle}}</text>
+						<text class="section-status" v-if="isChannelTestFinished">✅ {{tips.CompletedBadge[lang]}}</text>
+					</view>
 					<view class="network-test-container"
-						:style="{pointerEvents: isNetworkTestFinished ? 'none' : 'auto'}">
-						<view class="test-header"><text>{{tips.NetworkModeActions[lang]}}</text><text class="finish-tip"
-								v-if="isNetworkTestFinished">✅ {{tips.CompletedBadge[lang]}}</text></view>
+						:style="{pointerEvents: isChannelTestFinished ? 'none' : 'auto'}">
 						<view class="test-btn-group">
 							<view class="test-btn-item click-effect" @tap="handleTest" data-type="lock">
-								<text>{{tips.UnlockCmd[lang]}}</text>
-								<text :class="['test-status', networkTestStatus.lockStatus]">
-									<text v-if="networkTestStatus.lockStatus ==='success'">{{tips.TestSuccess[lang]}}</text>
-									<text v-if="networkTestStatus.lockStatus ==='testing'">{{tips.Testing[lang]}}</text>
-									<text v-if="networkTestStatus.lockStatus ==='fail'">{{tips.TestFailed[lang]}}</text>
+								<text class="test-btn-text">{{tips.UnlockCmd[lang]}}</text>
+								<text :class="['test-status', currentTestStatus.lockStatus]">
+									<text v-if="currentTestStatus.lockStatus ==='success'">{{tips.TestSuccess[lang]}}</text>
+									<text v-if="currentTestStatus.lockStatus ==='testing'">{{tips.Testing[lang]}}</text>
+									<text v-if="currentTestStatus.lockStatus ==='fail'">{{tips.TestFailed[lang]}}</text>
 								</text>
 							</view>
 							<view class="test-btn-item click-effect" @tap="handleTest" data-type="unlock">
-								<text>{{tips.LockCmd[lang]}}</text>
-								<text :class="['test-status', networkTestStatus.unlockStatus]">
-									<text v-if="networkTestStatus.unlockStatus ==='success'">{{tips.TestSuccess[lang]}}</text>
-									<text v-if="networkTestStatus.unlockStatus ==='testing'">{{tips.Testing[lang]}}</text>
-									<text v-if="networkTestStatus.unlockStatus ==='fail'">{{tips.TestFailed[lang]}}</text>
+								<text class="test-btn-text">{{tips.LockCmd[lang]}}</text>
+								<text :class="['test-status', currentTestStatus.unlockStatus]">
+									<text v-if="currentTestStatus.unlockStatus ==='success'">{{tips.TestSuccess[lang]}}</text>
+									<text v-if="currentTestStatus.unlockStatus ==='testing'">{{tips.Testing[lang]}}</text>
+									<text v-if="currentTestStatus.unlockStatus ==='fail'">{{tips.TestFailed[lang]}}</text>
 								</text>
 							</view>
 							<view class="test-btn-item click-effect" @tap="handleTest" data-type="findCar">
-								<text>{{tips.FindCarCmd[lang]}}</text>
-								<text :class="['test-status', networkTestStatus.findCarStatus]">
-									<text v-if="networkTestStatus.findCarStatus ==='success'">{{tips.TestSuccess[lang]}}</text>
-									<text v-if="networkTestStatus.findCarStatus ==='testing'">{{tips.Testing[lang]}}</text>
-									<text v-if="networkTestStatus.findCarStatus ==='fail'">{{tips.TestFailed[lang]}}</text>
+								<text class="test-btn-text">{{tips.FindCarCmd[lang]}}</text>
+								<text :class="['test-status', currentTestStatus.findCarStatus]">
+									<text v-if="currentTestStatus.findCarStatus ==='success'">{{tips.TestSuccess[lang]}}</text>
+									<text v-if="currentTestStatus.findCarStatus ==='testing'">{{tips.Testing[lang]}}</text>
+									<text v-if="currentTestStatus.findCarStatus ==='fail'">{{tips.TestFailed[lang]}}</text>
 								</text>
 							</view>
 							<view class="test-btn-item click-effect" @tap="handleTest" data-type="risk">
-								<text>{{tips.RiskBlockCmd[lang]}}</text>
-								<text :class="['test-status', networkTestStatus.riskStatus]">
-									<text v-if="networkTestStatus.riskStatus ==='success'">{{tips.TestSuccess[lang]}}</text>
-									<text v-if="networkTestStatus.riskStatus ==='testing'">{{tips.Testing[lang]}}</text>
-									<text v-if="networkTestStatus.riskStatus ==='fail'">{{tips.TestFailed[lang]}}</text>
+								<text class="test-btn-text">{{tips.RiskBlockCmd[lang]}}</text>
+								<text :class="['test-status', currentTestStatus.riskStatus]">
+									<text v-if="currentTestStatus.riskStatus ==='success'">{{tips.TestSuccess[lang]}}</text>
+									<text v-if="currentTestStatus.riskStatus ==='testing'">{{tips.Testing[lang]}}</text>
+									<text v-if="currentTestStatus.riskStatus ==='fail'">{{tips.TestFailed[lang]}}</text>
 								</text>
 							</view>
 							<view class="test-btn-item click-effect" @tap="handleTest" data-type="cancelRisk">
-								<text>{{tips.CancelBlockCmd[lang]}}</text>
-								<text :class="['test-status', networkTestStatus.cancelRiskStatus]">
-									<text v-if="networkTestStatus.cancelRiskStatus ==='success'">{{tips.TestSuccess[lang]}}</text>
-									<text v-if="networkTestStatus.cancelRiskStatus ==='testing'">{{tips.Testing[lang]}}</text>
-									<text v-if="networkTestStatus.cancelRiskStatus ==='fail'">{{tips.TestFailed[lang]}}</text>
+								<text class="test-btn-text">{{tips.CancelBlockCmd[lang]}}</text>
+								<text :class="['test-status', currentTestStatus.cancelRiskStatus]">
+									<text v-if="currentTestStatus.cancelRiskStatus ==='success'">{{tips.TestSuccess[lang]}}</text>
+									<text v-if="currentTestStatus.cancelRiskStatus ==='testing'">{{tips.Testing[lang]}}</text>
+									<text v-if="currentTestStatus.cancelRiskStatus ==='fail'">{{tips.TestFailed[lang]}}</text>
 								</text>
 							</view>
 						</view>
 					</view>
+					<!-- 两条通道各自独立记状态，必须都跑完才能提交 -->
+					<view class="channel-progress">
+						<view :class="['progress-chip', isBleTestFinished ? 'progress-chip--ok' : '']">
+							<text class="progress-chip__dot"></text>
+							<text class="progress-chip__text">{{tips.BleShort[lang]}} {{isBleTestFinished ? '✓' : '—'}}</text>
+						</view>
+						<view :class="['progress-chip', isNetTestFinished ? 'progress-chip--ok' : '']">
+							<text class="progress-chip__dot"></text>
+							<text class="progress-chip__text">{{tips.NetShort[lang]}} {{isNetTestFinished ? '✓' : '—'}}</text>
+						</view>
+					</view>
+					<view class="submit-hint" v-if="!isNetTestFinished">{{tips.SubmitNeedNetwork[lang]}}</view>
 				</view>
 			</view>
 		</view>
 
 		<!-- ===== 日志 ===== -->
 		<view class="test-log-section">
-			<view class="log-title">{{tips.TestLog[lang]}}</view>
+			<view class="log-title-row">
+				<text class="log-title">{{tips.TestLog[lang]}}</text>
+				<view class="log-actions">
+					<text class="log-action" @tap="copyTestLog">{{tips.LogCopy[lang]}}</text>
+					<text class="log-action" @tap="clearTestLog">{{tips.LogClear[lang]}}</text>
+				</view>
+			</view>
 			<scroll-view scroll-y class="log-content-container" id="logScroll">
 				<view class="log-item" v-for="(item, index) in testLogList" :key="index">{{item}}</view>
 			</scroll-view>
@@ -394,6 +445,7 @@
 				allRequiredImgReady: false,
 				isImageUploaded: false,
 				isUploading: false,
+				// 蓝牙 / 网络 两条通道各自独立记录检测状态，互不影响
 				networkTestStatus: {
 					lockStatus: '',
 					unlockStatus: '',
@@ -401,8 +453,17 @@
 					riskStatus: '',
 					cancelRiskStatus: ''
 				},
+				bleTestStatus: {
+					lockStatus: '',
+					unlockStatus: '',
+					findCarStatus: '',
+					riskStatus: '',
+					cancelRiskStatus: ''
+				},
 				testLogList: [],
-				isNetworkTestFinished: false,
+				isNetTestFinished: false,
+				isBleTestFinished: false,
+				submitReadyLogged: false,
 				canSubmitFinalCheck: false,
 				c_k1sw_link: 'https://k1sw.wiselink.net.cn/',
 				isShowDemo: false,
@@ -438,6 +499,13 @@
 			testSectionTitle() {
 				const dict = this.channel === 'bluetooth' ? tips.BluetoothModeCheck : tips.NetworkModeCheck
 				return dict[this.lang] || dict.enUs
+			},
+			// 当前通道对应的那份状态（模板只认这个，切通道即切换显示）
+			currentTestStatus() {
+				return this.channel === 'bluetooth' ? this.bleTestStatus : this.networkTestStatus
+			},
+			isChannelTestFinished() {
+				return this.channel === 'bluetooth' ? this.isBleTestFinished : this.isNetTestFinished
 			}
 		},
 		onShow() {
@@ -647,27 +715,38 @@
 			checkCanSubmit() {
 				const {
 					networkTestStatus,
+					bleTestStatus,
 					isDeviceBound,
 					isImageUploaded
 				} = this;
-				const {
-					lockStatus,
-					unlockStatus,
-					findCarStatus,
-					riskStatus,
-					cancelRiskStatus
-				} = networkTestStatus;
-				const allTestFinish = lockStatus === 'success' && unlockStatus === 'success' &&
-					findCarStatus === 'success' && riskStatus === 'success' &&
-					cancelRiskStatus === 'success';
-				this.isNetworkTestFinished = allTestFinish
-				const canSubmit = isDeviceBound && isImageUploaded && allTestFinish;
-				this.canSubmitFinalCheck = canSubmit
-				if (allTestFinish) {
+				const allSuccess = (s) => s.lockStatus === 'success' && s.unlockStatus === 'success' &&
+					s.findCarStatus === 'success' && s.riskStatus === 'success' &&
+					s.cancelRiskStatus === 'success';
+				const bleDone = allSuccess(bleTestStatus);
+				const netDone = allSuccess(networkTestStatus);
+				// 分别记录两条通道的完成态，互不覆盖
+				if (bleDone && !this.isBleTestFinished) {
+					this.appendTestLog('✅ ' + this.tips.BluetoothModeCheck[this.lang] + ' ' + this.tips.CompletedBadge[
+						this.lang]);
+				}
+				if (netDone && !this.isNetTestFinished) {
+					this.appendTestLog('✅ ' + this.tips.NetworkModeCheck[this.lang] + ' ' + this.tips.CompletedBadge[
+						this.lang]);
+				}
+				this.isBleTestFinished = bleDone
+				this.isNetTestFinished = netDone
+				// 提交门槛只看网络检测（后台接口那条），蓝牙检测仅作现场辅助，不卡提交
+				const canSubmit = isDeviceBound && isImageUploaded && netDone;
+				if (canSubmit && !this.submitReadyLogged) {
+					this.submitReadyLogged = true;
 					this.appendTestLog('🎉 ' + this.tips.AllTestsComplete[this.lang]);
 				}
+				if (!canSubmit) {
+					this.submitReadyLogged = false
+				}
+				this.canSubmitFinalCheck = canSubmit
 			},
-			validateBeforeOperate() {
+			validateBeforeOperate(needPhotos = true) {
 				const {
 					checkForm,
 					isDeviceBound
@@ -686,15 +765,15 @@
 					});
 					return false;
 				}
-				// 暂时放开「必须先传照片才能检测」的限制（现场常需先验功能再拍照）
-				// 需要恢复时把下面这段的注释去掉即可
-				// if (!this.isImageUploaded) {
-				// 	uni.showToast({
-				// 		title: this.tips.PleaseUploadScenePhotos[this.lang],
-				// 		icon: 'none'
-				// 	});
-				// 	return false;
-				// }
+				// 恢复限制：7 组现场照片全部上传成功后，才允许点检测
+				// 改 APN 属于连接配置，不受照片限制（needPhotos 传 false）
+				if (needPhotos && !this.isImageUploaded) {
+					uni.showToast({
+						title: this.tips.PleaseUploadScenePhotos[this.lang],
+						icon: 'none'
+					});
+					return false;
+				}
 				return true;
 			},
 			async handleDeviceBind() {
@@ -934,7 +1013,7 @@
 					' keyTail=' + (cipher ? cipher.slice(-4) : '(空)') +
 					' keyChanged=' + (cipher !== keyBefore));
 
-				this.setTestStatus(action.command, 'testing');
+				this.setTestStatus(action.command, 'testing', 'bluetooth');
 				this.appendTestLog('🔵 ' + tag + ' ' + tips.StartActionLog[this.lang].replace('{action}', actionName).replace('{idc}', idc));
 				uni.showLoading({
 					title: tips.ExecutingCommand[this.lang],
@@ -978,14 +1057,14 @@
 						'0x' + res.resultCode.toString(16).toUpperCase().padStart(2, '0') : '--';
 					this.appendTestLog('[BN] 02 resultCode=' + codeHex + ' controlType=' + res.controlType +
 						' serial=' + res.serial + ' keyLen=' + cipher.length);
-					this.setTestStatus(action.command, success ? 'success' : 'fail');
+					this.setTestStatus(action.command, success ? 'success' : 'fail', 'bluetooth');
 					this.appendTestLog((success ? '✅ ' : '❌ ') + tag + ' ' + this.bleResultText(res));
 					if (!success && res.resultCode === 6) {
 						this.appendTestLog('[BN] 02 设备回 06 无效授权：这把 key 设备不认。' +
 							'与 APN、组帧无关，需要在后台重新绑定/重新下发密钥后再试');
 					}
 				} catch (err) {
-					this.setTestStatus(action.command, 'fail');
+					this.setTestStatus(action.command, 'fail', 'bluetooth');
 					this.appendTestLog('❌ ' + tag + ' ' + this.bleErrText(err));
 					uni.showModal({
 						title: tips.ResultTitle[this.lang],
@@ -1013,7 +1092,7 @@
 					this.appendTestLog('[APN] 00 忽略重复点击（发送中）');
 					return;
 				}
-				if (!this.validateBeforeOperate()) return;
+				if (!this.validateBeforeOperate(false)) return;
 
 				const startedAt = Date.now();
 				const spent = () => (Date.now() - startedAt) + 'ms';
@@ -1196,7 +1275,7 @@
 					this.appendTestLog(`❌ ${this.tips.LogNetworkTag[this.lang]} ${actionName} ${this.tips.DeviceMissing[this.lang]}`);
 					return;
 				}
-				this.setTestStatus(command, 'testing');
+				this.setTestStatus(command, 'testing', 'network');
 				this.appendTestLog('🚗 ' + this.tips.LogNetworkTag[this.lang] + ' ' + this.tips.StartActionLog[this.lang].replace('{action}', actionName).replace('{idc}', checkForm.idc));
 
 				const reqUrl = `${c_k1sw_link}dzBussinessMobileApi/operation`;
@@ -1216,20 +1295,20 @@
 					const body = await u_operation(reqData);
 					const resData = body || {};
 					if (resData.code === 1000) {
-						this.setTestStatus(command, 'success');
+						this.setTestStatus(command, 'success', 'network');
 						this.appendTestLog('✅ ' + this.tips.LogNetworkTag[this.lang] + ' ' + this.tips.ActionSuccessLog[this.lang].replace('{action}', actionName));
 					} else {
-						this.setTestStatus(command, 'fail');
+						this.setTestStatus(command, 'fail', 'network');
 						this.appendTestLog('❌ ' + this.tips.LogNetworkTag[this.lang] + ' ' + this.tips.ActionFailLog[this.lang].replace('{action}', actionName).replace('{reason}', resData.msg || this.tips.UnknownReason[this.lang]));
 					}
 				} catch (err) {
-					this.setTestStatus(command, 'fail');
+					this.setTestStatus(command, 'fail', 'network');
 					this.appendTestLog('❌ ' + this.tips.LogNetworkTag[this.lang] + ' ' + this.tips.ActionFailLog[this.lang].replace('{action}', actionName).replace('{reason}', (err && (err.msg || err.errMsg)) || this.tips.UnknownReason[this.lang]));
 				} finally {
 					uni.hideLoading();
 				}
 			},
-			setTestStatus(command, status) {
+			setTestStatus(command, status, channel) {
 				const statusKeyMap = {
 					3: 'lockStatus',
 					1: 'unlockStatus',
@@ -1238,10 +1317,12 @@
 					6: 'cancelRiskStatus'
 				};
 				const key = statusKeyMap[command];
-				if (key) {
-					this.$set(this.networkTestStatus, key, status)
-					this.checkCanSubmit();
-				}
+				if (!key) return;
+				// 明确写到调用方所属通道，避免蓝牙测试污染网络状态（反之亦然）
+				const targetChannel = channel || this.channel;
+				const target = targetChannel === 'bluetooth' ? this.bleTestStatus : this.networkTestStatus;
+				this.$set(target, key, status)
+				this.checkCanSubmit();
 			},
 			async handleSubmitFinalCheck() {
 				const {
@@ -1336,6 +1417,33 @@
 						}
 					}).exec()
 				})
+			},
+			// 一键复制全部运行日志：现场排查时直接粘给别人，不用截图
+			copyTestLog() {
+				const text = this.testLogList.join('\n');
+				if (!text) return;
+				uni.setClipboardData({
+					data: text,
+					success: () => {
+						uni.showToast({
+							title: this.tips.CopySuccess[this.lang],
+							icon: 'none'
+						});
+					},
+					fail: () => {
+						uni.showToast({
+							title: this.tips.CopyFailed[this.lang],
+							icon: 'none'
+						});
+					}
+				});
+			},
+			clearTestLog() {
+				this.testLogList = [];
+				uni.showToast({
+					title: this.tips.LogCleared[this.lang],
+					icon: 'none'
+				});
 			}
 		}
 	}
@@ -1345,63 +1453,83 @@
 	/* 页面根容器 */
 	.device-check-page {
 		width: 100vw;
-		height: 98vh;
+		height: 100vh;
 		display: flex;
 		flex-direction: column;
 		background-color: #f5f7fa;
 		box-sizing: border-box;
-		padding-bottom: 100rpx;
+		/* 给固定底栏 + iPhone 底部安全区留位，避免最后一块内容被压住 */
+		padding-bottom: calc(112rpx + env(safe-area-inset-bottom));
 	}
 
 	.content-wrapper {
-		flex: 0 0 70%;
+		flex: 1;
+		min-height: 0;
 		overflow-y: auto;
-		padding: 30rpx 20rpx 0;
+		-webkit-overflow-scrolling: touch;
+		padding: 24rpx 24rpx 0;
 	}
 
 	.main-content-card {
 		background-color: #fff;
 		border-radius: 20rpx;
-		padding: 40rpx;
-		box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.08);
+		padding: 32rpx;
+		box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.06);
 	}
 
 	.section-divider {
 		height: 1rpx;
 		background-color: #f0f0f0;
-		margin: 40rpx 0;
+		margin: 28rpx 0;
 	}
 
 	/* 表单 */
+	/* 表单：多语种 label 很长，改成上下排列，避免和输入框抢宽度换行 */
 	.form-item {
 		display: flex;
-		align-items: center;
-		margin-bottom: 24rpx;
+		flex-direction: column;
+		align-items: flex-start;
+		margin-bottom: 22rpx;
 	}
 
 	.form-label {
-		width: 150rpx;
-		font-size: 28rpx;
-		color: #333;
+		width: 100%;
+		font-size: 25rpx;
+		color: #6b7280;
+		margin-bottom: 10rpx;
+		line-height: 1.4;
 	}
 
 	.form-input {
-		flex: 1;
-		height: 70rpx;
-		border: 2rpx solid #eee;
-		border-radius: 10rpx;
-		padding: 0 20rpx;
+		width: 100%;
+		height: 84rpx;
+		background-color: #f7f9fc;
+		border: 1rpx solid #e9eef5;
+		border-radius: 14rpx;
+		padding: 0 22rpx;
 		font-size: 28rpx;
+		color: #1a1a1a;
+		box-sizing: border-box;
 	}
 
+	.form-ph {
+		color: #c3c9d4;
+	}
+
+	/* 主操作按钮统一成居中胶囊，不再通栏 */
 	.bind-device-btn {
-		width: 100%;
+		width: auto;
+		min-width: 340rpx;
+		height: 80rpx;
+		line-height: 80rpx;
+		margin: 8rpx auto 0;
+		padding: 0 64rpx;
 		background-color: #007aff;
 		color: #fff;
-		border-radius: 10rpx;
+		border-radius: 100rpx;
 		font-size: 28rpx;
-		padding: 14rpx 0;
-		margin-top: 10rpx;
+		font-weight: 500;
+		box-shadow: 0 6rpx 16rpx rgba(0, 122, 255, 0.24);
 	}
 
 	/* 图片上传 */
@@ -1412,18 +1540,22 @@
 	}
 
 	.upload-tip {
-		font-size: 24rpx;
-		color: #fa8c16;
-		margin-bottom: 10rpx;
-		line-height: 1.4;
+		font-size: 23rpx;
+		color: #8a8f99;
+		background-color: #f7f9fc;
+		border-left: 4rpx solid #dbe4f0;
+		border-radius: 8rpx;
+		padding: 12rpx 16rpx;
+		margin-bottom: 16rpx;
+		line-height: 1.5;
 	}
 
 	/* 分类上传容器 */
 	.category-upload-wrapper {
 		display: flex;
 		flex-direction: column;
-		gap: 24rpx;
-		margin-bottom: 30rpx;
+		gap: 26rpx;
+		margin-bottom: 28rpx;
 	}
 
 	.upload-item {
@@ -1432,27 +1564,49 @@
 		gap: 12rpx;
 	}
 
+	.upload-label-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
 	.upload-label {
 		font-size: 26rpx;
 		font-weight: 500;
 		color: #333;
 		padding-left: 8rpx;
+		flex: 1;
+	}
+
+	/* 每组已选数量，0 张灰、≥1 张绿，一眼看出还缺哪组 */
+	.upload-count {
+		font-size: 22rpx;
+		color: #b8bfcc;
+		background-color: #f2f4f7;
+		border-radius: 100rpx;
+		padding: 2rpx 14rpx;
+		margin-left: 12rpx;
+	}
+
+	.upload-count--ok {
+		color: #00b42a;
+		background-color: #e6ffed;
 	}
 
 	/* 图片列表 */
 	.image-list {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 16rpx;
+		gap: 12rpx;
 		align-items: flex-start;
 	}
 
 	.image-item {
-		width: 145rpx;
-		height: 145rpx;
+		width: 140rpx;
+		height: 140rpx;
 		border-radius: 12rpx;
 		overflow: hidden;
-		box-shadow: 0 3rpx 8rpx rgba(0, 0, 0, 0.1);
+		box-shadow: 0 3rpx 8rpx rgba(0, 0, 0, 0.08);
 		flex-shrink: 0;
 		position: relative;
 	}
@@ -1506,44 +1660,55 @@
 
 	/* 添加按钮 */
 	.add-image-btn {
-		width: 145rpx;
-		height: 145rpx;
-		border: 2rpx dashed #ccc;
+		width: 140rpx;
+		height: 140rpx;
+		border: 2rpx dashed #d5dce6;
 		border-radius: 12rpx;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		background-color: #fff;
+		background-color: #fafbfd;
 		flex-shrink: 0;
 	}
 
 	.add-icon {
 		font-size: 40rpx;
-		color: #999;
+		color: #b8bfcc;
 	}
 
-	/* 确认上传按钮 */
+	/* 确认上传按钮：与其它主按钮统一为居中胶囊 */
 	.confirm-upload-btn {
-		width: 100%;
+		width: auto;
+		min-width: 340rpx;
+		height: 80rpx;
+		line-height: 80rpx;
+		margin: 0 auto;
+		padding: 0 64rpx;
 		background-color: #07c160;
 		color: #fff;
-		border-radius: 10rpx;
+		border-radius: 100rpx;
 		font-size: 28rpx;
-		padding: 14rpx 0;
+		font-weight: 500;
+		box-shadow: 0 6rpx 16rpx rgba(7, 193, 96, 0.22);
 	}
 
-	button[disabled] {
-		background-color: #ccc !important;
+	/* 只作用于本页三个主按钮，不再全局覆盖 button[disabled] */
+	.bind-device-btn[disabled],
+	.confirm-upload-btn[disabled],
+	.submit-check-btn[disabled] {
+		background-color: #dfe4ec !important;
 		color: #fff !important;
+		box-shadow: none !important;
 	}
 
-	/* 检测通道 */
+	/* 检测通道：嵌在白色主卡内，去掉卡片阴影改成细边框，避免卡套卡发灰 */
 	.channel-card {
-		margin: 30rpx 20rpx 0;
+		margin: 24rpx 0 0;
 		padding: 24rpx;
 		background-color: #fff;
+		border: 1rpx solid #eef1f5;
 		border-radius: 16rpx;
-		box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+		box-shadow: none;
 	}
 
 	.channel-head {
@@ -1614,25 +1779,6 @@
 	.channel-item--active .channel-item__text {
 		color: #007aff;
 		font-weight: bold;
-	}
-
-	.channel-foot {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		margin-top: 18rpx;
-	}
-
-	.channel-hint {
-		width: 100%;
-		font-size: 22rpx;
-		line-height: 1.5;
-		color: #9099a6;
-	}
-
-	.channel-hint--sub {
-		margin-top: 6rpx;
-		color: #a8b0bb;
 	}
 
 	.channel-btn {
@@ -1733,70 +1879,126 @@
 		margin-left: 16rpx;
 	}
 
-	/* 网络检测 */
+	/* 检测区 */
 	.section-title {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		margin-bottom: 24rpx;
+		gap: 14rpx;
+		margin-bottom: 22rpx;
 		font-size: 30rpx;
 		font-weight: bold;
 	}
 
+	.network-check-section {
+		margin-top: 28rpx;
+	}
+
 	.title-text {
-		color: #333;
+		color: #1a1a1a;
 	}
 
 	.title-text.finished {
 		color: #00b42a;
 	}
 
+	/* 完成徽标挪到标题旁，删掉原来的重复小标题行 */
+	.section-status {
+		font-size: 22rpx;
+		font-weight: normal;
+		color: #00b42a;
+		background-color: #e6ffed;
+		border-radius: 100rpx;
+		padding: 4rpx 16rpx;
+	}
+
 	.network-test-container {
 		margin-bottom: 24rpx;
 	}
 
-	.test-header {
+	/* 两条通道的完成度芯片：一眼看出还差哪条通道 */
+	.channel-progress {
 		display: flex;
+		flex-direction: row;
 		align-items: center;
-		justify-content: space-between;
-		font-size: 29rpx;
-		font-weight: bold;
-		margin-bottom: 16rpx;
-		color: #007aff;
+		justify-content: center;
+		gap: 16rpx;
+		margin-top: 4rpx;
 	}
 
-	.finish-tip {
-		font-size: 24rpx;
-		color: #999;
-		font-weight: normal;
+	.progress-chip {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		padding: 8rpx 20rpx;
+		border-radius: 100rpx;
+		background-color: #f2f4f7;
+	}
+
+	.progress-chip__dot {
+		width: 10rpx;
+		height: 10rpx;
+		border-radius: 50%;
+		background-color: #c3c9d4;
+		margin-right: 10rpx;
+	}
+
+	.progress-chip__text {
+		font-size: 23rpx;
+		color: #8a8f99;
+	}
+
+	.progress-chip--ok {
+		background-color: #e6ffed;
+	}
+
+	.progress-chip--ok .progress-chip__dot {
+		background-color: #00b42a;
+	}
+
+	.progress-chip--ok .progress-chip__text {
+		color: #00b42a;
+	}
+
+	.submit-hint {
+		margin-top: 16rpx;
+		text-align: center;
+		font-size: 22rpx;
+		color: #b0b7c3;
+		line-height: 1.5;
 	}
 
 	.test-btn-group {
 		display: flex;
 		flex-direction: column;
-		gap: 20rpx;
+		gap: 16rpx;
 	}
 
 	.test-btn-item {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding: 30rpx 24rpx;
-		background-color: #fafafa;
-		border-radius: 12rpx;
-		box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.04);
+		padding: 26rpx 24rpx;
+		background-color: #f7f9fc;
+		border: 1rpx solid #eef1f5;
+		border-radius: 16rpx;
+	}
+
+	.test-btn-text {
+		font-size: 28rpx;
+		color: #1a1a1a;
 	}
 
 	.click-effect:active {
-		background-color: #eee;
+		background-color: #eef1f5;
 		transform: scale(0.98);
 	}
 
 	.test-status {
-		padding: 8rpx 16rpx;
-		border-radius: 8rpx;
-		font-size: 24rpx;
-		min-width: 100rpx;
+		padding: 6rpx 18rpx;
+		border-radius: 100rpx;
+		font-size: 23rpx;
+		min-width: 92rpx;
 		text-align: center;
 	}
 
@@ -1818,40 +2020,63 @@
 	/* 日志 */
 	.test-log-section {
 		height: 300rpx;
+		flex-shrink: 0;
 		background-color: #fff;
 		border-radius: 16rpx;
 		padding: 20rpx;
-		margin: 30rpx 20rpx 0;
+		margin: 20rpx 24rpx 0;
 		box-sizing: border-box;
 		display: flex;
 		flex-direction: column;
-		box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+		box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.06);
 		overflow: hidden;
+	}
+
+	.log-title-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 12rpx;
+		flex-shrink: 0;
 	}
 
 	.log-title {
 		font-size: 28rpx;
 		font-weight: bold;
-		margin-bottom: 12rpx;
-		flex-shrink: 0;
+	}
+
+	.log-actions {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.log-action {
+		font-size: 24rpx;
+		color: #007aff;
+		padding: 4rpx 14rpx;
+		margin-left: 8rpx;
+		border-radius: 100rpx;
+		background-color: #eef4ff;
 	}
 
 	.log-content-container {
 		width: 100%;
-		height: 220rpx;
+		height: 210rpx;
 		box-sizing: border-box;
-		background-color: #f9f9f9;
+		background-color: #f9fafc;
 		border-radius: 10rpx;
 		padding: 16rpx;
-		box-shadow: inset 0 2rpx 5rpx rgba(0, 0, 0, 0.05);
+		box-shadow: inset 0 2rpx 5rpx rgba(0, 0, 0, 0.04);
 	}
 
 	.log-item {
 		width: 100%;
 		box-sizing: border-box;
-		font-size: 24rpx;
-		color: #666;
-		line-height: 1.5;
+		font-size: 23rpx;
+		color: #5b6472;
+		font-family: Menlo, Consolas, "Courier New", monospace;
+		line-height: 1.6;
 		margin-bottom: 6rpx;
 		word-break: break-all;
 	}
@@ -1862,10 +2087,10 @@
 		bottom: 0;
 		left: 0;
 		width: 100%;
-		height: 100rpx;
+		height: calc(100rpx + env(safe-area-inset-bottom));
+		padding: 0 24rpx env(safe-area-inset-bottom);
 		background-color: #fff;
 		box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
-		padding: 0 20rpx;
 		box-sizing: border-box;
 		display: flex;
 		align-items: center;
@@ -1874,16 +2099,21 @@
 	}
 
 	.submit-check-btn {
-		width: 100%;
-		height: 70rpx;
+		width: auto;
+		min-width: 400rpx;
+		height: 76rpx;
+		line-height: 76rpx;
+		padding: 0 80rpx;
 		background-color: #007aff;
 		color: #fff;
-		font-size: 28rpx;
+		font-size: 29rpx;
 		font-weight: bold;
-		border-radius: 12rpx;
+		border-radius: 100rpx;
+		box-shadow: 0 6rpx 16rpx rgba(0, 122, 255, 0.24);
 	}
 
 	.submit-check-btn:disabled {
-		background-color: #ccc !important;
+		background-color: #dfe4ec !important;
+		box-shadow: none !important;
 	}
 </style>
