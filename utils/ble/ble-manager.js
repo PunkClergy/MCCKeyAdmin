@@ -85,7 +85,8 @@ const ERR = {
 	BUSY: 'BUSY', // 上一条还没结束
 	NO_CIPHER: 'NO_CIPHER', // 没有控制密文
 	INVALID_CIPHER: 'INVALID_CIPHER', // 密文不是 16/32 位十六进制（后端 blueKey 格式不对）
-	NOT_READY: 'NOT_READY' // 未连接就发指令
+	NOT_READY: 'NOT_READY', // 未连接就发指令
+	NO_LOCATION: 'NO_LOCATION' // 手机定位服务（位置信息）没开，安卓上蓝牙扫不到
 }
 
 const SERVICE_WRITE = 'FFE5'
@@ -222,6 +223,18 @@ function clearConnectTimer() {
 
 /*------------------------------ 权限 / 适配器 ------------------------------*/
 
+/**
+ * 是否 Android 平台（plus 未就绪/非原生环境一律视为否）
+ * @returns {Boolean}
+ */
+function isAndroidPlatform() {
+	try {
+		return typeof plus !== 'undefined' && !!plus.os && plus.os.name === 'Android'
+	} catch (e) {
+		return false
+	}
+}
+
 function isAndroid12Plus() {
 	try {
 		if (typeof plus === 'undefined' || !plus.os) return false
@@ -233,23 +246,60 @@ function isAndroid12Plus() {
 }
 
 /**
- * Android 12+ 运行时申请蓝牙权限（manifest 已声明 BLUETOOTH_SCAN / BLUETOOTH_CONNECT）
- * @returns {Promise<Boolean>}
+ * 系统定位服务（位置信息总开关）是否开启
+ * Android 6~11 扫描 BLE 必须开启；12+ 虽然 BLUETOOTH_SCAN 带 neverForLocation 不再强制，
+ * 但 uni-app App 端蓝牙模块仍会校验，关闭时扫描直接报 10016，故统一检查。
+ * @returns {Boolean} 查不到时返回 true，交给扫描结果兜底
+ */
+function isLocationServiceOn() {
+	try {
+		const main = plus.android.runtimeMainActivity()
+		const Context = plus.android.importClass('android.content.Context')
+		const lm = main.getSystemService(Context.LOCATION_SERVICE)
+		plus.android.importClass(lm)
+		try {
+			return !!lm.isLocationEnabled()
+		} catch (e) {}
+		try {
+			return !!lm.isProviderEnabled('gps') || !!lm.isProviderEnabled('network')
+		} catch (e) {}
+		return true
+	} catch (e) {
+		return true
+	}
+}
+
+/**
+ * 运行时申请蓝牙/定位权限，并校验定位开关
+ * - Android 12+：申请 BLUETOOTH_SCAN / BLUETOOTH_CONNECT
+ * - Android 7~11：申请 ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION（不申请则扫描必失败）
+ * @returns {Promise<{ok:Boolean, code:String, permanent:Boolean}>}
  */
 function ensurePermissions() {
-	if (!isAndroid12Plus()) return Promise.resolve(true)
+	const finish = (ok, code, permanent) => ({ ok: !!ok, code: code || '', permanent: !!permanent })
+	if (!isAndroidPlatform()) return Promise.resolve(finish(true))
+	const checkLocation = ok => {
+		if (!ok) return null
+		if (!isLocationServiceOn()) return finish(false, ERR.NO_LOCATION)
+		return finish(true)
+	}
+	const perms = isAndroid12Plus()
+		? ['android.permission.BLUETOOTH_SCAN', 'android.permission.BLUETOOTH_CONNECT']
+		: ['android.permission.ACCESS_FINE_LOCATION', 'android.permission.ACCESS_COARSE_LOCATION']
 	return new Promise(resolve => {
 		try {
 			plus.android.requestPermissions(
-				['android.permission.BLUETOOTH_SCAN', 'android.permission.BLUETOOTH_CONNECT'],
+				perms,
 				result => {
-					const denied = (result.deniedAlways || []).concat(result.deniedPresent || [])
-					resolve(!denied.length)
+					const deniedAlways = result.deniedAlways || []
+					const denied = deniedAlways.concat(result.deniedPresent || [])
+					if (denied.length) return resolve(finish(false, ERR.PERMISSION_DENIED, deniedAlways.length > 0))
+					resolve(checkLocation(true))
 				},
-				() => resolve(false)
+				() => resolve(finish(false, ERR.PERMISSION_DENIED))
 			)
 		} catch (e) {
-			resolve(false)
+			resolve(finish(false, ERR.PERMISSION_DENIED))
 		}
 	})
 }
@@ -511,6 +561,14 @@ function scanAndConnect(idc, scanTimeout) {
 				const msg = (res && res.errMsg) || ''
 				if (msg.indexOf('already discovering') !== -1) {
 					scanning = true
+					return
+				}
+				// 安卓开扫的硬前置：系统定位（位置信息）必须开着，否则 10016 直接 fail。
+				// 这种情况不是「没扫到设备」，单独给码，页面才能提示用户去开定位。
+				const code = res && res.errCode
+				if (code === 10016 || /location\s*services?|定位|位置信息/i.test(msg)) {
+					log('discovery fail: location service off', msg)
+					done(bleError(ERR.NO_LOCATION, res))
 					return
 				}
 				done(bleError(ERR.NOT_FOUND, res))
@@ -809,8 +867,10 @@ async function ensureConnected(idc) {
 	}
 
 	connectPromise = (async () => {
-		const granted = await ensurePermissions()
-		if (!granted) throw bleError(ERR.PERMISSION_DENIED)
+		const perm = await ensurePermissions()
+		if (!perm.ok) {
+			throw bleError(perm.code || ERR.PERMISSION_DENIED, perm.permanent ? { permanent: true } : undefined)
+		}
 		await openAdapter()
 		// 必须在适配器打开之后再绑监听：先绑后开会话被 closeBluetoothAdapter 清掉后，
 		// 重开后系统不再回推设备发现事件（表现就是扫描 12 秒一个广播都没有）

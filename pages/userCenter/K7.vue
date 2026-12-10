@@ -30,7 +30,7 @@
 					</view>
 					<view :class="['apn-toggle', apnPanel ? 'apn-toggle--open' : '']">
 						<text class="apn-toggle__text">{{apnPanel ? tips.Collapse[lang] : tips.Expand[lang]}}</text>
-						<text :class="['apn-toggle__arrow', apnPanel ? 'apn-toggle__arrow--up' : '']"</text>
+						<view :class="['apn-toggle__arrow', apnPanel ? 'apn-toggle__arrow--up' : '']"></view>
 					</view>
 				</view>
 				<text class="apn-note">{{tips.ApnBleOnly[lang]}}</text>
@@ -1243,6 +1243,7 @@
 				map[ble.ERR.INVALID_CIPHER] = 'BleErrCipher';
 				map[ble.ERR.BUSY] = 'BleErrBusy';
 				map[ble.ERR.NOT_READY] = 'BleErrConnect';
+				map[ble.ERR.NO_LOCATION] = 'BleErrNoLocation';
 				const dict = tips[map[err && err.code] || 'BleErrConnect'] || tips.BleErrConnect;
 				return dict[this.lang] || dict.enUs;
 			},
@@ -1879,11 +1880,14 @@
 		font-weight: 500;
 	}
 
+	/* 纯 CSS 三角：不用特殊字符，避免编码丢失把模板写坏 */
 	.apn-toggle__arrow {
-		font-size: 26rpx;
-		color: #007aff;
-		margin-left: 8rpx;
-		line-height: 1;
+		width: 0;
+		height: 0;
+		margin-left: 10rpx;
+		border-left: 8rpx solid transparent;
+		border-right: 8rpx solid transparent;
+		border-top: 8rpx solid #007aff;
 		transition: transform 0.2s;
 	}
 

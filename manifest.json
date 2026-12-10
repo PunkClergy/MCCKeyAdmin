@@ -52,8 +52,9 @@
                     "<uses-feature android:name=\"android.hardware.camera\" android:required=\"false\"/>",
                     "<uses-feature android:name=\"android.hardware.camera.autofocus\" android:required=\"false\"/>",
                     "<uses-permission android:name=\"android.permission.ACCESS_COARSE_LOCATION\"/>",
-                    /* Android 10/11 搜索 BLE 必须有精确定位，否则扫描结果为空；12+ 由 BLUETOOTH_SCAN 顶替，故限定 maxSdkVersion=30 */
-                    "<uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" android:maxSdkVersion=\"30\"/>",
+                    /* Android 6~11 搜索 BLE 必须有精确定位；12+ 虽由 BLUETOOTH_SCAN 顶替，但 uni-app App 端蓝牙模块仍校验精确位置权限，
+                       若限定 maxSdkVersion=30 会在 12+ 上被系统剥离，导致扫描报 "Location services are turned off"(10016)，故全版本声明 */
+                    "<uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\"/>",
                     "<uses-permission android:name=\"android.permission.BLUETOOTH\" android:maxSdkVersion=\"30\"/>",
                     "<uses-permission android:name=\"android.permission.BLUETOOTH_ADMIN\" android:maxSdkVersion=\"30\"/>",
                     "<uses-permission android:name=\"android.permission.BLUETOOTH_SCAN\" android:usesPermissionFlags=\"neverForLocation\"/>",
