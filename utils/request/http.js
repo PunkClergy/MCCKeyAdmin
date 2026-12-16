@@ -252,11 +252,15 @@ http.setInterceptor({
 			enUs: 'en_US',
 			msMy: 'ms_MY',
 			ptBr: 'pt_BR',
+			ptPt: 'pt_PT',
+			jaJp: 'ja_JP',
+			koKr: 'ko_KR',
 			taSg: 'ta_SG',
 			thTh: 'th_TH',
 			idId: 'id_ID',
 			miNz: 'mi_NZ',
-			esEs: 'es_ES'
+			esEs: 'es_ES',
+			deDe: 'de_DE'
 		}
 		// 语言码统一走 getLang()，检测不到时回落英语 en_US
 		const language = langCodeMap[getLang()] || 'en_US'

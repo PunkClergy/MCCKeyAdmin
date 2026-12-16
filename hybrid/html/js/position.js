@@ -56,6 +56,15 @@ const buttonTexts = {
 		btn8Lang: "Bloquear",
 		btn6Lang: "Desbloquear",
 	},
+	'ptPt': {
+		btnReturnLang: "Devolver",
+		btn3Lang: "Destrancar",
+		btn1Lang: "Trancar",
+		btn5Lang: "Localizar",
+		btnSeeLang: "Fotos",
+		btn8Lang: "Bloquear",
+		btn6Lang: "Desbloquear",
+	},
 	'taSg': {
 		btnReturnLang: "வாகனத்தைத் திருப்பி",
 		btn3Lang: "திற",
@@ -101,6 +110,33 @@ const buttonTexts = {
 		btn8Lang: "Bloquear",
 		btn6Lang: "Desbloquear",
 	},
+	'deDe': {
+		btnReturnLang: "Zurückgeben",
+		btn3Lang: "Entriegeln",
+		btn1Lang: "Verriegeln",
+		btn5Lang: "Finden",
+		btnSeeLang: "Fotos",
+		btn8Lang: "Sperren",
+		btn6Lang: "Sperre aufheben",
+	},
+	'jaJp': {
+		btnReturnLang: "戻る",
+		btn3Lang: "解錠",
+		btn1Lang: "施錠",
+		btn5Lang: "位置確認",
+		btnSeeLang: "写真",
+		btn8Lang: "ブロック",
+		btn6Lang: "ブロック解除",
+	},
+	'koKr': {
+		btnReturnLang: "돌아가기",
+		btn3Lang: "잠금 해제",
+		btn1Lang: "잠금",
+		btn5Lang: "위치 찾기",
+		btnSeeLang: "사진",
+		btn8Lang: "차단",
+		btn6Lang: "차단 해제",
+	},
 
 };
 const addressFail = {
@@ -108,11 +144,15 @@ const addressFail = {
 	'enUs': "Address unavailable",
 	'msMy': "Alamat tidak tersedia",
 	'ptBr': "Endereço indisponível",
+	'ptPt': "Endereço indisponível",
 	'taSg': "முகவரி கிடைக்கவில்லை",
 	'thTh': "ไม่พบที่อยู่",
 	'idId': "Alamat tidak tersedia",
 	'miNz': "Kāore te wāhi wātea",
 	'esEs': "Dirección no disponible",
+	'deDe': "Adresse nicht verfügbar",
+	'jaJp': "住所を取得できません",
+	'koKr': "주소를 사용할 수 없습니다",
 
 };
 const mapSdkNotReady = {
@@ -120,11 +160,15 @@ const mapSdkNotReady = {
 	'enUs': "Map SDK not ready",
 	'msMy': "SDK peta belum sedia",
 	'ptBr': "SDK do mapa não pronto",
+	'ptPt': "SDK de mapas indisponível",
 	'taSg': "வரைபடம் SDK தயாராகவில்லை",
 	'thTh': "SDK แผนที่ยังไม่พร้อม",
 	'idId': "SDK peta belum siap",
 	'miNz': "Kāore te SDK mahere i te rite",
 	'esEs': "SDK del mapa no disponible",
+	'deDe': "Karten-SDK nicht bereit",
+	'jaJp': "地図SDKが準備できていません",
+	'koKr': "지도 SDK를 사용할 수 없습니다",
 
 };
 

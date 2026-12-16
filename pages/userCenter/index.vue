@@ -98,6 +98,10 @@
 						value: 'ptBr'
 					},
 					{
+						name: 'Português (Portugal)', //欧洲葡萄牙语【葡萄牙】
+						value: 'ptPt'
+					},
+					{
 						name: 'தமிழ் (Singapore)', //泰米尔语【新加坡】
 						value: 'taSg'
 					},
@@ -116,6 +120,18 @@
 					{
 						name: 'Español', //西班牙语【西班牙】
 						value: 'esEs'
+					},
+					{
+						name: 'Deutsch', //德语【德国】
+						value: 'deDe'
+					},
+					{
+						name: '日本語', //日语【日本】
+						value: 'jaJp'
+					},
+					{
+						name: '한국어', //韩语【韩国】
+						value: 'koKr'
 					}
 				],
 				// 控制弹窗显示
