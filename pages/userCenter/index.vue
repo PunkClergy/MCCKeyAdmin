@@ -132,6 +132,10 @@
 					{
 						name: '한국어', //韩语【韩国】
 						value: 'koKr'
+					},
+					{
+						name: 'Français', //法语【法国】
+						value: 'frFr'
 					}
 				],
 				// 控制弹窗显示

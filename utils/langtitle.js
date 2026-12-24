@@ -13,6 +13,7 @@ export const titles = {
 		"deDe": "K7-Werkzeug",
 		"jaJp": "K7ツール",
 		"koKr": "K7 도구",
+		"frFr": "Outil K7",
 	},
 	"userCenter/userGuide": {
 		"zhCn": "使用指南",
@@ -28,6 +29,7 @@ export const titles = {
 		"deDe": "Benutzerhandbuch",
 		"jaJp": "ご利用ガイド",
 		"koKr": "사용 가이드",
+		"frFr": "Guide d'utilisation",
 	},
 	"zoneCenter/rolePermission": {
 		"zhCn": "角色与权限",
@@ -43,6 +45,7 @@ export const titles = {
 		"deDe": "Rollen & Rechte",
 		"jaJp": "権限設定",
 		"koKr": "권한 설정",
+		"frFr": "Rôles et permissions",
 	},
 	"zoneCenter/alarmDeviceRemove": {
 		"zhCn": "设备拆除提醒",
@@ -58,6 +61,7 @@ export const titles = {
 		"deDe": "Ausbau-Alarm",
 		"jaJp": "不正取り外しアラーム",
 		"koKr": "탈거 알람",
+		"frFr": "Alarme de retrait",
 	},
 	"zoneCenter/transferAdmin": {
 		"zhCn": "移交管理员",
@@ -73,6 +77,7 @@ export const titles = {
 		"deDe": "Admin übertragen",
 		"jaJp": "管理者の譲渡",
 		"koKr": "관리자 이전",
+		"frFr": "Transférer l'admin",
 	},
 	"zoneCenter/userRole": {
 		"zhCn": "人员与角色",
@@ -88,6 +93,7 @@ export const titles = {
 		"deDe": "Personal & Rollen",
 		"jaJp": "スタッフと権限",
 		"koKr": "직원 및 권한",
+		"frFr": "Personnel et rôles",
 	},
 	"zoneCenter/trajectory": {
 		"zhCn": "轨迹查询",
@@ -103,6 +109,7 @@ export const titles = {
 		"deDe": "Routenwiedergabe",
 		"jaJp": "軌跡の再生",
 		"koKr": "주행 경로 재생",
+		"frFr": "Lecture du trajet",
 	},
 	"zoneCenter/riskManagement": {
 		"zhCn": "远程控车风控",
@@ -118,6 +125,7 @@ export const titles = {
 		"deDe": "Risikomanagement",
 		"jaJp": "リスク管理",
 		"koKr": "리스크 관리",
+		"frFr": "Gestion des risques",
 	},
 	"zoneCenter/carServiceKey": {
 		"zhCn": "车务使用电子钥匙",
@@ -133,6 +141,7 @@ export const titles = {
 		"deDe": "Service-Schlüssel",
 		"jaJp": "代行受付",
 		"koKr": "대리 접수",
+		"frFr": "Clé voiturier",
 	},
 	"zoneCenter/rentRecordList": {
 		"zhCn": "还车记录",
@@ -148,6 +157,7 @@ export const titles = {
 		"deDe": "Rückgabe-Logs",
 		"jaJp": "返却履歴",
 		"koKr": "반납 기록",
+		"frFr": "Retours",
 	},
 	"zoneCenter/maintainRemind": {
 		"zhCn": "保养提醒",
@@ -163,6 +173,7 @@ export const titles = {
 		"deDe": "Wartungserinnerung",
 		"jaJp": "整備リマインダー",
 		"koKr": "정비 알림",
+		"frFr": "Rappel d'entretien",
 	},
 	"zoneCenter/bizKeyConfig": {
 		"zhCn": "车务配置电子钥匙",
@@ -178,6 +189,7 @@ export const titles = {
 		"deDe": "Service-E-Key",
 		"jaJp": "代行電子キー",
 		"koKr": "대리 전자키",
+		"frFr": "Clé électronique service",
 	},
 	"zoneCenter/carKeyConfig": {
 		"zhCn": "车辆配置电子钥匙",
@@ -193,6 +205,7 @@ export const titles = {
 		"deDe": "E-Key-Einrichtung",
 		"jaJp": "電子キー設定",
 		"koKr": "전자키 설정",
+		"frFr": "Config. clé électronique",
 	},
 	"zoneCenter/sendKeyToRenter": {
 		"zhCn": "发送钥匙",
@@ -208,6 +221,7 @@ export const titles = {
 		"deDe": "Schlüssel senden",
 		"jaJp": "キー送信",
 		"koKr": "키 전송",
+		"frFr": "Envoyer la clé",
 	},
 	"zoneCenter/completeCustomerInfo": {
 		"zhCn": "完善客户资料",
@@ -223,6 +237,7 @@ export const titles = {
 		"deDe": "Kundenprofil ergänzen",
 		"jaJp": "顧客情報の補完",
 		"koKr": "고객 정보 보완",
+		"frFr": "Compléter le profil client",
 	},
 	"userCenter/index": {
 		"zhCn": "个人中心",
@@ -238,6 +253,7 @@ export const titles = {
 		"deDe": "Profil",
 		"jaJp": "マイページ",
 		"koKr": "마이페이지",
+		"frFr": "Mon espace",
 	},
 	"login/index": {
 		"zhCn": "智信通",
@@ -253,6 +269,7 @@ export const titles = {
 		"deDe": "WiseLink Auto Global",
 		"jaJp": "WiseLink Auto Global",
 		"koKr": "WiseLink Auto Global",
+		"frFr": "WiseLink Auto Global",
 	},
 	"userCenter/register": {
 		"zhCn": "注册账号",
@@ -268,6 +285,7 @@ export const titles = {
 		"deDe": "Konto registrieren",
 		"jaJp": "アカウント登録",
 		"koKr": "계정 등록",
+		"frFr": "Créer un compte",
 	},
 	"zoneCenter/position": {
 		"zhCn": "车辆位置",
@@ -283,6 +301,7 @@ export const titles = {
 		"deDe": "Fahrzeugposition",
 		"jaJp": "車両位置",
 		"koKr": "차량 위치",
+		"frFr": "Position du véhicule",
 	},
 	"zoneCenter/control": {
 		"zhCn": "管控规则列表",
@@ -298,6 +317,7 @@ export const titles = {
 		"deDe": "Regelliste",
 		"jaJp": "制御ルール一覧",
 		"koKr": "제어 규칙 목록",
+		"frFr": "Liste des règles",
 	},
 	"zoneCenter/alarmOutOfFence": {
 		"zhCn": "围栏报警记录",
@@ -313,6 +333,7 @@ export const titles = {
 		"deDe": "Geofence-Alarme",
 		"jaJp": "ジオフェンスアラーム記録",
 		"koKr": "지오펜스 알람 기록",
+		"frFr": "Alarmes de géorepérage",
 	},
 	"zoneCenter/returnPhotos": {
 		"zhCn": "归还车辆",
@@ -328,6 +349,7 @@ export const titles = {
 		"deDe": "Fahrzeug zurückgeben",
 		"jaJp": "車両返却",
 		"koKr": "차량 반납",
+		"frFr": "Rendre le véhicule",
 	},
 	"zoneCenter/netKeySending": {
 		"zhCn": "发送电子钥匙",
@@ -343,6 +365,7 @@ export const titles = {
 		"deDe": "E-Key senden",
 		"jaJp": "電子キー送信",
 		"koKr": "전자키 전송",
+		"frFr": "Envoyer la clé élec.",
 	},
 	"zoneCenter/onlineCarHailing": {
 		"zhCn": "网约车列表",
@@ -358,6 +381,7 @@ export const titles = {
 		"deDe": "Ride-Hailing-Liste",
 		"jaJp": "配車一覧",
 		"koKr": "호출 목록",
+		"frFr": "Liste VTC",
 	},
 	"zoneCenter/returnRecord": {
 		"zhCn": "还车记录",
@@ -373,6 +397,7 @@ export const titles = {
 		"deDe": "Rückgabe-Logs",
 		"jaJp": "返却履歴",
 		"koKr": "반납 기록",
+		"frFr": "Retours",
 	},
 	"userCenter/completeCustomerInfo": {
 		"zhCn": "完善客户资料",
@@ -388,5 +413,6 @@ export const titles = {
 		"deDe": "Kundenprofil ergänzen",
 		"jaJp": "顧客情報の補完",
 		"koKr": "고객 정보 보완",
+		"frFr": "Compléter le profil client",
 	},
 }

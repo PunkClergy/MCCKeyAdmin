@@ -136,6 +136,15 @@ const buttonTexts = {
 		btn8Lang: "차단",
 		btn6Lang: "차단 해제",
 	},
+	'frFr': {
+		btnReturnLang: "Retour",
+		btn3Lang: "Déverrouiller",
+		btn1Lang: "Verrouiller",
+		btn5Lang: "Localiser",
+		btnSeeLang: "Photos",
+		btn8Lang: "Bloquer",
+		btn6Lang: "Débloquer",
+	},
 
 };
 const addressFail = {
@@ -152,6 +161,7 @@ const addressFail = {
 	'deDe': "Adresse nicht verfügbar",
 	'jaJp': "住所を取得できません",
 	'koKr': "주소를 사용할 수 없습니다",
+	'frFr': "Adresse indisponible",
 
 };
 const mapSdkNotReady = {
@@ -168,6 +178,7 @@ const mapSdkNotReady = {
 	'deDe': "Karten-SDK nicht bereit",
 	'jaJp': "地図SDKが準備できていません",
 	'koKr': "지도 SDK를 사용할 수 없습니다",
+	'frFr': "SDK de cartes indisponible",
 
 };
 
@@ -201,6 +212,7 @@ async function resolveAddress(lat, lng) {
 	deDe: 'de-DE',
 	jaJp: 'ja-JP',
 	koKr: 'ko-KR',
+	frFr: 'fr-FR',
 
 };
 	const targetLang = langMap[currentLang] || 'en-US';

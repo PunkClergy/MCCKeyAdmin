@@ -255,6 +255,7 @@ http.setInterceptor({
 			ptPt: 'pt_PT',
 			jaJp: 'ja_JP',
 			koKr: 'ko_KR',
+			frFr: 'fr_FR',
 			taSg: 'ta_SG',
 			thTh: 'th_TH',
 			idId: 'id_ID',

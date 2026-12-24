@@ -1,11 +1,11 @@
 /**
  * 全局语言解析（唯一出口）
- * 规则：只认 13 种受支持的语言码；存储值缺失、为空、非法或无法识别时，一律回落到英语 enUs。
+ * 规则：只认 14 种受支持的语言码；存储值缺失、为空、非法或无法识别时，一律回落到英语 enUs。
  * 不要在各页面里自行拼 fallback，统一调用 getLang() / setLang() / initLang()。
  */
 export const DEFAULT_LANG = 'enUs'
 
-export const SUPPORTED_LANGS = ['zhCn', 'enUs', 'msMy', 'ptBr', 'ptPt', 'taSg', 'thTh', 'idId', 'miNz', 'esEs', 'deDe', 'jaJp', 'koKr']
+export const SUPPORTED_LANGS = ['zhCn', 'enUs', 'msMy', 'ptBr', 'ptPt', 'taSg', 'thTh', 'idId', 'miNz', 'esEs', 'deDe', 'jaJp', 'koKr', 'frFr']
 
 // 常见别名（系统语言码、旧值、大小写变体）→ 内部语言码
 const LANG_ALIAS = {
@@ -23,7 +23,8 @@ const LANG_ALIAS = {
 	eses: 'esEs', 'es-es': 'esEs', es_es: 'esEs', es: 'esEs', 'es-419': 'esEs', spanish: 'esEs',
 	dede: 'deDe', 'de-de': 'deDe', de_de: 'deDe', de: 'deDe', ger: 'deDe', deutsch: 'deDe', german: 'deDe',
 	jajp: 'jaJp', 'ja-jp': 'jaJp', ja_jp: 'jaJp', ja: 'jaJp', jp: 'jaJp', jpn: 'jaJp', japanese: 'jaJp', nihongo: 'jaJp',
-	kokr: 'koKr', 'ko-kr': 'koKr', ko_kr: 'koKr', ko: 'koKr', kr: 'koKr', kor: 'koKr', korean: 'koKr', hangul: 'koKr'
+	kokr: 'koKr', 'ko-kr': 'koKr', ko_kr: 'koKr', ko: 'koKr', kr: 'koKr', kor: 'koKr', korean: 'koKr', hangul: 'koKr',
+	frfr: 'frFr', 'fr-fr': 'frFr', fr_fr: 'frFr', fr: 'frFr', fra: 'frFr', fre: 'frFr', french: 'frFr', francais: 'frFr', 'français': 'frFr'
 }
 
 /**

@@ -13,6 +13,7 @@ export const tips = {
 		"deDe": "Anrufen",
 		"jaJp": "電話をかける",
 		"koKr": "전화 걸기",
+		"frFr": "Appeler",
 	},
 	"DoYouWantToCallCustomerService": {
 		"zhCn": "是否拨打客服电话",
@@ -28,6 +29,7 @@ export const tips = {
 		"deDe": "Möchten Sie den Kundenservice anrufen",
 		"jaJp": "カスタマーサービスに電話しますか",
 		"koKr": "고객센터에 전화하시겠습니까",
+		"frFr": "Voulez-vous appeler le service client",
 	},
 	"Call": {
 		"zhCn": "拨打",
@@ -43,6 +45,7 @@ export const tips = {
 		"deDe": "Anrufen",
 		"jaJp": "電話",
 		"koKr": "전화",
+		"frFr": "Appeler",
 	},
 	"Confirm": {
 		"zhCn": "确认",
@@ -58,6 +61,7 @@ export const tips = {
 		"deDe": "Bestätigen",
 		"jaJp": "確認",
 		"koKr": "확인",
+		"frFr": "Confirmer",
 	},
 	"Cancel": {
 		"zhCn": "取消",
@@ -73,6 +77,7 @@ export const tips = {
 		"deDe": "Abbrechen",
 		"jaJp": "キャンセル",
 		"koKr": "취소",
+		"frFr": "Annuler",
 	},
 	"DialFailed": {
 		"zhCn": "拨号失败",
@@ -88,6 +93,7 @@ export const tips = {
 		"deDe": "Anruf fehlgeschlagen",
 		"jaJp": "発信に失敗しました",
 		"koKr": "전화 연결에 실패했습니다",
+		"frFr": "Échec de l'appel",
 	},
 	"Tip": {
 		"zhCn": "提示",
@@ -103,6 +109,7 @@ export const tips = {
 		"deDe": "Hinweis",
 		"jaJp": "ヒント",
 		"koKr": "안내",
+		"frFr": "Astuce",
 	},
 	"ExitClearCache": {
 		"zhCn": "确定要退出并清除所有缓存吗?",
@@ -118,6 +125,7 @@ export const tips = {
 		"deDe": "Möchten Sie wirklich beenden und den gesamten Cache löschen?",
 		"jaJp": "終了してすべてのキャッシュを削除してもよろしいですか？",
 		"koKr": "종료하고 모든 캐시를 삭제하시겠습니까?",
+		"frFr": "Voulez-vous vraiment quitter et vider tout le cache ?",
 	},
 	"MyProfile": {
 		"zhCn": "我的资料",
@@ -133,6 +141,7 @@ export const tips = {
 		"deDe": "Mein Profil",
 		"jaJp": "マイプロフィール",
 		"koKr": "내 프로필",
+		"frFr": "Mon profil",
 	},
 	"CompanyName": {
 		"zhCn": "企业名称",
@@ -148,6 +157,7 @@ export const tips = {
 		"deDe": "Firmenname",
 		"jaJp": "会社名",
 		"koKr": "회사명",
+		"frFr": "Nom de l'entreprise",
 	},
 	"PleaseEnterCompanyName": {
 		"zhCn": "请输入企业名称",
@@ -163,6 +173,7 @@ export const tips = {
 		"deDe": "Bitte Firmenname eingeben",
 		"jaJp": "会社名を入力してください",
 		"koKr": "회사명을 입력하세요",
+		"frFr": "Veuillez saisir le nom de l'entreprise",
 	},
 	"ContactPerson": {
 		"zhCn": "联系人",
@@ -178,6 +189,7 @@ export const tips = {
 		"deDe": "Ansprechpartner",
 		"jaJp": "担当者",
 		"koKr": "담당자",
+		"frFr": "Personne à contacter",
 	},
 	"PleaseEnterContactPerson": {
 		"zhCn": "请输入联系人",
@@ -193,6 +205,7 @@ export const tips = {
 		"deDe": "Bitte Ansprechpartner eingeben",
 		"jaJp": "担当者名を入力してください",
 		"koKr": "담당자를 입력하세요",
+		"frFr": "Veuillez saisir la personne à contacter",
 	},
 	"ContactPhone": {
 		"zhCn": "联系电话",
@@ -208,6 +221,7 @@ export const tips = {
 		"deDe": "Kontakttelefon",
 		"jaJp": "連絡先電話番号",
 		"koKr": "연락처 전화번호",
+		"frFr": "Téléphone de contact",
 	},
 	"PleaseEnterContactPhone": {
 		"zhCn": "请输入联系电话",
@@ -223,6 +237,7 @@ export const tips = {
 		"deDe": "Bitte Kontakttelefon eingeben",
 		"jaJp": "連絡先電話番号を入力してください",
 		"koKr": "연락처 전화번호를 입력하세요",
+		"frFr": "Veuillez saisir le téléphone de contact",
 	},
 	"Remarks": {
 		"zhCn": "备注",
@@ -238,6 +253,7 @@ export const tips = {
 		"deDe": "Bemerkungen",
 		"jaJp": "備考",
 		"koKr": "비고",
+		"frFr": "Remarques",
 	},
 	"PleaseEnterRemarks": {
 		"zhCn": "请输入备注",
@@ -253,6 +269,7 @@ export const tips = {
 		"deDe": "Bitte Bemerkungen eingeben",
 		"jaJp": "備考を入力してください",
 		"koKr": "비고를 입력하세요",
+		"frFr": "Veuillez saisir des remarques",
 	},
 	"BillingInfo": {
 		"zhCn": "开票信息",
@@ -268,6 +285,7 @@ export const tips = {
 		"deDe": "Rechnungsdaten",
 		"jaJp": "請求情報",
 		"koKr": "청구 정보",
+		"frFr": "Informations de facturation",
 	},
 	"BillingName": {
 		"zhCn": "开票名称",
@@ -283,6 +301,7 @@ export const tips = {
 		"deDe": "Rechnungsname",
 		"jaJp": "請求名義",
 		"koKr": "청구명",
+		"frFr": "Nom de facturation",
 	},
 	"PleaseEnterBillingName": {
 		"zhCn": "请输入开票名称",
@@ -298,6 +317,7 @@ export const tips = {
 		"deDe": "Bitte Rechnungsname eingeben",
 		"jaJp": "請求名義を入力してください",
 		"koKr": "청구명을 입력하세요",
+		"frFr": "Veuillez saisir le nom de facturation",
 	},
 	"TaxpayerId": {
 		"zhCn": "纳税人识别号",
@@ -313,6 +333,7 @@ export const tips = {
 		"deDe": "Steuernummer",
 		"jaJp": "納税者番号",
 		"koKr": "납세자 번호",
+		"frFr": "Numéro fiscal",
 	},
 	"PleaseEnterTaxpayerId": {
 		"zhCn": "请输入纳税人识别号",
@@ -328,6 +349,7 @@ export const tips = {
 		"deDe": "Bitte Steuernummer eingeben",
 		"jaJp": "納税者番号を入力してください",
 		"koKr": "납세자 번호를 입력하세요",
+		"frFr": "Veuillez saisir le numéro fiscal",
 	},
 	"PleaseEnterPhone": {
 		"zhCn": "请输入电话",
@@ -343,6 +365,7 @@ export const tips = {
 		"deDe": "Bitte Telefonnummer eingeben",
 		"jaJp": "電話番号を入力してください",
 		"koKr": "전화번호를 입력하세요",
+		"frFr": "Veuillez saisir le téléphone",
 	},
 	"Address": {
 		"zhCn": "地址",
@@ -358,6 +381,7 @@ export const tips = {
 		"deDe": "Adresse",
 		"jaJp": "住所",
 		"koKr": "주소",
+		"frFr": "Adresse",
 	},
 	"PleaseEnterAddress": {
 		"zhCn": "请输入地址",
@@ -373,6 +397,7 @@ export const tips = {
 		"deDe": "Bitte Adresse eingeben",
 		"jaJp": "住所を入力してください",
 		"koKr": "주소를 입력하세요",
+		"frFr": "Veuillez saisir l'adresse",
 	},
 	"BankName": {
 		"zhCn": "开户行",
@@ -388,6 +413,7 @@ export const tips = {
 		"deDe": "Bankname",
 		"jaJp": "銀行名",
 		"koKr": "은행명",
+		"frFr": "Nom de la banque",
 	},
 	"PleaseEnterBankName": {
 		"zhCn": "请输入开户行",
@@ -403,6 +429,7 @@ export const tips = {
 		"deDe": "Bitte Bankname eingeben",
 		"jaJp": "銀行名を入力してください",
 		"koKr": "은행명을 입력하세요",
+		"frFr": "Veuillez saisir le nom de la banque",
 	},
 	"BankAccount": {
 		"zhCn": "开户账号",
@@ -418,6 +445,7 @@ export const tips = {
 		"deDe": "Bankkonto",
 		"jaJp": "銀行口座番号",
 		"koKr": "계좌번호",
+		"frFr": "Numéro de compte",
 	},
 	"PleaseEnterBankAccount": {
 		"zhCn": "请输入开户账号",
@@ -433,6 +461,7 @@ export const tips = {
 		"deDe": "Bitte Bankkonto eingeben",
 		"jaJp": "銀行口座番号を入力してください",
 		"koKr": "계좌번호를 입력하세요",
+		"frFr": "Veuillez saisir le numéro de compte",
 	},
 	"PleaseLogin": {
 		"zhCn": "请登录",
@@ -448,6 +477,7 @@ export const tips = {
 		"deDe": "Bitte anmelden",
 		"jaJp": "ログインしてください",
 		"koKr": "로그인해 주세요",
+		"frFr": "Veuillez vous connecter",
 	},
 	"WelcomeUse": {
 		"zhCn": "欢迎使用",
@@ -463,6 +493,7 @@ export const tips = {
 		"deDe": "Willkommen",
 		"jaJp": "ようこそ",
 		"koKr": "환영합니다",
+		"frFr": "Bienvenue",
 	},
 	"PreparingService": {
 		"zhCn": "正在为您准备优质服务",
@@ -478,6 +509,7 @@ export const tips = {
 		"deDe": "Wir bereiten erstklassige Services für Sie vor",
 		"jaJp": "高品質なサービスをご用意しています",
 		"koKr": "양질의 서비스를 준비하고 있습니다",
+		"frFr": "Nous préparons des services de qualité",
 	},
 	"ZhiXinTong": {
 		"zhCn": "智信通",
@@ -493,6 +525,7 @@ export const tips = {
 		"deDe": "WiseLink Auto",
 		"jaJp": "WiseLink Auto",
 		"koKr": "WiseLink Auto",
+		"frFr": "WiseLink Auto",
 	},
 	"RentalEKey": {
 		"zhCn": "电子钥匙",
@@ -508,6 +541,7 @@ export const tips = {
 		"deDe": "Miet-E-Key",
 		"jaJp": "レンタル電子キー",
 		"koKr": "렌터카 전자키",
+		"frFr": "Clé électronique de location",
 	},
 	"UserGuide": {
 		"zhCn": "使用指南",
@@ -523,6 +557,7 @@ export const tips = {
 		"deDe": "Benutzerhandbuch",
 		"jaJp": "ご利用ガイド",
 		"koKr": "사용 가이드",
+		"frFr": "Guide d'utilisation",
 	},
 	"SendKey": {
 		"zhCn": "发送钥匙",
@@ -538,6 +573,7 @@ export const tips = {
 		"deDe": "Schlüssel senden",
 		"jaJp": "キー送信",
 		"koKr": "키 전송",
+		"frFr": "Envoyer la clé",
 	},
 	"UsageLogs": {
 		"zhCn": "使用记录",
@@ -553,6 +589,7 @@ export const tips = {
 		"deDe": "Nutzungsprotokolle",
 		"jaJp": "利用履歴",
 		"koKr": "사용 기록",
+		"frFr": "Historique d'utilisation",
 	},
 	"VIN": {
 		"zhCn": "车架号",
@@ -568,6 +605,7 @@ export const tips = {
 		"deDe": "FIN",
 		"jaJp": "車台番号（VIN）",
 		"koKr": "차대번호(VIN)",
+		"frFr": "Numéro de châssis (VIN)",
 	},
 	"FuelCapacity": {
 		"zhCn": "油箱容积",
@@ -583,6 +621,7 @@ export const tips = {
 		"deDe": "Tankinhalt",
 		"jaJp": "燃料容量",
 		"koKr": "연료 용량",
+		"frFr": "Capacité de carburant",
 	},
 	"DevicePlatform": {
 		"zhCn": "设备平台",
@@ -598,6 +637,7 @@ export const tips = {
 		"deDe": "Geräteplattform",
 		"jaJp": "端末プラットフォーム",
 		"koKr": "단말 플랫폼",
+		"frFr": "Plateforme de l'appareil",
 	},
 	"DeviceID": {
 		"zhCn": "设备号",
@@ -613,6 +653,7 @@ export const tips = {
 		"deDe": "Geräte-ID",
 		"jaJp": "端末ID",
 		"koKr": "단말 ID",
+		"frFr": "ID de l'appareil",
 	},
 	"NoData": {
 		"zhCn": "暂无数据",
@@ -628,6 +669,7 @@ export const tips = {
 		"deDe": "Keine Daten",
 		"jaJp": "データなし",
 		"koKr": "데이터 없음",
+		"frFr": "Aucune donnée",
 	},
 	"PlateDeviceUser": {
 		"zhCn": "车牌号/设备号/使用人",
@@ -643,6 +685,7 @@ export const tips = {
 		"deDe": "Kennzeichen/Geräte-ID/Benutzer",
 		"jaJp": "ナンバー/端末ID/ユーザー",
 		"koKr": "번호판/단말 ID/사용자",
+		"frFr": "Plaque/ID appareil/Utilisateur",
 	},
 	"InUse": {
 		"zhCn": "使用中",
@@ -658,6 +701,7 @@ export const tips = {
 		"deDe": "In Nutzung",
 		"jaJp": "利用中",
 		"koKr": "사용 중",
+		"frFr": "En cours",
 	},
 	"Expired": {
 		"zhCn": "已过期",
@@ -673,6 +717,7 @@ export const tips = {
 		"deDe": "Abgelaufen",
 		"jaJp": "期限切れ",
 		"koKr": "만료됨",
+		"frFr": "Expiré",
 	},
 	"Cancelled": {
 		"zhCn": "已取消",
@@ -688,6 +733,7 @@ export const tips = {
 		"deDe": "Storniert",
 		"jaJp": "キャンセル済み",
 		"koKr": "취소됨",
+		"frFr": "Annulé",
 	},
 	"Edit": {
 		"zhCn": "修改",
@@ -703,6 +749,7 @@ export const tips = {
 		"deDe": "Bearbeiten",
 		"jaJp": "編集",
 		"koKr": "편집",
+		"frFr": "Modifier",
 	},
 	"Copied": {
 		"zhCn": "已复制",
@@ -718,6 +765,7 @@ export const tips = {
 		"deDe": "Kopiert",
 		"jaJp": "コピーしました",
 		"koKr": "복사되었습니다",
+		"frFr": "Copié",
 	},
 	"CopyLink": {
 		"zhCn": "复制链接",
@@ -733,6 +781,7 @@ export const tips = {
 		"deDe": "Link kopieren",
 		"jaJp": "リンクをコピー",
 		"koKr": "링크 복사",
+		"frFr": "Copier le lien",
 	},
 	"CancelCarUse": {
 		"zhCn": "取消用车",
@@ -748,6 +797,7 @@ export const tips = {
 		"deDe": "Nutzung beenden",
 		"jaJp": "利用をキャンセル",
 		"koKr": "사용 취소",
+		"frFr": "Annuler l'utilisation",
 	},
 	"ViewPhotos": {
 		"zhCn": "查看照片",
@@ -763,6 +813,7 @@ export const tips = {
 		"deDe": "Fotos ansehen",
 		"jaJp": "写真を見る",
 		"koKr": "사진 보기",
+		"frFr": "Voir les photos",
 	},
 	"PlateNo": {
 		"zhCn": "车牌号",
@@ -778,6 +829,7 @@ export const tips = {
 		"deDe": "Kennzeichen",
 		"jaJp": "ナンバープレート",
 		"koKr": "번호판",
+		"frFr": "Plaque d'immatriculation",
 	},
 	"EnterPlateNo": {
 		"zhCn": "请输入车牌号",
@@ -793,6 +845,7 @@ export const tips = {
 		"deDe": "Kennzeichen eingeben",
 		"jaJp": "ナンバープレートを入力",
 		"koKr": "번호판 입력",
+		"frFr": "Saisir la plaque",
 	},
 	"User": {
 		"zhCn": "使用人",
@@ -808,6 +861,7 @@ export const tips = {
 		"deDe": "Benutzer",
 		"jaJp": "ユーザー",
 		"koKr": "사용자",
+		"frFr": "Utilisateur",
 	},
 	"EnterUser": {
 		"zhCn": "请输入使用人",
@@ -823,6 +877,7 @@ export const tips = {
 		"deDe": "Benutzer eingeben",
 		"jaJp": "ユーザーを入力",
 		"koKr": "사용자 입력",
+		"frFr": "Saisir l'utilisateur",
 	},
 	"AccountPhone": {
 		"zhCn": "账号/手机号",
@@ -838,6 +893,7 @@ export const tips = {
 		"deDe": "Konto/Telefon",
 		"jaJp": "アカウント/電話番号",
 		"koKr": "계정/전화번호",
+		"frFr": "Compte/Téléphone",
 	},
 	"AccountLogin": {
 		"zhCn": "账号登录",
@@ -853,6 +909,7 @@ export const tips = {
 		"deDe": "Konto-Anmeldung",
 		"jaJp": "アカウントログイン",
 		"koKr": "계정 로그인",
+		"frFr": "Connexion au compte",
 	},
 	"GuestLogin": {
 		"zhCn": "游客登录",
@@ -868,6 +925,7 @@ export const tips = {
 		"deDe": "Gast-Anmeldung",
 		"jaJp": "ゲストログイン",
 		"koKr": "게스트 로그인",
+		"frFr": "Connexion invité",
 	},
 	"EnterAccountPhone": {
 		"zhCn": "请输入手机号/账号",
@@ -883,6 +941,7 @@ export const tips = {
 		"deDe": "Telefon/Konto eingeben",
 		"jaJp": "電話番号/アカウントを入力",
 		"koKr": "전화번호/계정 입력",
+		"frFr": "Saisir le téléphone ou le compte",
 	},
 	"StartTime": {
 		"zhCn": "开始时间",
@@ -898,6 +957,7 @@ export const tips = {
 		"deDe": "Startzeit",
 		"jaJp": "開始時刻",
 		"koKr": "시작 시간",
+		"frFr": "Heure de début",
 	},
 	"EndTime": {
 		"zhCn": "结束时间",
@@ -913,6 +973,7 @@ export const tips = {
 		"deDe": "Endzeit",
 		"jaJp": "終了時刻",
 		"koKr": "종료 시간",
+		"frFr": "Heure de fin",
 	},
 	"MultiUserAllowed": {
 		"zhCn": "是否允许多人使用",
@@ -928,6 +989,7 @@ export const tips = {
 		"deDe": "Mehrere Benutzer erlauben",
 		"jaJp": "複数ユーザーの利用を許可",
 		"koKr": "다중 사용자 허용",
+		"frFr": "Autoriser plusieurs utilisateurs",
 	},
 	"Remark": {
 		"zhCn": "备注",
@@ -943,6 +1005,7 @@ export const tips = {
 		"deDe": "Bemerkung",
 		"jaJp": "備考",
 		"koKr": "비고",
+		"frFr": "Remarque",
 	},
 	"EnterParkingPos": {
 		"zhCn": "请输入车位号或车辆位置",
@@ -958,6 +1021,7 @@ export const tips = {
 		"deDe": "Parkplatznummer oder Standort eingeben",
 		"jaJp": "駐車番号または位置を入力",
 		"koKr": "주차 번호 또는 위치 입력",
+		"frFr": "Saisir le n° de parking ou le lieu",
 	},
 	"Total": {
 		"zhCn": "共",
@@ -973,6 +1037,7 @@ export const tips = {
 		"deDe": "Gesamt",
 		"jaJp": "合計",
 		"koKr": "합계",
+		"frFr": "Total",
 	},
 	"Records": {
 		"zhCn": "记录",
@@ -988,6 +1053,7 @@ export const tips = {
 		"deDe": "Einträge",
 		"jaJp": "件",
 		"koKr": "건",
+		"frFr": "enregistrements",
 	},
 	"Allow": {
 		"zhCn": "允许",
@@ -1003,6 +1069,7 @@ export const tips = {
 		"deDe": "Erlauben",
 		"jaJp": "許可",
 		"koKr": "허용",
+		"frFr": "Autoriser",
 	},
 	"Disallow": {
 		"zhCn": "不允许",
@@ -1018,6 +1085,7 @@ export const tips = {
 		"deDe": "Nicht erlauben",
 		"jaJp": "不許可",
 		"koKr": "허용 안 함",
+		"frFr": "Interdire",
 	},
 	"SendSuccess": {
 		"zhCn": "发送成功",
@@ -1033,6 +1101,7 @@ export const tips = {
 		"deDe": "Erfolgreich gesendet",
 		"jaJp": "送信しました",
 		"koKr": "전송되었습니다",
+		"frFr": "Envoyé avec succès",
 	},
 	"SendFailed": {
 		"zhCn": "发送失败",
@@ -1048,6 +1117,7 @@ export const tips = {
 		"deDe": "Senden fehlgeschlagen",
 		"jaJp": "送信に失敗しました",
 		"koKr": "전송에 실패했습니다",
+		"frFr": "Échec de l'envoi",
 	},
 	"CopySuccess": {
 		"zhCn": "复制成功",
@@ -1063,6 +1133,7 @@ export const tips = {
 		"deDe": "Erfolgreich kopiert",
 		"jaJp": "コピーしました",
 		"koKr": "복사되었습니다",
+		"frFr": "Copié avec succès",
 	},
 	"CarList": {
 		"zhCn": "车辆列表",
@@ -1078,6 +1149,7 @@ export const tips = {
 		"deDe": "Fahrzeugliste",
 		"jaJp": "車両一覧",
 		"koKr": "차량 목록",
+		"frFr": "Liste des véhicules",
 	},
 	"Car": {
 		"zhCn": "车辆",
@@ -1093,6 +1165,7 @@ export const tips = {
 		"deDe": "Fahrzeug",
 		"jaJp": "車両",
 		"koKr": "차량",
+		"frFr": "Véhicule",
 	},
 	"Add": {
 		"zhCn": "新增",
@@ -1108,6 +1181,7 @@ export const tips = {
 		"deDe": "Hinzufügen",
 		"jaJp": "追加",
 		"koKr": "추가",
+		"frFr": "Ajouter",
 	},
 	"Delete": {
 		"zhCn": "删除",
@@ -1123,6 +1197,7 @@ export const tips = {
 		"deDe": "Löschen",
 		"jaJp": "削除",
 		"koKr": "삭제",
+		"frFr": "Supprimer",
 	},
 	"SearchPlaceholder": {
 		"zhCn": "车牌号/设备号/车型/车系",
@@ -1138,6 +1213,7 @@ export const tips = {
 		"deDe": "Kennzeichen/SN/Modell/Baureihe",
 		"jaJp": "ナンバー/SN/モデル/シリーズ",
 		"koKr": "번호판/SN/모델/시리즈",
+		"frFr": "Plaque/SN/Modèle/Série",
 	},
 	"TotalRecords": {
 		"zhCn": "共有",
@@ -1153,6 +1229,7 @@ export const tips = {
 		"deDe": "Gesamt ",
 		"jaJp": "合計 ",
 		"koKr": "합계 ",
+		"frFr": "Total ",
 	},
 	"Items": {
 		"zhCn": "条记录",
@@ -1168,6 +1245,7 @@ export const tips = {
 		"deDe": " Einträge",
 		"jaJp": " 件",
 		"koKr": " 건",
+		"frFr": " éléments",
 	},
 	"SelectAll": {
 		"zhCn": "全选",
@@ -1183,6 +1261,7 @@ export const tips = {
 		"deDe": "Alle auswählen",
 		"jaJp": "すべて選択",
 		"koKr": "전체 선택",
+		"frFr": "Tout sélectionner",
 	},
 	"DeviceSN": {
 		"zhCn": "设备号",
@@ -1198,6 +1277,7 @@ export const tips = {
 		"deDe": "Geräte-SN",
 		"jaJp": "端末SN",
 		"koKr": "단말 SN",
+		"frFr": "SN de l'appareil",
 	},
 	"EffectivePeriod": {
 		"zhCn": "生效周期",
@@ -1213,6 +1293,7 @@ export const tips = {
 		"deDe": "Gültigkeitszeitraum",
 		"jaJp": "有効期間",
 		"koKr": "유효 기간",
+		"frFr": "Période de validité",
 	},
 	"SelectThisCar": {
 		"zhCn": "选择此车",
@@ -1228,6 +1309,7 @@ export const tips = {
 		"deDe": "Dieses Fahrzeug wählen",
 		"jaJp": "この車両を選択",
 		"koKr": "이 차량 선택",
+		"frFr": "Sélectionner ce véhicule",
 	},
 	"PlateNumber": {
 		"zhCn": "车牌号",
@@ -1243,6 +1325,7 @@ export const tips = {
 		"deDe": "Kennzeichen",
 		"jaJp": "ナンバープレート",
 		"koKr": "번호판",
+		"frFr": "Numéro de plaque",
 	},
 	"VehicleSeries": {
 		"zhCn": "车系",
@@ -1258,6 +1341,7 @@ export const tips = {
 		"deDe": "Fahrzeugbaureihe",
 		"jaJp": "車両シリーズ",
 		"koKr": "차량 시리즈",
+		"frFr": "Série du véhicule",
 	},
 	"VehicleModel": {
 		"zhCn": "车型",
@@ -1273,6 +1357,7 @@ export const tips = {
 		"deDe": "Fahrzeugmodell",
 		"jaJp": "車両モデル",
 		"koKr": "차량 모델",
+		"frFr": "Modèle du véhicule",
 	},
 	"ModelYear": {
 		"zhCn": "年款",
@@ -1288,6 +1373,7 @@ export const tips = {
 		"deDe": "Modelljahr",
 		"jaJp": "年式",
 		"koKr": "연식",
+		"frFr": "Année modèle",
 	},
 	"TotalMileage": {
 		"zhCn": "当前总里程",
@@ -1303,6 +1389,7 @@ export const tips = {
 		"deDe": "Gesamtkilometerstand",
 		"jaJp": "総走行距離",
 		"koKr": "총 주행거리",
+		"frFr": "Kilométrage total",
 	},
 	"MaintainMileage": {
 		"zhCn": "已保养里程",
@@ -1318,6 +1405,7 @@ export const tips = {
 		"deDe": "Wartungskilometerstand",
 		"jaJp": "整備予定距離",
 		"koKr": "정비 기준 거리",
+		"frFr": "Kilométrage d'entretien",
 	},
 	"MaintainInterval": {
 		"zhCn": "保养周期里程",
@@ -1333,6 +1421,7 @@ export const tips = {
 		"deDe": "Wartungsintervall",
 		"jaJp": "整備間隔",
 		"koKr": "정비 주기",
+		"frFr": "Intervalle d'entretien",
 	},
 	"Tips": {
 		"zhCn": "提示",
@@ -1348,6 +1437,7 @@ export const tips = {
 		"deDe": "Hinweis",
 		"jaJp": "ヒント",
 		"koKr": "안내",
+		"frFr": "Astuces",
 	},
 	"ConfirmDelete": {
 		"zhCn": "确认删除？",
@@ -1363,6 +1453,7 @@ export const tips = {
 		"deDe": "Löschen bestätigen?",
 		"jaJp": "削除してもよろしいですか？",
 		"koKr": "삭제하시겠습니까?",
+		"frFr": "Confirmer la suppression ?",
 	},
 	"Empty": {
 		"zhCn": "空",
@@ -1378,6 +1469,7 @@ export const tips = {
 		"deDe": "Leer",
 		"jaJp": "空",
 		"koKr": "없음",
+		"frFr": "Vide",
 	},
 	"PleaseEnterPlate": {
 		"zhCn": "请输入车牌号",
@@ -1393,6 +1485,7 @@ export const tips = {
 		"deDe": "Bitte Kennzeichen eingeben",
 		"jaJp": "ナンバーを入力してください",
 		"koKr": "번호판을 입력하세요",
+		"frFr": "Veuillez saisir la plaque",
 	},
 	"PleaseEnterSN": {
 		"zhCn": "请输入设备号",
@@ -1408,6 +1501,7 @@ export const tips = {
 		"deDe": "Bitte SN eingeben",
 		"jaJp": "SNを入力してください",
 		"koKr": "SN을 입력하세요",
+		"frFr": "Veuillez saisir le SN",
 	},
 	"PleaseEnterCode": {
 		"zhCn": "请输入code",
@@ -1423,6 +1517,7 @@ export const tips = {
 		"deDe": "Bitte Code eingeben",
 		"jaJp": "コードを入力してください",
 		"koKr": "코드를 입력하세요",
+		"frFr": "Veuillez saisir le code",
 	},
 	"PleaseEnterSeries": {
 		"zhCn": "请输入车系",
@@ -1438,6 +1533,7 @@ export const tips = {
 		"deDe": "Bitte Baureihe eingeben",
 		"jaJp": "シリーズを入力してください",
 		"koKr": "시리즈를 입력하세요",
+		"frFr": "Veuillez saisir la série",
 	},
 	"PleaseEnterModel": {
 		"zhCn": "请输入车型",
@@ -1453,6 +1549,7 @@ export const tips = {
 		"deDe": "Bitte Modell eingeben",
 		"jaJp": "モデルを入力してください",
 		"koKr": "모델을 입력하세요",
+		"frFr": "Veuillez saisir le modèle",
 	},
 	"PleaseEnterYear": {
 		"zhCn": "请输入年款",
@@ -1468,6 +1565,7 @@ export const tips = {
 		"deDe": "Bitte Jahr eingeben",
 		"jaJp": "年式を入力してください",
 		"koKr": "연식을 입력하세요",
+		"frFr": "Veuillez saisir l'année",
 	},
 	"PleaseEnterTotalMileage": {
 		"zhCn": "请输入车辆当前里程",
@@ -1483,6 +1581,7 @@ export const tips = {
 		"deDe": "Bitte Gesamtkilometerstand eingeben",
 		"jaJp": "総走行距離を入力してください",
 		"koKr": "총 주행거리를 입력하세요",
+		"frFr": "Veuillez saisir le kilométrage total",
 	},
 	"PleaseEnterMaintainMileage": {
 		"zhCn": "请输入已保养里程",
@@ -1498,6 +1597,7 @@ export const tips = {
 		"deDe": "Bitte Wartungskilometerstand eingeben",
 		"jaJp": "整備予定距離を入力してください",
 		"koKr": "정비 기준 거리를 입력하세요",
+		"frFr": "Veuillez saisir le kilométrage d'entretien",
 	},
 	"PleaseEnterMaintainInterval": {
 		"zhCn": "请输入保养周期里程",
@@ -1513,6 +1613,7 @@ export const tips = {
 		"deDe": "Bitte Wartungsintervall eingeben",
 		"jaJp": "整備間隔を入力してください",
 		"koKr": "정비 주기를 입력하세요",
+		"frFr": "Veuillez saisir l'intervalle d'entretien",
 	},
 	"Account": {
 		"zhCn": "账号",
@@ -1528,6 +1629,7 @@ export const tips = {
 		"deDe": "Konto",
 		"jaJp": "アカウント",
 		"koKr": "계정",
+		"frFr": "Compte",
 	},
 	"Phone": {
 		"zhCn": "联系电话",
@@ -1543,6 +1645,7 @@ export const tips = {
 		"deDe": "Telefon",
 		"jaJp": "電話番号",
 		"koKr": "전화번호",
+		"frFr": "Téléphone",
 	},
 	"BoundCars": {
 		"zhCn": "已绑定车辆",
@@ -1558,6 +1661,7 @@ export const tips = {
 		"deDe": "Gebundene Fahrzeuge",
 		"jaJp": "紐付け済み車両",
 		"koKr": "연동 차량",
+		"frFr": "Véhicules associés",
 	},
 	"UnbindAll": {
 		"zhCn": "解绑所有车辆",
@@ -1573,6 +1677,7 @@ export const tips = {
 		"deDe": "Alle entbinden",
 		"jaJp": "すべて解除",
 		"koKr": "전체 해제",
+		"frFr": "Tout dissocier",
 	},
 	"Unbind": {
 		"zhCn": "解绑",
@@ -1588,6 +1693,7 @@ export const tips = {
 		"deDe": "Entbinden",
 		"jaJp": "解除",
 		"koKr": "해제",
+		"frFr": "Dissocier",
 	},
 	"BindCar": {
 		"zhCn": "绑定车辆",
@@ -1603,6 +1709,7 @@ export const tips = {
 		"deDe": "Fahrzeug binden",
 		"jaJp": "車両を紐付け",
 		"koKr": "차량 연동",
+		"frFr": "Associer un véhicule",
 	},
 	"ImportantTip": {
 		"zhCn": "重要提示",
@@ -1618,6 +1725,7 @@ export const tips = {
 		"deDe": "Wichtiger Hinweis",
 		"jaJp": "重要なお知らせ",
 		"koKr": "중요 안내",
+		"frFr": "Information importante",
 	},
 	"ConfirmUnbind": {
 		"zhCn": "确定要解绑吗？",
@@ -1633,6 +1741,7 @@ export const tips = {
 		"deDe": "Entbinden bestätigen?",
 		"jaJp": "紐付けを解除してもよろしいですか？",
 		"koKr": "연동을 해제하시겠습니까?",
+		"frFr": "Confirmer la dissociation ?",
 	},
 	"TotalCars": {
 		"zhCn": "车辆总数",
@@ -1648,6 +1757,7 @@ export const tips = {
 		"deDe": "Fahrzeuge gesamt",
 		"jaJp": "車両総数",
 		"koKr": "총 차량 수",
+		"frFr": "Nombre total de véhicules",
 	},
 	"NeedMaintenance": {
 		"zhCn": "辆车需要保养",
@@ -1663,6 +1773,7 @@ export const tips = {
 		"deDe": "Fahrzeuge mit Wartungsbedarf",
 		"jaJp": "整備が必要な車両",
 		"koKr": "정비가 필요한 차량",
+		"frFr": "Véhicules à entretenir",
 	},
 	"CarMaintenanceReminder": {
 		"zhCn": "车辆保养提醒",
@@ -1678,6 +1789,7 @@ export const tips = {
 		"deDe": "Wartungserinnerung",
 		"jaJp": "車両整備のお知らせ",
 		"koKr": "차량 정비 알림",
+		"frFr": "Rappel d'entretien du véhicule",
 	},
 	"RemainingMaintenance": {
 		"zhCn": "离保养里程",
@@ -1693,6 +1805,7 @@ export const tips = {
 		"deDe": "Verbleibende Wartung",
 		"jaJp": "整備までの残り距離",
 		"koKr": "정비까지 남은 거리",
+		"frFr": "Entretien restant",
 	},
 	"KM": {
 		"zhCn": "公里",
@@ -1708,6 +1821,7 @@ export const tips = {
 		"deDe": "KM",
 		"jaJp": "km",
 		"koKr": "km",
+		"frFr": "km",
 	},
 	"Calibrate": {
 		"zhCn": "校准",
@@ -1723,6 +1837,7 @@ export const tips = {
 		"deDe": "Kalibrieren",
 		"jaJp": "校正",
 		"koKr": "보정",
+		"frFr": "Calibrer",
 	},
 	"MaintenanceCycle": {
 		"zhCn": "保养周期",
@@ -1738,6 +1853,7 @@ export const tips = {
 		"deDe": "Wartungszyklus",
 		"jaJp": "整備サイクル",
 		"koKr": "정비 주기",
+		"frFr": "Cycle d'entretien",
 	},
 	"RecordTime": {
 		"zhCn": "记录时间",
@@ -1753,6 +1869,7 @@ export const tips = {
 		"deDe": "Erfassungszeit",
 		"jaJp": "記録日時",
 		"koKr": "기록 시간",
+		"frFr": "Heure d'enregistrement",
 	},
 	"MaintenanceConfirm": {
 		"zhCn": "保养确认",
@@ -1768,6 +1885,7 @@ export const tips = {
 		"deDe": "Wartung bestätigen",
 		"jaJp": "整備の確認",
 		"koKr": "정비 확인",
+		"frFr": "Confirmer l'entretien",
 	},
 	"NoMaintenanceRecords": {
 		"zhCn": "暂无符合条件的保养提醒记录",
@@ -1783,6 +1901,7 @@ export const tips = {
 		"deDe": "Keine Wartungseinträge",
 		"jaJp": "整備記録はありません",
 		"koKr": "정비 기록이 없습니다",
+		"frFr": "Aucun enregistrement d'entretien",
 	},
 	"FilterConditions": {
 		"zhCn": "筛选条件",
@@ -1798,6 +1917,7 @@ export const tips = {
 		"deDe": "Filterbedingungen",
 		"jaJp": "絞り込み条件",
 		"koKr": "필터 조건",
+		"frFr": "Conditions de filtre",
 	},
 	"MaintenanceStatus": {
 		"zhCn": "保养状态",
@@ -1813,6 +1933,7 @@ export const tips = {
 		"deDe": "Wartungsstatus",
 		"jaJp": "整備状況",
 		"koKr": "정비 상태",
+		"frFr": "État d'entretien",
 	},
 	"PleaseSelectStatus": {
 		"zhCn": "请选择状态",
@@ -1828,6 +1949,7 @@ export const tips = {
 		"deDe": "Bitte Status wählen",
 		"jaJp": "状況を選択してください",
 		"koKr": "상태를 선택하세요",
+		"frFr": "Veuillez sélectionner un état",
 	},
 	"MileageCalibration": {
 		"zhCn": "里程校准",
@@ -1843,6 +1965,7 @@ export const tips = {
 		"deDe": "Kilometerstand kalibrieren",
 		"jaJp": "走行距離の校正",
 		"koKr": "주행거리 보정",
+		"frFr": "Calibrage du kilométrage",
 	},
 	"PleaseEnterCalibrateMileage": {
 		"zhCn": "请输入校准里程",
@@ -1858,6 +1981,7 @@ export const tips = {
 		"deDe": "Kalibrierten Kilometerstand eingeben",
 		"jaJp": "校正する走行距離を入力",
 		"koKr": "보정할 주행거리 입력",
+		"frFr": "Saisir le kilométrage à calibrer",
 	},
 	"WarmTip": {
 		"zhCn": "温馨提示",
@@ -1873,6 +1997,7 @@ export const tips = {
 		"deDe": "Freundlicher Hinweis",
 		"jaJp": "ご注意",
 		"koKr": "주의",
+		"frFr": "Attention",
 	},
 	"ConfirmMaintenanceCompleted": {
 		"zhCn": "确认已完成保养？",
@@ -1888,6 +2013,7 @@ export const tips = {
 		"deDe": "Wartung als abgeschlossen bestätigen?",
 		"jaJp": "整備完了として登録しますか？",
 		"koKr": "정비 완료 처리하시겠습니까?",
+		"frFr": "Confirmer l'entretien effectué ?",
 	},
 	"Submitting": {
 		"zhCn": "提交中...",
@@ -1903,6 +2029,7 @@ export const tips = {
 		"deDe": "Wird gesendet...",
 		"jaJp": "送信中...",
 		"koKr": "전송 중...",
+		"frFr": "Envoi...",
 	},
 	"MaintenanceSuccess": {
 		"zhCn": "保养成功",
@@ -1918,6 +2045,7 @@ export const tips = {
 		"deDe": "Wartung erfolgreich",
 		"jaJp": "整備を登録しました",
 		"koKr": "정비가 등록되었습니다",
+		"frFr": "Entretien enregistré",
 	},
 	"OperationFailed": {
 		"zhCn": "操作失败",
@@ -1933,6 +2061,7 @@ export const tips = {
 		"deDe": "Vorgang fehlgeschlagen",
 		"jaJp": "操作に失敗しました",
 		"koKr": "작업에 실패했습니다",
+		"frFr": "Échec de l'opération",
 	},
 	"PleaseEnterValidMileage": {
 		"zhCn": "请输入有效里程",
@@ -1948,6 +2077,7 @@ export const tips = {
 		"deDe": "Bitte gültigen Kilometerstand eingeben",
 		"jaJp": "有効な走行距離を入力してください",
 		"koKr": "유효한 주행거리를 입력하세요",
+		"frFr": "Saisir un kilométrage valide",
 	},
 	"Calibrating": {
 		"zhCn": "校准中...",
@@ -1963,6 +2093,7 @@ export const tips = {
 		"deDe": "Wird kalibriert...",
 		"jaJp": "校正中...",
 		"koKr": "보정 중...",
+		"frFr": "Calibrage...",
 	},
 	"CalibrateSuccess": {
 		"zhCn": "校准成功",
@@ -1978,6 +2109,7 @@ export const tips = {
 		"deDe": "Kalibrierung erfolgreich",
 		"jaJp": "校正が完了しました",
 		"koKr": "보정이 완료되었습니다",
+		"frFr": "Calibrage réussi",
 	},
 	"CalibrateFailed": {
 		"zhCn": "校准失败",
@@ -1993,6 +2125,7 @@ export const tips = {
 		"deDe": "Kalibrierung fehlgeschlagen",
 		"jaJp": "校正に失敗しました",
 		"koKr": "보정에 실패했습니다",
+		"frFr": "Échec du calibrage",
 	},
 	"FilteredOut": {
 		"zhCn": "筛选出",
@@ -2008,6 +2141,7 @@ export const tips = {
 		"deDe": "Herausgefiltert",
 		"jaJp": "絞り込み済み",
 		"koKr": "필터링됨",
+		"frFr": "Filtré",
 	},
 	"All": {
 		"zhCn": "全部",
@@ -2023,6 +2157,7 @@ export const tips = {
 		"deDe": "Alle",
 		"jaJp": "すべて",
 		"koKr": "전체",
+		"frFr": "Tous",
 	},
 	"PendingMaintenance": {
 		"zhCn": "待保养",
@@ -2038,6 +2173,7 @@ export const tips = {
 		"deDe": "Ausstehend",
 		"jaJp": "未整備",
 		"koKr": "미정비",
+		"frFr": "À entretenir",
 	},
 	"Maintained": {
 		"zhCn": "已保养",
@@ -2053,6 +2189,7 @@ export const tips = {
 		"deDe": "Gewartet",
 		"jaJp": "整備済み",
 		"koKr": "정비 완료",
+		"frFr": "Entretenu",
 	},
 	"LoadedAll": {
 		"zhCn": "已加载全部",
@@ -2068,6 +2205,7 @@ export const tips = {
 		"deDe": "Alle geladen",
 		"jaJp": "すべて読み込みました",
 		"koKr": "모두 불러왔습니다",
+		"frFr": "Tout est chargé",
 	},
 	"NoPhotos": {
 		"zhCn": "暂无照片",
@@ -2083,6 +2221,7 @@ export const tips = {
 		"deDe": "Keine Fotos",
 		"jaJp": "写真はありません",
 		"koKr": "사진이 없습니다",
+		"frFr": "Aucune photo",
 	},
 	"PleaseSelectCar": {
 		"zhCn": "请选择车辆",
@@ -2098,6 +2237,7 @@ export const tips = {
 		"deDe": "Fahrzeug wählen",
 		"jaJp": "車両を選択",
 		"koKr": "차량 선택",
+		"frFr": "Sélectionner un véhicule",
 	},
 	"ReSelect": {
 		"zhCn": "重新选择",
@@ -2113,6 +2253,7 @@ export const tips = {
 		"deDe": "Neu wählen",
 		"jaJp": "再選択",
 		"koKr": "다시 선택",
+		"frFr": "Sélectionner à nouveau",
 	},
 	"DataLoadFailed": {
 		"zhCn": "数据加载失败",
@@ -2128,6 +2269,7 @@ export const tips = {
 		"deDe": "Daten konnten nicht geladen werden",
 		"jaJp": "データの読み込みに失敗しました",
 		"koKr": "데이터를 불러오지 못했습니다",
+		"frFr": "Échec du chargement des données",
 	},
 	"DeviceInfoFailed": {
 		"zhCn": "设备信息获取失败",
@@ -2143,6 +2285,7 @@ export const tips = {
 		"deDe": "Gerätedaten konnten nicht geladen werden",
 		"jaJp": "端末情報の取得に失敗しました",
 		"koKr": "단말 정보를 가져오지 못했습니다",
+		"frFr": "Échec de récupération des informations de l'appareil",
 	},
 	"PleaseSelectCarFirst": {
 		"zhCn": "请先选择车辆",
@@ -2158,6 +2301,7 @@ export const tips = {
 		"deDe": "Bitte zuerst Fahrzeug wählen",
 		"jaJp": "先に車両を選択してください",
 		"koKr": "먼저 차량을 선택하세요",
+		"frFr": "Veuillez d'abord sélectionner un véhicule",
 	},
 	"TrackPlayback": {
 		"zhCn": "轨迹查询",
@@ -2173,6 +2317,7 @@ export const tips = {
 		"deDe": "Routenwiedergabe",
 		"jaJp": "軌跡の再生",
 		"koKr": "주행 경로 재생",
+		"frFr": "Lecture du trajet",
 	},
 	"PleaseSelectDateRange": {
 		"zhCn": "请选择开始和结束日期",
@@ -2188,6 +2333,7 @@ export const tips = {
 		"deDe": "Start- und Enddatum wählen",
 		"jaJp": "開始日と終了日を選択",
 		"koKr": "시작일과 종료일 선택",
+		"frFr": "Sélectionner les dates de début et de fin",
 	},
 	"PleaseSelect": {
 		"zhCn": "请选择",
@@ -2203,6 +2349,7 @@ export const tips = {
 		"deDe": "Bitte wählen",
 		"jaJp": "選択してください",
 		"koKr": "선택하세요",
+		"frFr": "Veuillez sélectionner",
 	},
 	"PleaseSelectFullDate": {
 		"zhCn": "请选择完整的日期区间",
@@ -2218,6 +2365,7 @@ export const tips = {
 		"deDe": "Bitte vollständigen Zeitraum wählen",
 		"jaJp": "日付範囲を完全に選択してください",
 		"koKr": "전체 기간을 선택하세요",
+		"frFr": "Sélectionner la période complète",
 	},
 	"TrackLoadSuccess": {
 		"zhCn": "轨迹加载成功",
@@ -2233,6 +2381,7 @@ export const tips = {
 		"deDe": "Route geladen",
 		"jaJp": "軌跡を読み込みました",
 		"koKr": "주행 경로를 불러왔습니다",
+		"frFr": "Trajet chargé",
 	},
 	"NoTrackData": {
 		"zhCn": "暂无轨迹数据",
@@ -2248,6 +2397,7 @@ export const tips = {
 		"deDe": "Keine Routendaten",
 		"jaJp": "軌跡データはありません",
 		"koKr": "주행 경로 데이터가 없습니다",
+		"frFr": "Aucune donnée de trajet",
 	},
 	"TrackRequestFailed": {
 		"zhCn": "轨迹请求异常，请重试",
@@ -2263,6 +2413,7 @@ export const tips = {
 		"deDe": "Routenabruf fehlgeschlagen",
 		"jaJp": "軌跡の取得に失敗しました",
 		"koKr": "주행 경로 요청에 실패했습니다",
+		"frFr": "Échec de la demande de trajet",
 	},
 	"StartDate": {
 		"zhCn": "开始日期",
@@ -2278,6 +2429,7 @@ export const tips = {
 		"deDe": "Startdatum",
 		"jaJp": "開始日",
 		"koKr": "시작일",
+		"frFr": "Date de début",
 	},
 	"EndDate": {
 		"zhCn": "结束日期",
@@ -2293,6 +2445,7 @@ export const tips = {
 		"deDe": "Enddatum",
 		"jaJp": "終了日",
 		"koKr": "종료일",
+		"frFr": "Date de fin",
 	},
 	"SuperAdmin": {
 		"zhCn": "超级管理员",
@@ -2308,6 +2461,7 @@ export const tips = {
 		"deDe": "Superadministrator",
 		"jaJp": "スーパー管理者",
 		"koKr": "최고 관리자",
+		"frFr": "Super administrateur",
 	},
 	"Role": {
 		"zhCn": "角色",
@@ -2323,6 +2477,7 @@ export const tips = {
 		"deDe": "Rolle",
 		"jaJp": "権限",
 		"koKr": "권한",
+		"frFr": "Rôle",
 	},
 	"Name": {
 		"zhCn": "姓名",
@@ -2338,6 +2493,7 @@ export const tips = {
 		"deDe": "Name",
 		"jaJp": "氏名",
 		"koKr": "이름",
+		"frFr": "Nom",
 	},
 	"EnterName": {
 		"zhCn": "请输入姓名",
@@ -2353,6 +2509,7 @@ export const tips = {
 		"deDe": "Name eingeben",
 		"jaJp": "氏名を入力",
 		"koKr": "이름 입력",
+		"frFr": "Saisir le nom",
 	},
 	"EnterPhone": {
 		"zhCn": "请输入手机号",
@@ -2368,6 +2525,7 @@ export const tips = {
 		"deDe": "Telefon eingeben",
 		"jaJp": "電話番号を入力",
 		"koKr": "전화번호 입력",
+		"frFr": "Saisir le téléphone",
 	},
 	"SelectRole": {
 		"zhCn": "请选择角色",
@@ -2383,6 +2541,7 @@ export const tips = {
 		"deDe": "Rolle wählen",
 		"jaJp": "権限を選択",
 		"koKr": "권한 선택",
+		"frFr": "Sélectionner un rôle",
 	},
 	"ConfirmDeleteUser": {
 		"zhCn": "确认删除当前人员吗",
@@ -2398,6 +2557,7 @@ export const tips = {
 		"deDe": "Diesen Benutzer wirklich löschen?",
 		"jaJp": "このユーザーを削除してもよろしいですか？",
 		"koKr": "이 사용자를 삭제하시겠습니까?",
+		"frFr": "Confirmer la suppression de cet utilisateur ?",
 	},
 	"TransferAdmin": {
 		"zhCn": "移交管理员",
@@ -2413,6 +2573,7 @@ export const tips = {
 		"deDe": "Administrator übertragen",
 		"jaJp": "管理者を譲渡",
 		"koKr": "관리자 이전",
+		"frFr": "Transférer l'administrateur",
 	},
 	"ConfirmTransferAdmin": {
 		"zhCn": "确认移交管理员",
@@ -2428,6 +2589,7 @@ export const tips = {
 		"deDe": "Übertragung des Administrators bestätigen",
 		"jaJp": "管理者の譲渡を確認",
 		"koKr": "관리자 이전 확인",
+		"frFr": "Confirmer le transfert d'administrateur",
 	},
 	"AbnormalRecordTotal": {
 		"zhCn": "异常记录总数",
@@ -2443,6 +2605,7 @@ export const tips = {
 		"deDe": "Anomalien gesamt",
 		"jaJp": "異常記録の総数",
 		"koKr": "이상 기록 총수",
+		"frFr": "Total des enregistrements anormaux",
 	},
 	"TodayNewAbnormal": {
 		"zhCn": "今日新增异常",
@@ -2458,6 +2621,7 @@ export const tips = {
 		"deDe": "Heute neu",
 		"jaJp": "本日の新規異常",
 		"koKr": "오늘 신규 이상",
+		"frFr": "Nouveaux anormaux aujourd'hui",
 	},
 	"SuspectedRemovalAbnormal": {
 		"zhCn": "疑似拆除异常记录",
@@ -2473,6 +2637,7 @@ export const tips = {
 		"deDe": "Verdacht auf Ausbau",
 		"jaJp": "取り外し疑いの記録",
 		"koKr": "탈거 의심 기록",
+		"frFr": "Retraits suspectés",
 	},
 	"Filter": {
 		"zhCn": "筛选",
@@ -2488,6 +2653,7 @@ export const tips = {
 		"deDe": "Filter",
 		"jaJp": "絞り込み",
 		"koKr": "필터",
+		"frFr": "Filtrer",
 	},
 	"SuspectedRemoval": {
 		"zhCn": "疑似拆除",
@@ -2503,6 +2669,7 @@ export const tips = {
 		"deDe": "Verdacht auf Ausbau",
 		"jaJp": "取り外し疑い",
 		"koKr": "탈거 의심",
+		"frFr": "Retrait suspecté",
 	},
 	"RelatedVehicle": {
 		"zhCn": "涉及车辆",
@@ -2518,6 +2685,7 @@ export const tips = {
 		"deDe": "Betroffenes Fahrzeug",
 		"jaJp": "対象車両",
 		"koKr": "대상 차량",
+		"frFr": "Véhicule concerné",
 	},
 	"ViewLocation": {
 		"zhCn": "查看位置",
@@ -2533,6 +2701,7 @@ export const tips = {
 		"deDe": "Standort ansehen",
 		"jaJp": "位置を表示",
 		"koKr": "위치 보기",
+		"frFr": "Voir la position",
 	},
 	"NoSuspectedRemovalRecords": {
 		"zhCn": "暂无符合条件的疑似拆除异常记录",
@@ -2548,6 +2717,7 @@ export const tips = {
 		"deDe": "Keine passenden Einträge zu Verdacht auf Ausbau",
 		"jaJp": "該当する取り外し疑いの記録はありません",
 		"koKr": "해당하는 탈거 의심 기록이 없습니다",
+		"frFr": "Aucun retrait suspecté correspondant",
 	},
 	"LocationInfo": {
 		"zhCn": "位置信息",
@@ -2563,6 +2733,7 @@ export const tips = {
 		"deDe": "Standortinfo",
 		"jaJp": "位置情報",
 		"koKr": "위치 정보",
+		"frFr": "Informations de position",
 	},
 	"DetailedAddress": {
 		"zhCn": "详细地址",
@@ -2578,6 +2749,7 @@ export const tips = {
 		"deDe": "Genaue Adresse",
 		"jaJp": "詳細住所",
 		"koKr": "상세 주소",
+		"frFr": "Adresse détaillée",
 	},
 	"NoAddressInfo": {
 		"zhCn": "暂无地址信息",
@@ -2593,6 +2765,7 @@ export const tips = {
 		"deDe": "Keine Adressinfo",
 		"jaJp": "住所情報がありません",
 		"koKr": "주소 정보 없음",
+		"frFr": "Aucune adresse",
 	},
 	"Close": {
 		"zhCn": "关闭",
@@ -2608,6 +2781,7 @@ export const tips = {
 		"deDe": "Schließen",
 		"jaJp": "閉じる",
 		"koKr": "닫기",
+		"frFr": "Fermer",
 	},
 	"SelectDate": {
 		"zhCn": "选择日期",
@@ -2623,6 +2797,7 @@ export const tips = {
 		"deDe": "Datum wählen",
 		"jaJp": "日付を選択",
 		"koKr": "날짜 선택",
+		"frFr": "Sélectionner une date",
 	},
 	"LicensePlate": {
 		"zhCn": "车牌号",
@@ -2638,6 +2813,7 @@ export const tips = {
 		"deDe": "Kennzeichen",
 		"jaJp": "ナンバープレート",
 		"koKr": "번호판",
+		"frFr": "Plaque d'immatriculation",
 	},
 	"EnterLicensePlate": {
 		"zhCn": "请输入车牌号",
@@ -2653,6 +2829,7 @@ export const tips = {
 		"deDe": "Kennzeichen eingeben",
 		"jaJp": "ナンバープレートを入力",
 		"koKr": "번호판 입력",
+		"frFr": "Saisir la plaque",
 	},
 	"Reset": {
 		"zhCn": "重置",
@@ -2668,6 +2845,7 @@ export const tips = {
 		"deDe": "Zurücksetzen",
 		"jaJp": "リセット",
 		"koKr": "초기화",
+		"frFr": "Réinitialiser",
 	},
 	"ConfirmFilter": {
 		"zhCn": "确认筛选",
@@ -2683,6 +2861,7 @@ export const tips = {
 		"deDe": "Filter anwenden",
 		"jaJp": "絞り込みを確定",
 		"koKr": "필터 적용",
+		"frFr": "Appliquer le filtre",
 	},
 	"NavigationFailed": {
 		"zhCn": "导航失败",
@@ -2698,6 +2877,7 @@ export const tips = {
 		"deDe": "Navigation fehlgeschlagen",
 		"jaJp": "ナビゲーションに失敗しました",
 		"koKr": "내비게이션에 실패했습니다",
+		"frFr": "Échec de la navigation",
 	},
 	"CannotOpenMap": {
 		"zhCn": "无法打开地图",
@@ -2713,6 +2893,7 @@ export const tips = {
 		"deDe": "Karte kann nicht geöffnet werden",
 		"jaJp": "地図を開けません",
 		"koKr": "지도를 열 수 없습니다",
+		"frFr": "Impossible d'ouvrir la carte",
 	},
 	"RoleList": {
 		"zhCn": "角色列表",
@@ -2728,6 +2909,7 @@ export const tips = {
 		"deDe": "Rollenliste",
 		"jaJp": "権限一覧",
 		"koKr": "권한 목록",
+		"frFr": "Liste des rôles",
 	},
 	"BasicInfo": {
 		"zhCn": "基础信息",
@@ -2743,6 +2925,7 @@ export const tips = {
 		"deDe": "Basisinformationen",
 		"jaJp": "基本情報",
 		"koKr": "기본 정보",
+		"frFr": "Informations de base",
 	},
 	"RoleName": {
 		"zhCn": "角色名称",
@@ -2758,6 +2941,7 @@ export const tips = {
 		"deDe": "Rollenname",
 		"jaJp": "権限名",
 		"koKr": "권한명",
+		"frFr": "Nom du rôle",
 	},
 	"EnterRoleName": {
 		"zhCn": "请输入角色名称",
@@ -2773,6 +2957,7 @@ export const tips = {
 		"deDe": "Rollenname eingeben",
 		"jaJp": "権限名を入力",
 		"koKr": "권한명 입력",
+		"frFr": "Saisir le nom du rôle",
 	},
 	"PermissionSettings": {
 		"zhCn": "权限设置",
@@ -2788,6 +2973,7 @@ export const tips = {
 		"deDe": "Berechtigungen",
 		"jaJp": "権限設定",
 		"koKr": "권한 설정",
+		"frFr": "Paramètres des permissions",
 	},
 	"WiseLinkAutoRide": {
 		"zhCn": "智车钥",
@@ -2803,6 +2989,7 @@ export const tips = {
 		"deDe": "WiseLink Auto Ride",
 		"jaJp": "WiseLink Auto Ride",
 		"koKr": "WiseLink Auto Ride",
+		"frFr": "WiseLink Auto Ride",
 	},
 	"PersonalCenter": {
 		"zhCn": "个人中心",
@@ -2818,6 +3005,7 @@ export const tips = {
 		"deDe": "Profil",
 		"jaJp": "マイページ",
 		"koKr": "마이페이지",
+		"frFr": "Mon espace",
 	},
 	"Loading": {
 		"zhCn": "加载中",
@@ -2833,6 +3021,7 @@ export const tips = {
 		"deDe": "Wird geladen",
 		"jaJp": "読み込み中",
 		"koKr": "불러오는 중",
+		"frFr": "Chargement",
 	},
 	"OperateSuccess": {
 		"zhCn": "操作成功",
@@ -2848,6 +3037,7 @@ export const tips = {
 		"deDe": "Vorgang erfolgreich",
 		"jaJp": "操作に成功しました",
 		"koKr": "작업이 완료되었습니다",
+		"frFr": "Opération réussie",
 	},
 	"ContactZhitongxin": {
 		"zhCn": "联系智信通",
@@ -2863,6 +3053,7 @@ export const tips = {
 		"deDe": "Kontakt",
 		"jaJp": "お問い合わせ",
 		"koKr": "문의하기",
+		"frFr": "Nous contacter",
 	},
 	"LanguageSettings": {
 		"zhCn": "语言设置",
@@ -2878,6 +3069,7 @@ export const tips = {
 		"deDe": "Sprache",
 		"jaJp": "言語",
 		"koKr": "언어",
+		"frFr": "Langue",
 	},
 	"Logout": {
 		"zhCn": "退出登录",
@@ -2893,6 +3085,7 @@ export const tips = {
 		"deDe": "Abmelden",
 		"jaJp": "ログアウト",
 		"koKr": "로그아웃",
+		"frFr": "Se déconnecter",
 	},
 	"CallPhone": {
 		"zhCn": "拨打电话",
@@ -2908,6 +3101,7 @@ export const tips = {
 		"deDe": "Anrufen",
 		"jaJp": "電話をかける",
 		"koKr": "전화 걸기",
+		"frFr": "Appeler",
 	},
 	"IsCallServicePhone": {
 		"zhCn": "是否拨打客服电话",
@@ -2923,6 +3117,7 @@ export const tips = {
 		"deDe": "Kundenservice anrufen",
 		"jaJp": "カスタマーサービスに発信します",
 		"koKr": "고객센터로 전화를 겁니다",
+		"frFr": "Appeler le service client",
 	},
 	"ConfirmLogout": {
 		"zhCn": "确定退出登录吗",
@@ -2938,6 +3133,7 @@ export const tips = {
 		"deDe": "Möchten Sie sich abmelden?",
 		"jaJp": "ログアウトしてもよろしいですか？",
 		"koKr": "로그아웃하시겠습니까?",
+		"frFr": "Voulez-vous vous déconnecter ?",
 	},
 	"ServiceIntro": {
 		"zhCn": "WiseLink Auto Ride 面向全球个人车主、租车用户、出行人群的 C 端服务入口，聚焦便捷租车、智能出行、车辆服务，主打轻松出行、随行随心的用户体验。",
@@ -2953,6 +3149,7 @@ export const tips = {
 		"deDe": "WiseLink Auto Ride ist das Serviceportal für private Fahrzeughalter, Mietwagenkunden und Reisende weltweit. Schwerpunkte sind bequeme Anmietung, smarte Mobilität und Fahrzeugservices für ein unbeschwertes Reisen.",
 		"jaJp": "WiseLink Auto Ride は、世界の個人オーナー、レンタカー利用者、旅行者向けのコンシューマー向けサービス窓口です。便利なレンタカー、スマートモビリティ、車両サービスに注力し、気軽で自由な旅の体験をお届けします。",
 		"koKr": "WiseLink Auto Ride는 전 세계 개인 차량 소유자, 렌터카 이용자, 여행자를 위한 소비자용 서비스 포털입니다. 편리한 렌터카, 스마트 모빌리티, 차량 서비스에 집중하여 쉽고 자유로운 이동 경험을 제공합니다.",
+		"frFr": "WiseLink Auto Ride est le portail de services grand public destiné aux propriétaires de véhicules particuliers, aux utilisateurs de location de voitures et aux voyageurs du monde entier. Il met l'accent sur la location pratique, la mobilité intelligente et les services pour véhicules, pour une expérience de déplacement simple et libre.",
 	},
 	"BPlatformIntro": {
 		"zhCn": "WiseLink Auto Global 面向全球车企、租赁公司、服务商、商户的 B 端管理平台，聚合全球车源、业务管控、渠道运维、国际业务一体化运营，主打全球化、专业化、企业级商务服务",
@@ -2968,6 +3165,7 @@ export const tips = {
 		"deDe": "WiseLink Auto Global ist die B2B-Plattform für Automobilhersteller, Mietwagenfirmen, Dienstleister und Händler weltweit. Sie bündelt globale Fahrzeugressourcen, Geschäftssteuerung, Kanalbetrieb und internationale Geschäftsprozesse - global, professionell und auf Unternehmensniveau.",
 		"jaJp": "WiseLink Auto Global は、世界の自動車メーカー、レンタカー会社、サービスプロバイダー、販売店向けの法人向け管理プラットフォームです。グローバルな車両リソース、業務管理、チャネル運営、統合された国際業務を集約し、グローバルで専門的かつエンタープライズ級のビジネスサービスを提供します。",
 		"koKr": "WiseLink Auto Global은 전 세계 완성차 업체, 렌터카 회사, 서비스 제공업체, 판매상을 위한 기업용 관리 플랫폼입니다. 글로벌 차량 자원과 업무 관리, 채널 운영, 통합 국제 업무를 하나로 모아 글로벌하고 전문적인 엔터프라이즈급 비즈니스 서비스를 제공합니다.",
+		"frFr": "WiseLink Auto Global est la plateforme de gestion B2B destinée aux constructeurs automobiles, aux sociétés de location, aux prestataires de services et aux commerçants du monde entier. Elle regroupe les ressources véhicules mondiales, le pilotage de l'activité, l'exploitation des canaux et des opérations internationales intégrées, avec des services professionnels de niveau entreprise.",
 	},
 	"footInfo": {
 		"zhCn": "智信通",
@@ -2983,6 +3181,7 @@ export const tips = {
 		"deDe": "WiseLink Auto",
 		"jaJp": "WiseLink Auto",
 		"koKr": "WiseLink Auto",
+		"frFr": "WiseLink Auto",
 	},
 	"EnterAccountOrPhone": {
 		"zhCn": "请输入账号或手机号",
@@ -2998,6 +3197,7 @@ export const tips = {
 		"deDe": "Konto oder Telefonnummer eingeben",
 		"jaJp": "アカウントまたは電話番号を入力",
 		"koKr": "계정 또는 전화번호 입력",
+		"frFr": "Saisir le compte ou le téléphone",
 	},
 	"Password": {
 		"zhCn": "密码",
@@ -3013,6 +3213,7 @@ export const tips = {
 		"deDe": "Passwort",
 		"jaJp": "パスワード",
 		"koKr": "비밀번호",
+		"frFr": "Mot de passe",
 	},
 	"EnterPassword": {
 		"zhCn": "请输入密码",
@@ -3028,6 +3229,7 @@ export const tips = {
 		"deDe": "Passwort eingeben",
 		"jaJp": "パスワードを入力",
 		"koKr": "비밀번호 입력",
+		"frFr": "Saisir le mot de passe",
 	},
 	"EnterUsernameAndPwd": {
 		"zhCn": "请输入用户名和密码",
@@ -3043,6 +3245,7 @@ export const tips = {
 		"deDe": "Bitte Benutzername und Passwort eingeben",
 		"jaJp": "ユーザー名とパスワードを入力してください",
 		"koKr": "아이디와 비밀번호를 입력하세요",
+		"frFr": "Veuillez saisir l'identifiant et le mot de passe",
 	},
 	"EnterUsername": {
 		"zhCn": "请输入用户名",
@@ -3058,6 +3261,7 @@ export const tips = {
 		"deDe": "Bitte Benutzername eingeben",
 		"jaJp": "ユーザー名を入力してください",
 		"koKr": "아이디를 입력하세요",
+		"frFr": "Veuillez saisir l'identifiant",
 	},
 	"Username": {
 		"zhCn": "用户名",
@@ -3073,6 +3277,7 @@ export const tips = {
 		"deDe": "Benutzername",
 		"jaJp": "ユーザー名",
 		"koKr": "아이디",
+		"frFr": "Identifiant",
 	},
 	"LoginFailCheckInfo": {
 		"zhCn": "登录失败，请检查用户名和密码",
@@ -3088,6 +3293,7 @@ export const tips = {
 		"deDe": "Anmeldung fehlgeschlagen, bitte Benutzername und Passwort prüfen",
 		"jaJp": "ログインに失敗しました。ユーザー名とパスワードをご確認ください",
 		"koKr": "로그인에 실패했습니다. 아이디와 비밀번호를 확인하세요",
+		"frFr": "Échec de la connexion, vérifiez votre identifiant et votre mot de passe",
 	},
 	"RegisterAccount": {
 		"zhCn": "注册账号",
@@ -3103,6 +3309,7 @@ export const tips = {
 		"deDe": "Konto registrieren",
 		"jaJp": "アカウント登録",
 		"koKr": "계정 등록",
+		"frFr": "Créer un compte",
 	},
 	"zhixintong": {
 		"zhCn": "智信通",
@@ -3118,6 +3325,7 @@ export const tips = {
 		"deDe": "WiseLink Auto Global",
 		"jaJp": "WiseLink Auto Global",
 		"koKr": "WiseLink Auto Global",
+		"frFr": "WiseLink Auto Global",
 	},
 	"ZhitongxinProvider": {
 		"zhCn": "智信通汽车出行技术服务运营提供商",
@@ -3133,6 +3341,7 @@ export const tips = {
 		"deDe": "Anbieter von Technologie und Betrieb für automobile Mobilität",
 		"jaJp": "WiseLink — 自動車モビリティ技術サービス・運営プロバイダー",
 		"koKr": "WiseLink — 자동차 모빌리티 기술 서비스 및 운영 제공업체",
+		"frFr": "WiseLink — fournisseur de services et d'exploitation de technologie de mobilité automobile",
 	},
 	"ConfirmPassword": {
 		"zhCn": "确认密码",
@@ -3148,6 +3357,7 @@ export const tips = {
 		"deDe": "Passwort bestätigen",
 		"jaJp": "パスワードの確認",
 		"koKr": "비밀번호 확인",
+		"frFr": "Confirmer le mot de passe",
 	},
 	"ReEnterPassword": {
 		"zhCn": "请再次输入密码",
@@ -3163,6 +3373,7 @@ export const tips = {
 		"deDe": "Bitte Passwort erneut eingeben",
 		"jaJp": "パスワードを再入力してください",
 		"koKr": "비밀번호를 다시 입력하세요",
+		"frFr": "Veuillez saisir à nouveau le mot de passe",
 	},
 	"Login": {
 		"zhCn": "登录",
@@ -3178,6 +3389,7 @@ export const tips = {
 		"deDe": "Anmelden",
 		"jaJp": "ログイン",
 		"koKr": "로그인",
+		"frFr": "Se connecter",
 	},
 	"Register": {
 		"zhCn": "注册",
@@ -3193,6 +3405,7 @@ export const tips = {
 		"deDe": "Registrieren",
 		"jaJp": "登録",
 		"koKr": "등록",
+		"frFr": "S'inscrire",
 	},
 	"GoToLogin": {
 		"zhCn": "去登录",
@@ -3208,6 +3421,7 @@ export const tips = {
 		"deDe": "Zur Anmeldung",
 		"jaJp": "ログインへ",
 		"koKr": "로그인으로",
+		"frFr": "Aller à la connexion",
 	},
 	"PwdNotMatch": {
 		"zhCn": "两次输入的密码不一致",
@@ -3223,6 +3437,7 @@ export const tips = {
 		"deDe": "Die beiden Passwörter stimmen nicht überein",
 		"jaJp": "入力した2つのパスワードが一致しません",
 		"koKr": "입력한 두 비밀번호가 일치하지 않습니다",
+		"frFr": "Les deux mots de passe ne correspondent pas",
 	},
 	"RegisterSuccess": {
 		"zhCn": "注册成功",
@@ -3238,6 +3453,7 @@ export const tips = {
 		"deDe": "Registrierung erfolgreich",
 		"jaJp": "登録が完了しました",
 		"koKr": "등록이 완료되었습니다",
+		"frFr": "Inscription réussie",
 	},
 	"RegisterFail": {
 		"zhCn": "注册失败",
@@ -3253,6 +3469,7 @@ export const tips = {
 		"deDe": "Registrierung fehlgeschlagen",
 		"jaJp": "登録に失敗しました",
 		"koKr": "등록에 실패했습니다",
+		"frFr": "Échec de l'inscription",
 	},
 	"RequestFailRetry": {
 		"zhCn": "请求失败，请稍后重试",
@@ -3268,6 +3485,7 @@ export const tips = {
 		"deDe": "Anfrage fehlgeschlagen, bitte später erneut versuchen",
 		"jaJp": "リクエストに失敗しました。しばらくしてから再度お試しください",
 		"koKr": "요청에 실패했습니다. 잠시 후 다시 시도하세요",
+		"frFr": "Échec de la requête, veuillez réessayer plus tard",
 	},
 	"FunctionZone": {
 		"zhCn": "功能专区",
@@ -3283,6 +3501,7 @@ export const tips = {
 		"deDe": "Funktionsbereich",
 		"jaJp": "機能エリア",
 		"koKr": "기능 영역",
+		"frFr": "Zone de fonctions",
 	},
 	"MoreZones": {
 		"zhCn": "更多专区",
@@ -3298,6 +3517,7 @@ export const tips = {
 		"deDe": "Weitere Bereiche",
 		"jaJp": "その他のエリア",
 		"koKr": "더 많은 영역",
+		"frFr": "Plus de zones",
 	},
 	"Pleaseselectthezoneyouwishtodisplay": {
 		"zhCn": "请选择您想要显示的专区",
@@ -3313,6 +3533,7 @@ export const tips = {
 		"deDe": "Bitte wählen Sie die Bereiche, die angezeigt werden sollen",
 		"jaJp": "表示するエリアを選択してください",
 		"koKr": "표시할 영역을 선택하세요",
+		"frFr": "Veuillez sélectionner la ou les zones à afficher",
 	},
 	"BindDriver": {
 		"zhCn": "绑定用车人",
@@ -3328,6 +3549,7 @@ export const tips = {
 		"deDe": "Fahrer binden",
 		"jaJp": "ユーザーを紐付け",
 		"koKr": "사용자 연동",
+		"frFr": "Associer un utilisateur",
 	},
 	"GoBindDriver": {
 		"zhCn": "去绑定司机",
@@ -3343,6 +3565,7 @@ export const tips = {
 		"deDe": "Fahrer binden",
 		"jaJp": "ドライバーを紐付け",
 		"koKr": "운전자 연동",
+		"frFr": "Associer un conducteur",
 	},
 	"Expand": {
 		"zhCn": "展开",
@@ -3358,6 +3581,7 @@ export const tips = {
 		"deDe": "Ausklappen",
 		"jaJp": "展開",
 		"koKr": "펼치기",
+		"frFr": "Développer",
 	},
 	"Collapse": {
 		"zhCn": "收起",
@@ -3373,6 +3597,7 @@ export const tips = {
 		"deDe": "Einklappen",
 		"jaJp": "折りたたむ",
 		"koKr": "접기",
+		"frFr": "Réduire",
 	},
 	"EmptyControlRule": {
 		"zhCn": "暂无管控规则，请点击底部新增",
@@ -3388,6 +3613,7 @@ export const tips = {
 		"deDe": "Keine Regeln vorhanden, unten auf Hinzufügen tippen",
 		"jaJp": "制御ルールがありません。下部の追加をタップしてください",
 		"koKr": "제어 규칙이 없습니다. 하단의 추가를 탭하세요",
+		"frFr": "Aucune règle de contrôle, appuyez sur Ajouter en bas",
 	},
 	"TimeRange": {
 		"zhCn": "时间段",
@@ -3403,6 +3629,7 @@ export const tips = {
 		"deDe": "Zeitraum",
 		"jaJp": "時間帯",
 		"koKr": "시간대",
+		"frFr": "Plage horaire",
 	},
 	"EffectiveWeek": {
 		"zhCn": "生效星期",
@@ -3418,6 +3645,7 @@ export const tips = {
 		"deDe": "Gültige Wochentage",
 		"jaJp": "有効曜日",
 		"koKr": "적용 요일",
+		"frFr": "Jours d'application",
 	},
 	"UsePermission": {
 		"zhCn": "使用权限",
@@ -3433,6 +3661,7 @@ export const tips = {
 		"deDe": "Nutzungsberechtigung",
 		"jaJp": "利用権限",
 		"koKr": "사용 권한",
+		"frFr": "Permission d'utilisation",
 	},
 	"AddRule": {
 		"zhCn": "新增管控",
@@ -3448,6 +3677,7 @@ export const tips = {
 		"deDe": "Regel hinzufügen",
 		"jaJp": "制御を追加",
 		"koKr": "제어 추가",
+		"frFr": "Ajouter un contrôle",
 	},
 	"ModifyRule": {
 		"zhCn": "修改规则",
@@ -3463,6 +3693,7 @@ export const tips = {
 		"deDe": "Regel bearbeiten",
 		"jaJp": "ルールを変更",
 		"koKr": "규칙 수정",
+		"frFr": "Modifier la règle",
 	},
 	"AddNewRule": {
 		"zhCn": "新增规则",
@@ -3478,6 +3709,7 @@ export const tips = {
 		"deDe": "Neue Regel",
 		"jaJp": "ルールを追加",
 		"koKr": "규칙 추가",
+		"frFr": "Ajouter une règle",
 	},
 	"Title": {
 		"zhCn": "标题",
@@ -3493,6 +3725,7 @@ export const tips = {
 		"deDe": "Titel",
 		"jaJp": "タイトル",
 		"koKr": "제목",
+		"frFr": "Titre",
 	},
 	"InputRuleTitle": {
 		"zhCn": "请输入规则标题",
@@ -3508,6 +3741,7 @@ export const tips = {
 		"deDe": "Bitte Regeltitel eingeben",
 		"jaJp": "ルールのタイトルを入力してください",
 		"koKr": "규칙 제목을 입력하세요",
+		"frFr": "Veuillez saisir le titre de la règle",
 	},
 	"IsAllowUse": {
 		"zhCn": "是否允许使用",
@@ -3523,6 +3757,7 @@ export const tips = {
 		"deDe": "Nutzung erlaubt",
 		"jaJp": "利用を許可",
 		"koKr": "사용 허용",
+		"frFr": "Autoriser l'utilisation",
 	},
 	"SelectTime": {
 		"zhCn": "选择时间",
@@ -3538,6 +3773,7 @@ export const tips = {
 		"deDe": "Zeit wählen",
 		"jaJp": "時刻を選択",
 		"koKr": "시간 선택",
+		"frFr": "Sélectionner l'heure",
 	},
 	"FillRemark": {
 		"zhCn": "请填写备注信息",
@@ -3553,6 +3789,7 @@ export const tips = {
 		"deDe": "Bitte Bemerkung eingeben",
 		"jaJp": "備考を入力",
 		"koKr": "비고 입력",
+		"frFr": "Renseigner une remarque",
 	},
 	"Save": {
 		"zhCn": "保存",
@@ -3568,6 +3805,7 @@ export const tips = {
 		"deDe": "Speichern",
 		"jaJp": "保存",
 		"koKr": "저장",
+		"frFr": "Enregistrer",
 	},
 	"SaveSuccess": {
 		"zhCn": "保存成功",
@@ -3583,6 +3821,7 @@ export const tips = {
 		"deDe": "Erfolgreich gespeichert",
 		"jaJp": "保存しました",
 		"koKr": "저장되었습니다",
+		"frFr": "Enregistré",
 	},
 	"SaveFail": {
 		"zhCn": "保存失败",
@@ -3598,6 +3837,7 @@ export const tips = {
 		"deDe": "Speichern fehlgeschlagen",
 		"jaJp": "保存に失敗しました",
 		"koKr": "저장에 실패했습니다",
+		"frFr": "Échec de l'enregistrement",
 	},
 	"NetSaveError": {
 		"zhCn": "网络异常，保存失败",
@@ -3613,6 +3853,7 @@ export const tips = {
 		"deDe": "Netzwerkfehler, Speichern fehlgeschlagen",
 		"jaJp": "ネットワークエラー、保存に失敗しました",
 		"koKr": "네트워크 오류로 저장에 실패했습니다",
+		"frFr": "Erreur réseau, échec de l'enregistrement",
 	},
 	"DeleteConfirmTip": {
 		"zhCn": "确定要删除该管控规则吗？删除后不可恢复",
@@ -3628,6 +3869,7 @@ export const tips = {
 		"deDe": "Diese Regel löschen? Danach nicht wiederherstellbar",
 		"jaJp": "このルールを削除しますか？復元できません",
 		"koKr": "이 규칙을 삭제하시겠습니까? 복구할 수 없습니다",
+		"frFr": "Supprimer cette règle ? Action irréversible",
 	},
 	"DeleteSuccess": {
 		"zhCn": "删除成功",
@@ -3643,6 +3885,7 @@ export const tips = {
 		"deDe": "Erfolgreich gelöscht",
 		"jaJp": "削除しました",
 		"koKr": "삭제되었습니다",
+		"frFr": "Supprimé",
 	},
 	"DeleteFail": {
 		"zhCn": "删除失败",
@@ -3658,6 +3901,7 @@ export const tips = {
 		"deDe": "Löschen fehlgeschlagen",
 		"jaJp": "削除に失敗しました",
 		"koKr": "삭제에 실패했습니다",
+		"frFr": "Échec de la suppression",
 	},
 	"NetDeleteError": {
 		"zhCn": "网络异常，删除失败",
@@ -3673,6 +3917,7 @@ export const tips = {
 		"deDe": "Netzwerkfehler, Löschen fehlgeschlagen",
 		"jaJp": "ネットワークエラー、削除に失敗しました",
 		"koKr": "네트워크 오류로 삭제에 실패했습니다",
+		"frFr": "Erreur réseau, échec de la suppression",
 	},
 	"BindCarSuccess": {
 		"zhCn": "绑定成功",
@@ -3688,6 +3933,7 @@ export const tips = {
 		"deDe": "Erfolgreich gebunden",
 		"jaJp": "紐付けに成功しました",
 		"koKr": "연동되었습니다",
+		"frFr": "Association réussie",
 	},
 	"BindCarFail": {
 		"zhCn": "绑定失败",
@@ -3703,6 +3949,7 @@ export const tips = {
 		"deDe": "Binden fehlgeschlagen",
 		"jaJp": "紐付けに失敗しました",
 		"koKr": "연동에 실패했습니다",
+		"frFr": "Échec de l'association",
 	},
 	"NetBindError": {
 		"zhCn": "网络异常，绑定失败",
@@ -3718,6 +3965,7 @@ export const tips = {
 		"deDe": "Netzwerkfehler, Binden fehlgeschlagen",
 		"jaJp": "ネットワークエラー、紐付けに失敗しました",
 		"koKr": "네트워크 오류로 연동에 실패했습니다",
+		"frFr": "Erreur réseau, échec de l'association",
 	},
 	"UnbindConfirm": {
 		"zhCn": "确认解除",
@@ -3733,6 +3981,7 @@ export const tips = {
 		"deDe": "Entbinden bestätigen",
 		"jaJp": "紐付け解除の確認",
 		"koKr": "연동 해제 확인",
+		"frFr": "Confirmer la dissociation",
 	},
 	"UnbindCarTip": {
 		"zhCn": "确定解除",
@@ -3748,6 +3997,7 @@ export const tips = {
 		"deDe": "Entbinden bestätigen",
 		"jaJp": "紐付けを解除してもよろしいですか",
 		"koKr": "연동을 해제하시겠습니까",
+		"frFr": "Confirmer la dissociation",
 	},
 	"UnbindSuccess": {
 		"zhCn": "解除绑定成功",
@@ -3763,6 +4013,7 @@ export const tips = {
 		"deDe": "Erfolgreich entbunden",
 		"jaJp": "解除しました",
 		"koKr": "해제되었습니다",
+		"frFr": "Dissociation réussie",
 	},
 	"UnbindFail": {
 		"zhCn": "解除绑定失败",
@@ -3778,6 +4029,7 @@ export const tips = {
 		"deDe": "Entbinden fehlgeschlagen",
 		"jaJp": "解除に失敗しました",
 		"koKr": "해제에 실패했습니다",
+		"frFr": "Échec de la dissociation",
 	},
 	"NetError": {
 		"zhCn": "网络异常",
@@ -3793,6 +4045,7 @@ export const tips = {
 		"deDe": "Netzwerkfehler",
 		"jaJp": "ネットワークエラー",
 		"koKr": "네트워크 오류",
+		"frFr": "Erreur réseau",
 	},
 	"UnbindAllTip": {
 		"zhCn": "确定解除该规则下所有已绑定车辆？",
@@ -3808,6 +4061,7 @@ export const tips = {
 		"deDe": "Alle Fahrzeuge dieser Regel entbinden?",
 		"jaJp": "このルール配下のすべての車両を解除しますか？",
 		"koKr": "이 규칙의 모든 차량을 해제하시겠습니까?",
+		"frFr": "Dissocier tous les véhicules de cette règle ?",
 	},
 	"UnbindAllSuccess": {
 		"zhCn": "全部解绑成功",
@@ -3823,6 +4077,7 @@ export const tips = {
 		"deDe": "Alle erfolgreich entbunden",
 		"jaJp": "すべて解除しました",
 		"koKr": "모두 해제되었습니다",
+		"frFr": "Tout a été dissocié",
 	},
 	"UnbindAllFail": {
 		"zhCn": "全部解绑失败",
@@ -3838,6 +4093,7 @@ export const tips = {
 		"deDe": "Entbinden aller fehlgeschlagen",
 		"jaJp": "一括解除に失敗しました",
 		"koKr": "전체 해제에 실패했습니다",
+		"frFr": "Échec de la dissociation globale",
 	},
 	"FetchRuleListFail": {
 		"zhCn": "获取管控列表失败",
@@ -3853,6 +4109,7 @@ export const tips = {
 		"deDe": "Regelliste konnte nicht geladen werden",
 		"jaJp": "ルール一覧の取得に失敗しました",
 		"koKr": "규칙 목록을 가져오지 못했습니다",
+		"frFr": "Échec de récupération de la liste des règles",
 	},
 	"FetchCarListFail": {
 		"zhCn": "获取车辆列表失败",
@@ -3868,6 +4125,7 @@ export const tips = {
 		"deDe": "Fahrzeugliste konnte nicht geladen werden",
 		"jaJp": "車両一覧の取得に失敗しました",
 		"koKr": "차량 목록을 가져오지 못했습니다",
+		"frFr": "Échec de récupération de la liste des véhicules",
 	},
 	"NoBoundCar": {
 		"zhCn": "暂未绑定任何车辆",
@@ -3883,6 +4141,7 @@ export const tips = {
 		"deDe": "Noch keine Fahrzeuge gebunden",
 		"jaJp": "紐付けされた車両はありません",
 		"koKr": "연동된 차량이 없습니다",
+		"frFr": "Aucun véhicule associé",
 	},
 	"ViewBoundCar": {
 		"zhCn": "已绑车辆",
@@ -3898,6 +4157,7 @@ export const tips = {
 		"deDe": "Gebundene Fahrzeuge",
 		"jaJp": "紐付け車両",
 		"koKr": "연동 차량",
+		"frFr": "Véhicules associés",
 	},
 	"BoundVehicle": {
 		"zhCn": "已绑定车辆",
@@ -3913,6 +4173,7 @@ export const tips = {
 		"deDe": "Gebundene Fahrzeuge",
 		"jaJp": "紐付け済み車両",
 		"koKr": "연동된 차량",
+		"frFr": "Véhicules associés",
 	},
 	"WeekSun": {
 		"zhCn": "周日",
@@ -3928,6 +4189,7 @@ export const tips = {
 		"deDe": "So",
 		"jaJp": "日",
 		"koKr": "일",
+		"frFr": "Dim",
 	},
 	"WeekMon": {
 		"zhCn": "周一",
@@ -3943,6 +4205,7 @@ export const tips = {
 		"deDe": "Mo",
 		"jaJp": "月",
 		"koKr": "월",
+		"frFr": "Lun",
 	},
 	"WeekTue": {
 		"zhCn": "周二",
@@ -3958,6 +4221,7 @@ export const tips = {
 		"deDe": "Di",
 		"jaJp": "火",
 		"koKr": "화",
+		"frFr": "Mar",
 	},
 	"WeekWed": {
 		"zhCn": "周三",
@@ -3973,6 +4237,7 @@ export const tips = {
 		"deDe": "Mi",
 		"jaJp": "水",
 		"koKr": "수",
+		"frFr": "Mer",
 	},
 	"WeekThu": {
 		"zhCn": "周四",
@@ -3988,6 +4253,7 @@ export const tips = {
 		"deDe": "Do",
 		"jaJp": "木",
 		"koKr": "목",
+		"frFr": "Jeu",
 	},
 	"WeekFri": {
 		"zhCn": "周五",
@@ -4003,6 +4269,7 @@ export const tips = {
 		"deDe": "Fr",
 		"jaJp": "金",
 		"koKr": "금",
+		"frFr": "Ven",
 	},
 	"WeekSat": {
 		"zhCn": "周六",
@@ -4018,6 +4285,7 @@ export const tips = {
 		"deDe": "Sa",
 		"jaJp": "土",
 		"koKr": "토",
+		"frFr": "Sam",
 	},
 	"RefreshFailed": {
 		"zhCn": "刷新失败",
@@ -4033,6 +4301,7 @@ export const tips = {
 		"deDe": "Aktualisierung fehlgeschlagen",
 		"jaJp": "更新に失敗しました",
 		"koKr": "새로고침에 실패했습니다",
+		"frFr": "Échec de l'actualisation",
 	},
 	"Processing": {
 		"zhCn": "处理中...",
@@ -4048,6 +4317,7 @@ export const tips = {
 		"deDe": "Wird verarbeitet...",
 		"jaJp": "処理中...",
 		"koKr": "처리 중...",
+		"frFr": "Traitement...",
 	},
 	"ImageSelectSuccess": {
 		"zhCn": "图片选择成功！",
@@ -4063,6 +4333,7 @@ export const tips = {
 		"deDe": "Bild erfolgreich ausgewählt!",
 		"jaJp": "画像を選択しました！",
 		"koKr": "이미지를 선택했습니다!",
+		"frFr": "Image sélectionnée !",
 	},
 	"CameraAlbumPermissionRequired": {
 		"zhCn": "请授权相机/相册权限后重试",
@@ -4078,6 +4349,7 @@ export const tips = {
 		"deDe": "Bitte Kamera- und Galeriezugriff erlauben und erneut versuchen",
 		"jaJp": "カメラ/アルバムの権限を許可して再試行してください",
 		"koKr": "카메라/앨범 권한을 허용한 후 다시 시도하세요",
+		"frFr": "Veuillez autoriser l'appareil photo et la galerie, puis réessayer",
 	},
 	"ImageSelectFailedRetry": {
 		"zhCn": "图片选择失败，请重试",
@@ -4093,6 +4365,7 @@ export const tips = {
 		"deDe": "Bildauswahl fehlgeschlagen, bitte erneut versuchen",
 		"jaJp": "画像の選択に失敗しました。再試行してください",
 		"koKr": "이미지 선택에 실패했습니다. 다시 시도하세요",
+		"frFr": "Échec de la sélection de l'image, veuillez réessayer",
 	},
 	"ImagePathEmpty": {
 		"zhCn": "图片路径为空",
@@ -4108,6 +4381,7 @@ export const tips = {
 		"deDe": "Bildpfad ist leer",
 		"jaJp": "画像のパスが空です",
 		"koKr": "이미지 경로가 비어 있습니다",
+		"frFr": "Le chemin de l'image est vide",
 	},
 	"Uploading": {
 		"zhCn": "上传中...",
@@ -4123,6 +4397,7 @@ export const tips = {
 		"deDe": "Wird hochgeladen...",
 		"jaJp": "アップロード中...",
 		"koKr": "업로드 중...",
+		"frFr": "Envoi...",
 	},
 	"UploadSuccess": {
 		"zhCn": "上传成功！",
@@ -4138,6 +4413,7 @@ export const tips = {
 		"deDe": "Erfolgreich hochgeladen!",
 		"jaJp": "アップロードしました！",
 		"koKr": "업로드되었습니다!",
+		"frFr": "Envoi réussi !",
 	},
 	"UploadFailedRetry": {
 		"zhCn": "上传失败，请重试",
@@ -4153,6 +4429,7 @@ export const tips = {
 		"deDe": "Hochladen fehlgeschlagen, bitte erneut versuchen",
 		"jaJp": "アップロードに失敗しました。再試行してください",
 		"koKr": "업로드에 실패했습니다. 다시 시도하세요",
+		"frFr": "Échec de l'envoi, veuillez réessayer",
 	},
 	"DataParseFailedRetry": {
 		"zhCn": "数据解析失败，请重试",
@@ -4168,6 +4445,7 @@ export const tips = {
 		"deDe": "Daten konnten nicht gelesen werden, bitte erneut versuchen",
 		"jaJp": "データの解析に失敗しました。再試行してください",
 		"koKr": "데이터 분석에 실패했습니다. 다시 시도하세요",
+		"frFr": "Échec de l'analyse des données, veuillez réessayer",
 	},
 	"NetworkImageUploadFailed": {
 		"zhCn": "网络异常，图片上传失败！",
@@ -4183,6 +4461,7 @@ export const tips = {
 		"deDe": "Netzwerkfehler, Bild konnte nicht hochgeladen werden!",
 		"jaJp": "ネットワークエラー、画像のアップロードに失敗しました！",
 		"koKr": "네트워크 오류로 이미지 업로드에 실패했습니다!",
+		"frFr": "Erreur réseau, échec de l'envoi de l'image !",
 	},
 	"UploadFailedCheckNetwork": {
 		"zhCn": "上传失败，请检查网络后重试",
@@ -4198,6 +4477,7 @@ export const tips = {
 		"deDe": "Hochladen fehlgeschlagen, bitte Netzwerk prüfen und erneut versuchen",
 		"jaJp": "アップロードに失敗しました。ネットワークを確認して再試行してください",
 		"koKr": "업로드에 실패했습니다. 네트워크를 확인하고 다시 시도하세요",
+		"frFr": "Échec de l'envoi, vérifiez le réseau et réessayez",
 	},
 	"SubmitSuccessMsg": {
 		"zhCn": "提交成功！",
@@ -4213,6 +4493,7 @@ export const tips = {
 		"deDe": "Erfolgreich übermittelt!",
 		"jaJp": "送信しました！",
 		"koKr": "제출되었습니다!",
+		"frFr": "Soumis avec succès !",
 	},
 	"SubmitFailedRetry": {
 		"zhCn": "提交失败，请重试",
@@ -4228,6 +4509,7 @@ export const tips = {
 		"deDe": "Übermittlung fehlgeschlagen, bitte erneut versuchen",
 		"jaJp": "送信に失敗しました。再試行してください",
 		"koKr": "제출에 실패했습니다. 다시 시도하세요",
+		"frFr": "Échec de la soumission, veuillez réessayer",
 	},
 	"NetworkException": {
 		"zhCn": "网络异常！",
@@ -4243,6 +4525,7 @@ export const tips = {
 		"deDe": "Netzwerkfehler!",
 		"jaJp": "ネットワークエラー！",
 		"koKr": "네트워크 오류!",
+		"frFr": "Erreur réseau !",
 	},
 	"SubmitFailedCheckNetwork": {
 		"zhCn": "提交失败，请检查网络",
@@ -4258,6 +4541,7 @@ export const tips = {
 		"deDe": "Übermittlung fehlgeschlagen, bitte Netzwerk prüfen",
 		"jaJp": "送信に失敗しました。ネットワークをご確認ください",
 		"koKr": "제출에 실패했습니다. 네트워크를 확인하세요",
+		"frFr": "Échec de la soumission, vérifiez le réseau",
 	},
 	"QueryFailed": {
 		"zhCn": "查询失败",
@@ -4273,6 +4557,7 @@ export const tips = {
 		"deDe": "Abfrage fehlgeschlagen",
 		"jaJp": "照会に失敗しました",
 		"koKr": "조회에 실패했습니다",
+		"frFr": "Échec de la requête",
 	},
 	"ClickUploadPhoto": {
 		"zhCn": "点击上传照片",
@@ -4288,6 +4573,7 @@ export const tips = {
 		"deDe": "Zum Hochladen eines Fotos tippen",
 		"jaJp": "タップして写真をアップロード",
 		"koKr": "탭하여 사진 업로드",
+		"frFr": "Appuyez pour envoyer une photo",
 	},
 	"FrontPhoto": {
 		"zhCn": "车头照片",
@@ -4303,6 +4589,7 @@ export const tips = {
 		"deDe": "Foto Fahrzeugfront",
 		"jaJp": "前面の写真",
 		"koKr": "정면 사진",
+		"frFr": "Photo de face",
 	},
 	"RearPhoto": {
 		"zhCn": "车尾照片",
@@ -4318,6 +4605,7 @@ export const tips = {
 		"deDe": "Foto Fahrzeugheck",
 		"jaJp": "後面の写真",
 		"koKr": "후면 사진",
+		"frFr": "Photo de dos",
 	},
 	"LeftSidePhoto": {
 		"zhCn": "车身左侧照片",
@@ -4333,6 +4621,7 @@ export const tips = {
 		"deDe": "Foto linke Fahrzeugseite",
 		"jaJp": "左側面の写真",
 		"koKr": "좌측면 사진",
+		"frFr": "Photo du côté gauche",
 	},
 	"RightSidePhoto": {
 		"zhCn": "车身右侧照片",
@@ -4348,6 +4637,7 @@ export const tips = {
 		"deDe": "Foto rechte Fahrzeugseite",
 		"jaJp": "右側面の写真",
 		"koKr": "우측면 사진",
+		"frFr": "Photo du côté droit",
 	},
 	"KeyPositionPhoto": {
 		"zhCn": "车钥匙位置照片",
@@ -4363,6 +4653,7 @@ export const tips = {
 		"deDe": "Foto Schlüsselposition",
 		"jaJp": "キー位置の写真",
 		"koKr": "키 위치 사진",
+		"frFr": "Photo de l'emplacement de la clé",
 	},
 	"SubmitAndFinish": {
 		"zhCn": "提交并完成",
@@ -4378,6 +4669,7 @@ export const tips = {
 		"deDe": "Übermitteln und abschließen",
 		"jaJp": "送信して完了",
 		"koKr": "제출하고 완료",
+		"frFr": "Soumettre et terminer",
 	},
 	"NeedFrontPhoto": {
 		"zhCn": "请上传车头照片！",
@@ -4393,6 +4685,7 @@ export const tips = {
 		"deDe": "Bitte Foto der Fahrzeugfront hochladen!",
 		"jaJp": "前面の写真をアップロードしてください！",
 		"koKr": "정면 사진을 업로드하세요!",
+		"frFr": "Veuillez envoyer la photo de face !",
 	},
 	"NeedRearPhoto": {
 		"zhCn": "请上传车尾照片！",
@@ -4408,6 +4701,7 @@ export const tips = {
 		"deDe": "Bitte Foto des Fahrzeughecks hochladen!",
 		"jaJp": "後面の写真をアップロードしてください！",
 		"koKr": "후면 사진을 업로드하세요!",
+		"frFr": "Veuillez envoyer la photo de dos !",
 	},
 	"NeedLeftPhoto": {
 		"zhCn": "请上传车身左侧照片！",
@@ -4423,6 +4717,7 @@ export const tips = {
 		"deDe": "Bitte Foto der linken Fahrzeugseite hochladen!",
 		"jaJp": "左側面の写真をアップロードしてください！",
 		"koKr": "좌측면 사진을 업로드하세요!",
+		"frFr": "Veuillez envoyer la photo du côté gauche !",
 	},
 	"NeedRightPhoto": {
 		"zhCn": "请上传车身右侧照片！",
@@ -4438,6 +4733,7 @@ export const tips = {
 		"deDe": "Bitte Foto der rechten Fahrzeugseite hochladen!",
 		"jaJp": "右側面の写真をアップロードしてください！",
 		"koKr": "우측면 사진을 업로드하세요!",
+		"frFr": "Veuillez envoyer la photo du côté droit !",
 	},
 	"NeedKeyPhoto": {
 		"zhCn": "请上传车钥匙位置照片！",
@@ -4453,6 +4749,7 @@ export const tips = {
 		"deDe": "Bitte Foto der Schlüsselposition hochladen!",
 		"jaJp": "キー位置の写真をアップロードしてください！",
 		"koKr": "키 위치 사진을 업로드하세요!",
+		"frFr": "Veuillez envoyer la photo de l'emplacement de la clé !",
 	},
 	"CodeLabel": {
 		"zhCn": "CODE",
@@ -4468,6 +4765,7 @@ export const tips = {
 		"deDe": "CODE",
 		"jaJp": "コード",
 		"koKr": "코드",
+		"frFr": "CODE",
 	},
 	"StartCheck": {
 		"zhCn": "开始检测",
@@ -4483,6 +4781,7 @@ export const tips = {
 		"deDe": "Prüfung starten",
 		"jaJp": "チェック開始",
 		"koKr": "점검 시작",
+		"frFr": "Démarrer la vérification",
 	},
 	"UploadScenePhotos": {
 		"zhCn": "现场图片上传",
@@ -4498,6 +4797,7 @@ export const tips = {
 		"deDe": "Fotos vor Ort hochladen",
 		"jaJp": "現場写真のアップロード",
 		"koKr": "현장 사진 업로드",
+		"frFr": "Envoi des photos du site",
 	},
 	"UploadTipK7": {
 		"zhCn": "7类图片全部必填：车辆铭牌、钥匙焊接图、风控线束图、回避器图、ACC接线图、常火接线图、应急感应区域图，每组至少上传1张，每组可上传多张",
@@ -4513,6 +4813,7 @@ export const tips = {
 		"deDe": "Alle 7 Bildtypen sind Pflicht: Typenschild, Schlüssel-Lötplan, Kabelbaumplan der Wegfahrsperre, Bypass-Plan, ACC-Anschlussplan, Dauerplus-Anschlussplan, Notfall-Erkennungsbereich. Mindestens 1 Foto pro Gruppe, mehrere Fotos möglich.",
 		"jaJp": "写真は7種類すべて必要です：銘板、キー溶接図、リスク制御配線図、回避装置図、ACC配線図、常時電源配線図、緊急感知エリア図。各グループ1枚以上、複数可。",
 		"koKr": "사진 7종이 모두 필요합니다: 명판, 키 용접 도면, 리스크 제어 배선 도면, 회피 장치 도면, ACC 배선 도면, 상시 전원 배선 도면, 비상 감지 영역 도면. 그룹당 최소 1장, 여러 장 가능.",
+		"frFr": "Les 7 types de photos sont obligatoires : plaque constructeur, schéma de soudure de la clé, schéma de câblage du contrôle de risque, schéma du contournement, schéma de câblage ACC, schéma d'alimentation permanente, schéma de la zone de détection d'urgence ; au moins 1 photo par groupe, plusieurs possibles.",
 	},
 	"RequiredSuffix": {
 		"zhCn": "（必填）",
@@ -4528,6 +4829,7 @@ export const tips = {
 		"deDe": "(Pflicht)",
 		"jaJp": "（必須）",
 		"koKr": "(필수)",
+		"frFr": "(Obligatoire)",
 	},
 	"SampleBadge": {
 		"zhCn": "示例",
@@ -4543,6 +4845,7 @@ export const tips = {
 		"deDe": "Beispiel",
 		"jaJp": "サンプル",
 		"koKr": "예시",
+		"frFr": "Exemple",
 	},
 	"VehicleNamePlateReq": {
 		"zhCn": "车辆铭牌（必填）",
@@ -4558,6 +4861,7 @@ export const tips = {
 		"deDe": "Typenschild (Pflicht)",
 		"jaJp": "銘板（必須）",
 		"koKr": "명판 (필수)",
+		"frFr": "Plaque constructeur (Obligatoire)",
 	},
 	"KeyWeldingReq": {
 		"zhCn": "钥匙焊接图（必填）",
@@ -4573,6 +4877,7 @@ export const tips = {
 		"deDe": "Schlüssel-Lötplan (Pflicht)",
 		"jaJp": "キー溶接図（必須）",
 		"koKr": "키 용접 도면 (필수)",
+		"frFr": "Schéma de soudure de la clé (Obligatoire)",
 	},
 	"RiskWiringReq": {
 		"zhCn": "风控线束图（必填）",
@@ -4588,6 +4893,7 @@ export const tips = {
 		"deDe": "Kabelbaumplan der Wegfahrsperre (Pflicht)",
 		"jaJp": "リスク制御配線図（必須）",
 		"koKr": "리스크 제어 배선 도면 (필수)",
+		"frFr": "Schéma de câblage du contrôle de risque (Obligatoire)",
 	},
 	"AvoiderReq": {
 		"zhCn": "回避器图（必填）",
@@ -4603,6 +4909,7 @@ export const tips = {
 		"deDe": "Bypass-Plan (Pflicht)",
 		"jaJp": "回避装置図（必須）",
 		"koKr": "회피 장치 도면 (필수)",
+		"frFr": "Schéma du contournement (Obligatoire)",
 	},
 	"AccWiringReq": {
 		"zhCn": "ACC接线图（必填）",
@@ -4618,6 +4925,7 @@ export const tips = {
 		"deDe": "ACC-Anschlussplan (Pflicht)",
 		"jaJp": "ACC配線図（必須）",
 		"koKr": "ACC 배선 도면 (필수)",
+		"frFr": "Schéma de câblage ACC (Obligatoire)",
 	},
 	"ConstantPowerReq": {
 		"zhCn": "常火接线图（必填）",
@@ -4633,6 +4941,7 @@ export const tips = {
 		"deDe": "Dauerplus-Anschlussplan (Pflicht)",
 		"jaJp": "常時電源配線図（必須）",
 		"koKr": "상시 전원 배선 도면 (필수)",
+		"frFr": "Schéma d'alimentation permanente (Obligatoire)",
 	},
 	"EmergencyReq": {
 		"zhCn": "应急感应区域图（必填）",
@@ -4648,6 +4957,7 @@ export const tips = {
 		"deDe": "Notfall-Erkennungsbereich (Pflicht)",
 		"jaJp": "緊急感知エリア図（必須）",
 		"koKr": "비상 감지 영역 도면 (필수)",
+		"frFr": "Schéma de la zone de détection d'urgence (Obligatoire)",
 	},
 	"ConfirmUploadPhotos": {
 		"zhCn": "确认上传图片",
@@ -4663,6 +4973,7 @@ export const tips = {
 		"deDe": "Foto-Upload bestätigen",
 		"jaJp": "写真アップロードの確認",
 		"koKr": "사진 업로드 확인",
+		"frFr": "Confirmer l'envoi des photos",
 	},
 	"NetworkModeCheck": {
 		"zhCn": "网络模式检测",
@@ -4678,6 +4989,7 @@ export const tips = {
 		"deDe": "Prüfung im Netzwerkmodus",
 		"jaJp": "ネットワークモードチェック",
 		"koKr": "네트워크 모드 점검",
+		"frFr": "Vérification en mode réseau",
 	},
 	"NetworkModeActions": {
 		"zhCn": "网络模式操作",
@@ -4693,6 +5005,7 @@ export const tips = {
 		"deDe": "Netzwerkaktionen",
 		"jaJp": "ネットワーク操作",
 		"koKr": "네트워크 동작",
+		"frFr": "Opérations réseau",
 	},
 	"CompletedBadge": {
 		"zhCn": "已完成",
@@ -4708,6 +5021,7 @@ export const tips = {
 		"deDe": "Abgeschlossen",
 		"jaJp": "完了",
 		"koKr": "완료",
+		"frFr": "Terminé",
 	},
 	"UnlockCmd": {
 		"zhCn": "开锁",
@@ -4723,6 +5037,7 @@ export const tips = {
 		"deDe": "Entriegeln",
 		"jaJp": "解錠",
 		"koKr": "잠금 해제",
+		"frFr": "Déverrouiller",
 	},
 	"LockCmd": {
 		"zhCn": "关锁",
@@ -4738,6 +5053,7 @@ export const tips = {
 		"deDe": "Verriegeln",
 		"jaJp": "施錠",
 		"koKr": "잠금",
+		"frFr": "Verrouiller",
 	},
 	"FindCarCmd": {
 		"zhCn": "寻车",
@@ -4753,6 +5069,7 @@ export const tips = {
 		"deDe": "Finden",
 		"jaJp": "位置確認",
 		"koKr": "위치 찾기",
+		"frFr": "Localiser",
 	},
 	"RiskBlockCmd": {
 		"zhCn": "风控拦截",
@@ -4768,6 +5085,7 @@ export const tips = {
 		"deDe": "Sperren",
 		"jaJp": "ブロック",
 		"koKr": "차단",
+		"frFr": "Bloquer",
 	},
 	"CancelBlockCmd": {
 		"zhCn": "取消拦截",
@@ -4783,6 +5101,7 @@ export const tips = {
 		"deDe": "Sperre aufheben",
 		"jaJp": "ブロック解除",
 		"koKr": "차단 해제",
+		"frFr": "Débloquer",
 	},
 	"TestSuccess": {
 		"zhCn": "成功",
@@ -4798,6 +5117,7 @@ export const tips = {
 		"deDe": "Erfolg",
 		"jaJp": "成功",
 		"koKr": "성공",
+		"frFr": "Réussi",
 	},
 	"Testing": {
 		"zhCn": "测试中",
@@ -4813,6 +5133,7 @@ export const tips = {
 		"deDe": "Wird getestet",
 		"jaJp": "テスト中",
 		"koKr": "테스트 중",
+		"frFr": "Test en cours",
 	},
 	"TestFailed": {
 		"zhCn": "失败",
@@ -4828,6 +5149,7 @@ export const tips = {
 		"deDe": "Fehlgeschlagen",
 		"jaJp": "失敗",
 		"koKr": "실패",
+		"frFr": "Échec",
 	},
 	"TestLog": {
 		"zhCn": "测试日志",
@@ -4843,6 +5165,7 @@ export const tips = {
 		"deDe": "Testprotokoll",
 		"jaJp": "テストログ",
 		"koKr": "테스트 로그",
+		"frFr": "Journal de test",
 	},
 	"SubmitCheck": {
 		"zhCn": "提交检测",
@@ -4858,6 +5181,7 @@ export const tips = {
 		"deDe": "Prüfung senden",
 		"jaJp": "チェックを送信",
 		"koKr": "점검 제출",
+		"frFr": "Soumettre la vérification",
 	},
 	"ResultTitle": {
 		"zhCn": "结果",
@@ -4873,6 +5197,7 @@ export const tips = {
 		"deDe": "Ergebnis",
 		"jaJp": "結果",
 		"koKr": "결과",
+		"frFr": "Résultat",
 	},
 	"BindDeviceProcessing": {
 		"zhCn": "设备绑定中...",
@@ -4888,6 +5213,7 @@ export const tips = {
 		"deDe": "Gerät wird gebunden...",
 		"jaJp": "端末を紐付け中...",
 		"koKr": "단말 연동 중...",
+		"frFr": "Association de l'appareil...",
 	},
 	"BindDeviceFailed": {
 		"zhCn": "设备绑定失败",
@@ -4903,6 +5229,7 @@ export const tips = {
 		"deDe": "Gerätebindung fehlgeschlagen",
 		"jaJp": "端末の紐付けに失敗しました",
 		"koKr": "단말 연동에 실패했습니다",
+		"frFr": "Échec de l'association de l'appareil",
 	},
 	"BindRequestError": {
 		"zhCn": "绑定请求异常，请检查网络后重试",
@@ -4918,6 +5245,7 @@ export const tips = {
 		"deDe": "Bindungsanfrage fehlerhaft, bitte Netzwerk prüfen und erneut versuchen",
 		"jaJp": "紐付けリクエストのエラーです。ネットワークを確認して再試行してください",
 		"koKr": "연동 요청 오류입니다. 네트워크를 확인하고 다시 시도하세요",
+		"frFr": "Erreur de la demande d'association, vérifiez le réseau et réessayez",
 	},
 	"PleaseInputIdcAndCode": {
 		"zhCn": "请先输入设备号和检验码",
@@ -4933,6 +5261,7 @@ export const tips = {
 		"deDe": "Bitte zuerst Geräte-SN und Prüfcode eingeben",
 		"jaJp": "先に端末SNとコードを入力してください",
 		"koKr": "먼저 단말 SN과 코드를 입력하세요",
+		"frFr": "Veuillez d'abord saisir le SN et le code de l'appareil",
 	},
 	"PleaseBindDeviceFirst": {
 		"zhCn": "请先绑定设备",
@@ -4948,6 +5277,7 @@ export const tips = {
 		"deDe": "Bitte zuerst das Gerät binden",
 		"jaJp": "先に端末を紐付けてください",
 		"koKr": "먼저 단말을 연동하세요",
+		"frFr": "Veuillez d'abord associer l'appareil",
 	},
 	"PleaseUploadScenePhotos": {
 		"zhCn": "请先上传现场图片",
@@ -4963,6 +5293,7 @@ export const tips = {
 		"deDe": "Bitte zuerst die Fotos vor Ort hochladen",
 		"jaJp": "先に現場写真をアップロードしてください",
 		"koKr": "먼저 현장 사진을 업로드하세요",
+		"frFr": "Veuillez d'abord envoyer les photos du site",
 	},
 	"MaxImagesPerCategory": {
 		"zhCn": "该分类最多上传{n}张",
@@ -4978,6 +5309,7 @@ export const tips = {
 		"deDe": "Maximal {n} Fotos pro Kategorie",
 		"jaJp": "各カテゴリ最大{n}枚",
 		"koKr": "카테고리당 최대 {n}장",
+		"frFr": "Jusqu'à {n} photos par catégorie",
 	},
 	"SevenPhotosEachRequired": {
 		"zhCn": "7类图片每类至少上传一张",
@@ -4993,6 +5325,7 @@ export const tips = {
 		"deDe": "Für alle 7 Bildtypen mindestens ein Foto hochladen",
 		"jaJp": "7種類それぞれ1枚以上の写真をアップロードしてください",
 		"koKr": "7종 각각 최소 1장의 사진을 업로드하세요",
+		"frFr": "Envoyez au moins une photo pour chacune des 7 catégories",
 	},
 	"DeviceInfoAbnormalRebind": {
 		"zhCn": "设备信息异常，请重新绑定",
@@ -5008,6 +5341,7 @@ export const tips = {
 		"deDe": "Gerätedaten fehlerhaft, bitte Gerät neu binden",
 		"jaJp": "端末情報に異常があります。再紐付けしてください",
 		"koKr": "단말 정보에 이상이 있습니다. 다시 연동하세요",
+		"frFr": "Informations de l'appareil anormales, veuillez réassocier",
 	},
 	"StartingUploadImages": {
 		"zhCn": "开始上传图片...",
@@ -5023,6 +5357,7 @@ export const tips = {
 		"deDe": "Foto-Upload wird gestartet...",
 		"jaJp": "写真のアップロードを開始します...",
 		"koKr": "사진 업로드를 시작합니다...",
+		"frFr": "Démarrage de l'envoi des photos...",
 	},
 	"UploadingImages": {
 		"zhCn": "正在上传...",
@@ -5038,6 +5373,7 @@ export const tips = {
 		"deDe": "Wird hochgeladen...",
 		"jaJp": "アップロード中...",
 		"koKr": "업로드 중...",
+		"frFr": "Envoi...",
 	},
 	"AllImagesUploaded": {
 		"zhCn": "图片全部上传成功！可开始功能检测",
@@ -5053,6 +5389,7 @@ export const tips = {
 		"deDe": "Alle Fotos hochgeladen! Der Funktionstest kann beginnen",
 		"jaJp": "すべての写真をアップロードしました！機能チェックを開始できます",
 		"koKr": "모든 사진이 업로드되었습니다! 기능 점검을 시작할 수 있습니다",
+		"frFr": "Toutes les photos sont envoyées ! Vous pouvez lancer la vérification fonctionnelle",
 	},
 	"ImageUploadFailedPrefix": {
 		"zhCn": "图片上传失败：",
@@ -5068,6 +5405,7 @@ export const tips = {
 		"deDe": "Foto-Upload fehlgeschlagen: ",
 		"jaJp": "写真のアップロードに失敗しました：",
 		"koKr": "사진 업로드 실패: ",
+		"frFr": "Échec de l'envoi de la photo : ",
 	},
 	"GroupAbnormal": {
 		"zhCn": "分组异常",
@@ -5083,6 +5421,7 @@ export const tips = {
 		"deDe": "Ungültige Gruppe",
 		"jaJp": "無効なグループです",
 		"koKr": "유효하지 않은 그룹입니다",
+		"frFr": "Groupe invalide",
 	},
 	"ParseException": {
 		"zhCn": "数据解析异常",
@@ -5098,6 +5437,7 @@ export const tips = {
 		"deDe": "Daten konnten nicht gelesen werden",
 		"jaJp": "データの解析エラー",
 		"koKr": "데이터 분석 오류",
+		"frFr": "Erreur d'analyse des données",
 	},
 	"AllTestsComplete": {
 		"zhCn": "网络模式全部检测完成！可提交检测",
@@ -5113,6 +5453,7 @@ export const tips = {
 		"deDe": "Alle Prüfungen im Netzwerkmodus abgeschlossen! Bereit zum Senden",
 		"jaJp": "ネットワークモードのチェックがすべて完了しました！送信できます",
 		"koKr": "네트워크 모드 점검이 모두 완료되었습니다! 제출할 수 있습니다",
+		"frFr": "Toutes les vérifications réseau sont terminées ! Prêt à soumettre",
 	},
 	"DeviceMissing": {
 		"zhCn": "设备信息缺失",
@@ -5128,6 +5469,7 @@ export const tips = {
 		"deDe": "Gerätedaten fehlen",
 		"jaJp": "端末情報がありません",
 		"koKr": "단말 정보가 없습니다",
+		"frFr": "Informations de l'appareil manquantes",
 	},
 	"StartActionLog": {
 		"zhCn": "开始{action} → 设备号：{idc}",
@@ -5143,6 +5485,7 @@ export const tips = {
 		"deDe": "{action} starten → Geräte-SN: {idc}",
 		"jaJp": "{action}を開始 → 端末SN：{idc}",
 		"koKr": "{action} 시작 → 단말 SN: {idc}",
+		"frFr": "Démarrage {action} → SN de l'appareil : {idc}",
 	},
 	"ActionSuccessLog": {
 		"zhCn": "{action} 成功",
@@ -5158,6 +5501,7 @@ export const tips = {
 		"deDe": "{action} erfolgreich",
 		"jaJp": "{action}に成功しました",
 		"koKr": "{action} 성공",
+		"frFr": "{action} réussi",
 	},
 	"ActionFailLog": {
 		"zhCn": "{action} 失败：{reason}",
@@ -5173,6 +5517,7 @@ export const tips = {
 		"deDe": "{action} fehlgeschlagen: {reason}",
 		"jaJp": "{action}に失敗しました：{reason}",
 		"koKr": "{action} 실패: {reason}",
+		"frFr": "Échec de {action} : {reason}",
 	},
 	"ExecutingCommand": {
 		"zhCn": "指令执行中...",
@@ -5188,6 +5533,7 @@ export const tips = {
 		"deDe": "Befehl wird ausgeführt...",
 		"jaJp": "コマンドを実行中...",
 		"koKr": "명령 실행 중...",
+		"frFr": "Commande en cours d'exécution...",
 	},
 	"SubmittingCheckResult": {
 		"zhCn": "提交检测结果中...",
@@ -5203,6 +5549,7 @@ export const tips = {
 		"deDe": "Prüfergebnis wird gesendet...",
 		"jaJp": "チェック結果を送信中...",
 		"koKr": "점검 결과 제출 중...",
+		"frFr": "Envoi du résultat de vérification...",
 	},
 	"SubmitSuccessTitle": {
 		"zhCn": "提交成功",
@@ -5218,6 +5565,7 @@ export const tips = {
 		"deDe": "Senden erfolgreich",
 		"jaJp": "送信成功",
 		"koKr": "제출 성공",
+		"frFr": "Envoi réussi",
 	},
 	"CheckCompletedContent": {
 		"zhCn": "设备全流程检测已完成！",
@@ -5233,6 +5581,7 @@ export const tips = {
 		"deDe": "Die vollständige Geräteprüfung ist abgeschlossen!",
 		"jaJp": "端末のチェックがすべて完了しました！",
 		"koKr": "단말 점검이 모두 완료되었습니다!",
+		"frFr": "La vérification complète de l'appareil est terminée !",
 	},
 	"SubmitFailedToast": {
 		"zhCn": "提交失败",
@@ -5248,6 +5597,7 @@ export const tips = {
 		"deDe": "Senden fehlgeschlagen",
 		"jaJp": "送信に失敗しました",
 		"koKr": "제출에 실패했습니다",
+		"frFr": "Échec de la soumission",
 	},
 	"RequestExceptionRetry": {
 		"zhCn": "请求异常，请重试",
@@ -5263,6 +5613,7 @@ export const tips = {
 		"deDe": "Anfragefehler, bitte erneut versuchen",
 		"jaJp": "リクエストエラーです。再試行してください",
 		"koKr": "요청 오류입니다. 다시 시도하세요",
+		"frFr": "Erreur de requête, veuillez réessayer",
 	},
 	"SubmitResultFailedLog": {
 		"zhCn": "检测结果提交失败：网络或接口异常",
@@ -5278,6 +5629,7 @@ export const tips = {
 		"deDe": "Prüfergebnis konnte nicht gesendet werden: Netzwerk- oder Schnittstellenfehler",
 		"jaJp": "チェック結果の送信に失敗しました：ネットワークまたはインターフェースのエラー",
 		"koKr": "점검 결과 제출 실패: 네트워크 또는 인터페이스 오류",
+		"frFr": "Échec de l'envoi du résultat de vérification : erreur réseau ou interface",
 	},
 	"VideoMaterial": {
 		"zhCn": "视频物料",
@@ -5293,6 +5645,7 @@ export const tips = {
 		"deDe": "Videomaterial",
 		"jaJp": "映像素材",
 		"koKr": "영상 자료",
+		"frFr": "Ressources vidéo",
 	},
 	"SortDefault": {
 		"zhCn": "默认排序",
@@ -5308,6 +5661,7 @@ export const tips = {
 		"deDe": "Standardsortierung",
 		"jaJp": "デフォルト順",
 		"koKr": "기본 정렬",
+		"frFr": "Tri par défaut",
 	},
 	"SortAsc": {
 		"zhCn": "升序",
@@ -5323,6 +5677,7 @@ export const tips = {
 		"deDe": "Aufsteigend",
 		"jaJp": "昇順",
 		"koKr": "오름차순",
+		"frFr": "Croissant",
 	},
 	"SortDesc": {
 		"zhCn": "降序",
@@ -5338,6 +5693,7 @@ export const tips = {
 		"deDe": "Absteigend",
 		"jaJp": "降順",
 		"koKr": "내림차순",
+		"frFr": "Décroissant",
 	},
 	"AllTypes": {
 		"zhCn": "所有类型",
@@ -5353,6 +5709,7 @@ export const tips = {
 		"deDe": "Alle Typen",
 		"jaJp": "すべての種類",
 		"koKr": "전체 유형",
+		"frFr": "Tous les types",
 	},
 	"TypeImage": {
 		"zhCn": "图片",
@@ -5368,6 +5725,7 @@ export const tips = {
 		"deDe": "Bild",
 		"jaJp": "画像",
 		"koKr": "이미지",
+		"frFr": "Image",
 	},
 	"TypeVideo": {
 		"zhCn": "视频",
@@ -5383,6 +5741,7 @@ export const tips = {
 		"deDe": "Video",
 		"jaJp": "動画",
 		"koKr": "동영상",
+		"frFr": "Vidéo",
 	},
 	"TypeDocument": {
 		"zhCn": "文档",
@@ -5398,6 +5757,7 @@ export const tips = {
 		"deDe": "Dokument",
 		"jaJp": "文書",
 		"koKr": "문서",
+		"frFr": "Document",
 	},
 	"TypeOther": {
 		"zhCn": "其他",
@@ -5413,6 +5773,7 @@ export const tips = {
 		"deDe": "Sonstiges",
 		"jaJp": "その他",
 		"koKr": "기타",
+		"frFr": "Autre",
 	},
 	"AllIndustries": {
 		"zhCn": "所有行业",
@@ -5428,6 +5789,7 @@ export const tips = {
 		"deDe": "Alle Branchen",
 		"jaJp": "すべての業界",
 		"koKr": "전체 업종",
+		"frFr": "Tous les secteurs",
 	},
 	"ItemNo": {
 		"zhCn": "序号",
@@ -5443,6 +5805,7 @@ export const tips = {
 		"deDe": "Nr.",
 		"jaJp": "No.",
 		"koKr": "No.",
+		"frFr": "N°",
 	},
 	"SubItemNo": {
 		"zhCn": "子序号",
@@ -5458,6 +5821,7 @@ export const tips = {
 		"deDe": "Unter-Nr.",
 		"jaJp": "サブNo.",
 		"koKr": "하위 No.",
+		"frFr": "Sous-n°",
 	},
 	"CreatedBy": {
 		"zhCn": "创建人",
@@ -5473,6 +5837,7 @@ export const tips = {
 		"deDe": "Erstellt von",
 		"jaJp": "作成者",
 		"koKr": "작성자",
+		"frFr": "Créé par",
 	},
 	"CategoryType": {
 		"zhCn": "类型",
@@ -5488,6 +5853,7 @@ export const tips = {
 		"deDe": "Typ",
 		"jaJp": "種類",
 		"koKr": "유형",
+		"frFr": "Type",
 	},
 	"Industry": {
 		"zhCn": "行业",
@@ -5503,6 +5869,7 @@ export const tips = {
 		"deDe": "Branche",
 		"jaJp": "業界",
 		"koKr": "업종",
+		"frFr": "Secteur",
 	},
 	"CreatedTime": {
 		"zhCn": "创建时间",
@@ -5518,6 +5885,7 @@ export const tips = {
 		"deDe": "Erstellt am",
 		"jaJp": "作成日時",
 		"koKr": "작성 시간",
+		"frFr": "Date de création",
 	},
 	"View": {
 		"zhCn": "查看",
@@ -5533,6 +5901,7 @@ export const tips = {
 		"deDe": "Ansehen",
 		"jaJp": "表示",
 		"koKr": "보기",
+		"frFr": "Voir",
 	},
 	"ShareToFriend": {
 		"zhCn": "分享给好友",
@@ -5548,6 +5917,7 @@ export const tips = {
 		"deDe": "An Freund teilen",
 		"jaJp": "友達に共有",
 		"koKr": "친구에게 공유",
+		"frFr": "Partager à un ami",
 	},
 	"CopyFailed": {
 		"zhCn": "复制失败",
@@ -5563,6 +5933,7 @@ export const tips = {
 		"deDe": "Kopieren fehlgeschlagen",
 		"jaJp": "コピーに失敗しました",
 		"koKr": "복사에 실패했습니다",
+		"frFr": "Échec de la copie",
 	},
 	"AlarmTotal": {
 		"zhCn": "总数",
@@ -5578,6 +5949,7 @@ export const tips = {
 		"deDe": "Gesamt",
 		"jaJp": "合計",
 		"koKr": "합계",
+		"frFr": "Total",
 	},
 	"AlarmTodayNew": {
 		"zhCn": "今日新增",
@@ -5593,6 +5965,7 @@ export const tips = {
 		"deDe": "Heute neu",
 		"jaJp": "本日の新規",
 		"koKr": "오늘 신규",
+		"frFr": "Nouveaux aujourd'hui",
 	},
 	"HomeTitle": {
 		"zhCn": "首页",
@@ -5608,6 +5981,7 @@ export const tips = {
 		"deDe": "Start",
 		"jaJp": "ホーム",
 		"koKr": "홈",
+		"frFr": "Accueil",
 	},
 	"UnbindDriverQuestion": {
 		"zhCn": "确认解绑？！",
@@ -5623,6 +5997,7 @@ export const tips = {
 		"deDe": "Wirklich entbinden?",
 		"jaJp": "紐付けを解除してもよろしいですか？",
 		"koKr": "연동을 해제하시겠습니까?",
+		"frFr": "Confirmer la dissociation ?",
 	},
 	"DisclaimerTitle": {
 		"zhCn": "免责条款",
@@ -5638,6 +6013,7 @@ export const tips = {
 		"deDe": "Haftungsausschluss",
 		"jaJp": "免責事項",
 		"koKr": "면책 안내",
+		"frFr": "Avertissement",
 	},
 	"DisclaimerP1": {
 		"zhCn": "设备安装完成后，建议您使用 K7 模块做基础预检，检测记录会留存存档，后续设备出现问题时，能帮助我们更快排查维修，给您更完善的售后保障～",
@@ -5653,6 +6029,7 @@ export const tips = {
 		"deDe": "Nach der Installation empfehlen wir eine Basisprüfung mit dem K7-Modul. Die Protokolle werden archiviert und helfen uns, Gerätefehler schneller zu finden und Ihnen einen besseren Service zu bieten.",
 		"jaJp": "取り付け後は、K7モジュールによる基本チェックの実行をおすすめします。記録は保管され、端末の不具合をより迅速に診断・修理し、より良いアフターサービスを提供するために役立ちます。",
 		"koKr": "설치 후에는 K7 모듈로 기본 사전 점검을 진행하시길 권장합니다. 기록은 보관되며, 단말 이상을 더 빠르게 진단·수리하고 더 나은 애프터서비스를 제공하는 데 도움이 됩니다.",
+		"frFr": "Après l'installation, nous vous recommandons d'effectuer une vérification préalable de base avec le module K7. Les enregistrements sont archivés et nous aident à diagnostiquer et réparer plus rapidement les incidents de l'appareil et à offrir un meilleur service après-vente.",
 	},
 	"DisclaimerP2": {
 		"zhCn": "若您选择【免检注册】，将会跳过本次 K7 预检流程。",
@@ -5668,6 +6045,7 @@ export const tips = {
 		"deDe": "Wenn Sie 'Ohne Prüfung registrieren' wählen, wird diese K7-Basisprüfung übersprungen.",
 		"jaJp": "チェックを行わずに「登録」を選択した場合、このK7事前チェックはスキップされます。",
 		"koKr": "점검 없이 '등록'을 선택하면 이 K7 사전 점검은 건너뜁니다.",
+		"frFr": "Si vous choisissez « S'inscrire sans vérification », cette vérification préalable K7 sera ignorée.",
 	},
 	"DisclaimerP3": {
 		"zhCn": "温馨小提示：如果未完成预检就注册设备，后续设备产生故障，我们将无法提供售后排查与维修服务，相关损失需要您自行承担，还请您仔细考虑后再确认哦。",
@@ -5683,6 +6061,7 @@ export const tips = {
 		"deDe": "Wichtiger Hinweis: Wenn Sie das Gerät ohne Prüfung registrieren, können wir bei späteren Störungen keinen Service zur Fehlersuche und Reparatur anbieten. Die daraus entstehenden Verluste tragen Sie selbst. Bitte prüfen Sie dies sorgfältig.",
 		"jaJp": "重要：事前チェックを完了せずに端末を登録した場合、その後に発生した故障について診断・修理サービスを提供できません。関連する損失はお客様の負担となります。ご確認のうえお進みください。",
 		"koKr": "중요: 사전 점검을 완료하지 않고 단말을 등록하면 이후 발생한 고장에 대해 진단·수리 서비스를 제공할 수 없으며 관련 손실은 고객이 부담합니다. 확인 후 진행하시기 바랍니다.",
+		"frFr": "Important : si vous enregistrez l'appareil sans effectuer la vérification préalable, nous ne pourrons fournir ni diagnostic ni réparation en cas de panne ultérieure ; les pertes associées seront à votre charge. Veuillez vérifier attentivement avant de confirmer.",
 	},
 	"GoCheck": {
 		"zhCn": "去检测",
@@ -5698,6 +6077,7 @@ export const tips = {
 		"deDe": "Zur Prüfung",
 		"jaJp": "チェックへ",
 		"koKr": "점검하러 가기",
+		"frFr": "Aller à la vérification",
 	},
 	"SkipCheckRegister": {
 		"zhCn": "免检注册",
@@ -5713,6 +6093,7 @@ export const tips = {
 		"deDe": "Ohne Prüfung registrieren",
 		"jaJp": "チェックせずに登録",
 		"koKr": "점검 없이 등록",
+		"frFr": "S'inscrire sans vérification",
 	},
 	"InvalidJumpPath": {
 		"zhCn": "跳转路径无效",
@@ -5728,6 +6109,7 @@ export const tips = {
 		"deDe": "Ungültiger Sprungpfad",
 		"jaJp": "無効な遷移先です",
 		"koKr": "유효하지 않은 이동 경로입니다",
+		"frFr": "Chemin de navigation invalide",
 	},
 	"UpdateTitle": {
 		"zhCn": "更新提示",
@@ -5743,6 +6125,7 @@ export const tips = {
 		"deDe": "Update-Hinweis",
 		"jaJp": "更新のお知らせ",
 		"koKr": "업데이트 안내",
+		"frFr": "Mise à jour",
 	},
 	"UpdateContent": {
 		"zhCn": "发现新版本，建议立即更新！",
@@ -5758,6 +6141,7 @@ export const tips = {
 		"deDe": "Eine neue Version ist verfügbar. Bitte jetzt aktualisieren!",
 		"jaJp": "新しいバージョンがあります。今すぐ更新してください！",
 		"koKr": "새 버전이 있습니다. 지금 업데이트하세요!",
+		"frFr": "Une nouvelle version est disponible, veuillez mettre à jour !",
 	},
 	"Later": {
 		"zhCn": "稍后",
@@ -5773,6 +6157,7 @@ export const tips = {
 		"deDe": "Später",
 		"jaJp": "後で",
 		"koKr": "나중에",
+		"frFr": "Plus tard",
 	},
 	"UpdateNow": {
 		"zhCn": "立即更新",
@@ -5788,6 +6173,7 @@ export const tips = {
 		"deDe": "Jetzt aktualisieren",
 		"jaJp": "今すぐ更新",
 		"koKr": "지금 업데이트",
+		"frFr": "Mettre à jour",
 	},
 	"HaveAnAccountGoLogin": {
 		"zhCn": "已有账号？",
@@ -5803,6 +6189,7 @@ export const tips = {
 		"deDe": "Sie haben bereits ein Konto?",
 		"jaJp": "アカウントをお持ちですか？",
 		"koKr": "이미 계정이 있으신가요?",
+		"frFr": "Vous avez déjà un compte ?",
 	},
 	"FunctionZoneSubtitle": {
 		"zhCn": "功能专区副标题",
@@ -5818,6 +6205,7 @@ export const tips = {
 		"deDe": "Funktionsbereich Untertitel",
 		"jaJp": "機能エリアのサブタイトル",
 		"koKr": "기능 영역 부제목",
+		"frFr": "Sous-titre de la zone de fonctions",
 	},
 	"FenceAlarmTotal": {
 		"zhCn": "异常记录总数",
@@ -5833,6 +6221,7 @@ export const tips = {
 		"deDe": "Alarme gesamt",
 		"jaJp": "アラーム記録の総数",
 		"koKr": "알람 기록 총수",
+		"frFr": "Total des alarmes",
 	},
 	"FenceAlarmToday": {
 		"zhCn": "今日新增异常",
@@ -5848,6 +6237,7 @@ export const tips = {
 		"deDe": "Heute neue Alarme",
 		"jaJp": "本日の新規アラーム",
 		"koKr": "오늘 신규 알람",
+		"frFr": "Nouvelles alarmes aujourd'hui",
 	},
 	"FenceAlarmListTitle": {
 		"zhCn": "出/入围栏异常记录",
@@ -5863,6 +6253,7 @@ export const tips = {
 		"deDe": "Geofence-Alarme",
 		"jaJp": "ジオフェンスアラーム記録",
 		"koKr": "지오펜스 알람 기록",
+		"frFr": "Historique des alarmes de géorepérage",
 	},
 	"NoMatchingAlarmRecord": {
 		"zhCn": "暂无符合条件的异常记录",
@@ -5878,6 +6269,7 @@ export const tips = {
 		"deDe": "Keine passenden Alarmeinträge",
 		"jaJp": "該当するアラーム記録はありません",
 		"koKr": "해당하는 알람 기록이 없습니다",
+		"frFr": "Aucune alarme correspondante",
 	},
 	"PleaseSelectDate": {
 		"zhCn": "请选择日期",
@@ -5893,6 +6285,7 @@ export const tips = {
 		"deDe": "Bitte Datum wählen",
 		"jaJp": "日付を選択してください",
 		"koKr": "날짜를 선택하세요",
+		"frFr": "Veuillez sélectionner une date",
 	},
 	"PleaseEnterName": {
 		"zhCn": "请输入名称",
@@ -5908,6 +6301,7 @@ export const tips = {
 		"deDe": "Bitte Namen eingeben",
 		"jaJp": "名前を入力してください",
 		"koKr": "이름을 입력하세요",
+		"frFr": "Veuillez saisir un nom",
 	},
 	"ParentChildNo": {
 		"zhCn": "主/子序号",
@@ -5923,6 +6317,7 @@ export const tips = {
 		"deDe": "Haupt-/Unternr.",
 		"jaJp": "メイン/サブNo.",
 		"koKr": "상위/하위 No.",
+		"frFr": "N° principal/sous-n°",
 	},
 	"CheckAbortMsg": {
 		"zhCn": "校验通过，流程终止",
@@ -5938,6 +6333,7 @@ export const tips = {
 		"deDe": "Prüfung bestanden, Vorgang abgebrochen",
 		"jaJp": "検証に合格しました。処理を中止します",
 		"koKr": "검증을 통과했습니다. 처리를 중단합니다",
+		"frFr": "Validation réussie, flux interrompu",
 	},
 	"DeviceBoundSuccessLog": {
 		"zhCn": "设备绑定成功，可进行图片上传",
@@ -5953,6 +6349,7 @@ export const tips = {
 		"deDe": "Gerät erfolgreich gebunden, Fotos können hochgeladen werden",
 		"jaJp": "端末の紐付けに成功しました。写真をアップロードできます",
 		"koKr": "단말 연동에 성공했습니다. 사진을 업로드할 수 있습니다",
+		"frFr": "Appareil associé, vous pouvez envoyer les photos",
 	},
 	"UnknownReason": {
 		"zhCn": "未知原因",
@@ -5968,6 +6365,7 @@ export const tips = {
 		"deDe": "Unbekannter Grund",
 		"jaJp": "不明な理由",
 		"koKr": "알 수 없는 이유",
+		"frFr": "Raison inconnue",
 	},
 	"UnknownError": {
 		"zhCn": "未知错误",
@@ -5983,6 +6381,7 @@ export const tips = {
 		"deDe": "Unbekannter Fehler",
 		"jaJp": "不明なエラー",
 		"koKr": "알 수 없는 오류",
+		"frFr": "Erreur inconnue",
 	},
 	"SelectLanguage": {
 		"zhCn": "选择语言",
@@ -5998,6 +6397,7 @@ export const tips = {
 		"deDe": "Sprache wählen",
 		"jaJp": "言語を選択",
 		"koKr": "언어 선택",
+		"frFr": "Sélectionner la langue",
 	},
 	"DeleteAccountTitle": {
 		"zhCn": "注销账号",
@@ -6013,6 +6413,7 @@ export const tips = {
 		"deDe": "Konto löschen",
 		"jaJp": "アカウント削除",
 		"koKr": "계정 삭제",
+		"frFr": "Supprimer le compte",
 	},
 	"DeleteAccountWarn": {
 		"zhCn": "警告：注销后数据永久清除，无法恢复！确定要注销吗？",
@@ -6028,6 +6429,7 @@ export const tips = {
 		"deDe": "Warnung: Alle Daten werden dauerhaft gelöscht und können nicht wiederhergestellt werden. Wirklich löschen?",
 		"jaJp": "警告：すべてのデータが完全に削除され、復元できません。よろしいですか？",
 		"koKr": "경고: 모든 데이터가 완전히 삭제되며 복구할 수 없습니다. 계속하시겠습니까?",
+		"frFr": "Avertissement : toutes les données seront définitivement supprimées et irrécupérables. Confirmer ?",
 	},
 	"Deleting": {
 		"zhCn": "注销中...",
@@ -6043,6 +6445,7 @@ export const tips = {
 		"deDe": "Wird gelöscht...",
 		"jaJp": "削除中...",
 		"koKr": "삭제 중...",
+		"frFr": "Suppression...",
 	},
 	"DeleteAccountSuccess": {
 		"zhCn": "注销成功",
@@ -6058,6 +6461,7 @@ export const tips = {
 		"deDe": "Erfolgreich gelöscht",
 		"jaJp": "削除しました",
 		"koKr": "삭제되었습니다",
+		"frFr": "Supprimé",
 	},
 	"DeleteAccountFailed": {
 		"zhCn": "注销失败",
@@ -6073,6 +6477,7 @@ export const tips = {
 		"deDe": "Löschen fehlgeschlagen",
 		"jaJp": "削除に失敗しました",
 		"koKr": "삭제에 실패했습니다",
+		"frFr": "Échec de la suppression",
 	},
 	"DateRangeTo": {
 		"zhCn": "至",
@@ -6088,6 +6493,7 @@ export const tips = {
 		"deDe": "bis",
 		"jaJp": "〜",
 		"koKr": "~",
+		"frFr": "à",
 	},
 	"SaveToAlbum": {
 		"zhCn": "保存图片到相册",
@@ -6103,6 +6509,7 @@ export const tips = {
 		"deDe": "Bild in Galerie speichern",
 		"jaJp": "アルバムに保存",
 		"koKr": "앨범에 저장",
+		"frFr": "Enregistrer dans l'album",
 	},
 	"UpdateReadyRestart": {
 		"zhCn": "新版本已经准备好，是否重启应用？",
@@ -6118,6 +6525,7 @@ export const tips = {
 		"deDe": "Eine neue Version ist bereit. App jetzt neu starten?",
 		"jaJp": "新しいバージョンの準備ができました。今すぐアプリを再起動しますか？",
 		"koKr": "새 버전이 준비되었습니다. 지금 앱을 다시 시작할까요?",
+		"frFr": "Une nouvelle version est prête. Redémarrer l'application maintenant ?",
 	},
 	"UpdateDownloadFailed": {
 		"zhCn": "新版本下载失败，请删除当前小程序，重新搜索打开",
@@ -6133,6 +6541,7 @@ export const tips = {
 		"deDe": "Download der neuen Version fehlgeschlagen. Bitte App löschen und erneut suchen",
 		"jaJp": "新しいバージョンのダウンロードに失敗しました。このミニアプリを削除して、もう一度検索してください。",
 		"koKr": "새 버전을 다운로드하지 못했습니다. 이 미니앱을 삭제하고 다시 검색하세요.",
+		"frFr": "Échec du téléchargement de la nouvelle version. Veuillez supprimer cette mini-application et la rechercher à nouveau.",
 	},
 	"LogNetworkTag": {
 		"zhCn": "【网络】",
@@ -6148,6 +6557,7 @@ export const tips = {
 		"deDe": "[Netzwerk]",
 		"jaJp": "【ネットワーク】",
 		"koKr": "[네트워크]",
+		"frFr": "[Réseau]",
 	},
 	"TestChannel": {
 		"zhCn": "检测通道",
@@ -6163,6 +6573,7 @@ export const tips = {
 		"deDe": "Prüfkanal",
 		"jaJp": "テストチャネル",
 		"koKr": "테스트 채널",
+		"frFr": "Canal de test",
 	},
 	"ChannelNetwork": {
 		"zhCn": "网络",
@@ -6178,6 +6589,7 @@ export const tips = {
 		"deDe": "Netzwerk",
 		"jaJp": "ネットワーク",
 		"koKr": "네트워크",
+		"frFr": "Réseau",
 	},
 	"ChannelBluetooth": {
 		"zhCn": "蓝牙",
@@ -6193,6 +6605,7 @@ export const tips = {
 		"deDe": "Bluetooth",
 		"jaJp": "Bluetooth",
 		"koKr": "블루투스",
+		"frFr": "Bluetooth",
 	},
 	"BleStateIdle": {
 		"zhCn": "未连接",
@@ -6208,6 +6621,7 @@ export const tips = {
 		"deDe": "Nicht verbunden",
 		"jaJp": "未接続",
 		"koKr": "연결 안 됨",
+		"frFr": "Non connecté",
 	},
 	"BleStateScanning": {
 		"zhCn": "搜索中",
@@ -6223,6 +6637,7 @@ export const tips = {
 		"deDe": "Suche läuft",
 		"jaJp": "検索中",
 		"koKr": "검색 중",
+		"frFr": "Recherche",
 	},
 	"BleStateConnecting": {
 		"zhCn": "连接中",
@@ -6238,6 +6653,7 @@ export const tips = {
 		"deDe": "Verbinden...",
 		"jaJp": "接続中",
 		"koKr": "연결 중",
+		"frFr": "Connexion",
 	},
 	"BleStateConnected": {
 		"zhCn": "已连接",
@@ -6253,6 +6669,7 @@ export const tips = {
 		"deDe": "Verbunden",
 		"jaJp": "接続済み",
 		"koKr": "연결됨",
+		"frFr": "Connecté",
 	},
 	"BleStateBusy": {
 		"zhCn": "执行中",
@@ -6268,6 +6685,7 @@ export const tips = {
 		"deDe": "Wird ausgeführt",
 		"jaJp": "処理中",
 		"koKr": "처리 중",
+		"frFr": "En cours",
 	},
 	"BleConnect": {
 		"zhCn": "连接设备",
@@ -6283,6 +6701,7 @@ export const tips = {
 		"deDe": "Gerät verbinden",
 		"jaJp": "接続",
 		"koKr": "연결",
+		"frFr": "Connecter",
 	},
 	"BleDisconnect": {
 		"zhCn": "断开",
@@ -6298,6 +6717,7 @@ export const tips = {
 		"deDe": "Trennen",
 		"jaJp": "切断",
 		"koKr": "연결 해제",
+		"frFr": "Déconnecter",
 	},
 	"BleHint": {
 		"zhCn": "蓝牙直连无需网络，适合地下车库等信号弱的场地",
@@ -6313,6 +6733,7 @@ export const tips = {
 		"deDe": "Bluetooth funktioniert ohne Netzwerk, ideal für Tiefgaragen und Orte mit schwachem Signal",
 		"jaJp": "ネットワークがなくても動作します。地下駐車場や電波の弱い場所に適しています",
 		"koKr": "네트워크 없이 동작하며 지하 주차장이나 신호가 약한 곳에 적합합니다",
+		"frFr": "Fonctionne sans réseau, adapté aux parkings souterrains et aux sites à faible signal",
 	},
 	"BleOnceHint": {
 		"zhCn": "点按检测自动连接，指令完成自动断开",
@@ -6328,6 +6749,7 @@ export const tips = {
 		"deDe": "Verbindet sich beim Testen automatisch und trennt nach Abschluss",
 		"jaJp": "テストをタップすると自動で接続し、完了すると自動で切断します",
 		"koKr": "테스트를 탭하면 자동으로 연결되고 완료되면 자동으로 해제됩니다",
+		"frFr": "Connexion automatique au lancement du test, déconnexion à la fin",
 	},
 	"BluetoothModeCheck": {
 		"zhCn": "蓝牙模式检测",
@@ -6343,6 +6765,7 @@ export const tips = {
 		"deDe": "Prüfung im Bluetooth-Modus",
 		"jaJp": "Bluetoothモードテスト",
 		"koKr": "블루투스 모드 테스트",
+		"frFr": "Test en mode Bluetooth",
 	},
 	"LogBleTag": {
 		"zhCn": "[蓝牙]",
@@ -6358,6 +6781,7 @@ export const tips = {
 		"deDe": "[Bluetooth]",
 		"jaJp": "【Bluetooth】",
 		"koKr": "[블루투스]",
+		"frFr": "[Bluetooth]",
 	},
 	"BleErrAdapterOff": {
 		"zhCn": "请先打开手机蓝牙",
@@ -6373,6 +6797,7 @@ export const tips = {
 		"deDe": "Bitte zuerst Bluetooth einschalten",
 		"jaJp": "先にスマートフォンのBluetoothをオンにしてください",
 		"koKr": "먼저 휴대폰 블루투스를 켜세요",
+		"frFr": "Activez d'abord le Bluetooth du téléphone",
 	},
 	"BleErrUnsupported": {
 		"zhCn": "当前手机不支持低功耗蓝牙",
@@ -6388,6 +6813,7 @@ export const tips = {
 		"deDe": "Dieses Telefon unterstützt kein Bluetooth LE",
 		"jaJp": "このスマートフォンはBLEに対応していません",
 		"koKr": "이 휴대폰은 BLE를 지원하지 않습니다",
+		"frFr": "Ce téléphone ne prend pas en charge le BLE",
 	},
 	"BleErrNoLocation": {
 		"zhCn": "手机定位（位置信息）未开启，蓝牙扫不到设备，请打开定位后重试",
@@ -6403,6 +6829,7 @@ export const tips = {
 		"deDe": "Standortdienste sind aus, Bluetooth kann nicht suchen. Bitte Standort einschalten und erneut versuchen",
 		"jaJp": "位置情報サービスがオフのためスキャンできません。位置情報をオンにして再試行してください",
 		"koKr": "위치 서비스가 꺼져 있어 검색할 수 없습니다. 위치를 켜고 다시 시도하세요",
+		"frFr": "Le service de localisation est désactivé, impossible de scanner. Activez la localisation et réessayez",
 	},
 	"BleErrPermission": {
 		"zhCn": "蓝牙或定位权限被拒绝，请到系统设置中允许位置信息与附近的设备",
@@ -6418,6 +6845,7 @@ export const tips = {
 		"deDe": "Bluetooth- oder Standortberechtigung verweigert. Bitte in den Systemeinstellungen Standort und Geräte in der Nähe erlauben",
 		"jaJp": "ブルートゥースまたは位置情報の権限が拒否されました。システム設定で位置情報と付近の端末を許可してください",
 		"koKr": "블루투스 또는 위치 권한이 거부되었습니다. 시스템 설정에서 위치 정보와 주변 기기를 허용하세요",
+		"frFr": "Permission Bluetooth ou localisation refusée ; autorisez la localisation et les appareils à proximité dans les réglages système",
 	},
 	"BleErrNotFound": {
 		"zhCn": "未搜索到设备广播，请确认设备已上电、未被其他 App 占用后重试",
@@ -6433,6 +6861,7 @@ export const tips = {
 		"deDe": "Kein Gerätesignal gefunden. Bitte prüfen, ob das Gerät mit Strom versorgt und nicht von einer anderen App belegt ist",
 		"jaJp": "端末の電波が見つかりません。電源が入っていること、他のアプリで接続されていないことを確認してください",
 		"koKr": "단말 신호를 찾지 못했습니다. 전원이 켜져 있고 다른 앱에서 연결되지 않았는지 확인하세요",
+		"frFr": "Aucune diffusion d'appareil détectée. Vérifiez qu'il est alimenté et non connecté à une autre application",
 	},
 	"BleErrConnect": {
 		"zhCn": "蓝牙连接失败，请重试",
@@ -6448,6 +6877,7 @@ export const tips = {
 		"deDe": "Bluetooth-Verbindung fehlgeschlagen, bitte erneut versuchen",
 		"jaJp": "Bluetooth接続に失敗しました。もう一度お試しください",
 		"koKr": "블루투스 연결에 실패했습니다. 다시 시도하세요",
+		"frFr": "Échec de la connexion Bluetooth, veuillez réessayer",
 	},
 	"BleErrSend": {
 		"zhCn": "指令发送失败，请重试",
@@ -6463,6 +6893,7 @@ export const tips = {
 		"deDe": "Befehl konnte nicht gesendet werden, bitte erneut versuchen",
 		"jaJp": "コマンドの送信に失敗しました。もう一度お試しください",
 		"koKr": "명령 전송에 실패했습니다. 다시 시도하세요",
+		"frFr": "Échec de l'envoi de la commande, veuillez réessayer",
 	},
 	"BleErrNoResponse": {
 		"zhCn": "设备无应答，请重试",
@@ -6478,6 +6909,7 @@ export const tips = {
 		"deDe": "Keine Antwort vom Gerät, bitte erneut versuchen",
 		"jaJp": "端末から応答がありません。もう一度お試しください",
 		"koKr": "단말 응답이 없습니다. 다시 시도하세요",
+		"frFr": "Aucune réponse de l'appareil, veuillez réessayer",
 	},
 	"BleErrNoCipher": {
 		"zhCn": "缺少蓝牙密钥，请重新绑定设备",
@@ -6493,6 +6925,7 @@ export const tips = {
 		"deDe": "Bluetooth-Schlüssel fehlt, bitte Gerät neu binden",
 		"jaJp": "Bluetoothキーがありません。端末を再紐付けしてください",
 		"koKr": "블루투스 키가 없습니다. 단말을 다시 연동하세요",
+		"frFr": "Clé Bluetooth manquante, réassociez l'appareil",
 	},
 	"BleErrCipher": {
 		"zhCn": "设备密钥格式异常（需 16 或 32 位十六进制），请重新绑定设备获取密钥",
@@ -6508,6 +6941,7 @@ export const tips = {
 		"deDe": "Schlüsselformat ungültig (16 oder 32 Hex-Zeichen). Bitte Gerät neu binden",
 		"jaJp": "端末キーの形式が正しくありません（16または32桁の16進数）。端末を再紐付けしてキーを取得してください",
 		"koKr": "단말 키 형식이 올바르지 않습니다(16 또는 32자리 16진수). 단말을 다시 연동해 키를 받으세요",
+		"frFr": "Format de clé invalide (16 ou 32 caractères hexadécimaux). Réassociez l'appareil pour obtenir la clé",
 	},
 	"BleErrBusy": {
 		"zhCn": "蓝牙正在执行上一条指令，请稍候",
@@ -6523,6 +6957,7 @@ export const tips = {
 		"deDe": "Der vorherige Befehl läuft noch, bitte warten",
 		"jaJp": "前のコマンドが実行中です。しばらくお待ちください",
 		"koKr": "이전 명령이 실행 중입니다. 잠시 기다려 주세요",
+		"frFr": "La commande précédente est en cours, veuillez patienter",
 	},
 	"BleControlSuccess": {
 		"zhCn": "控制成功",
@@ -6538,6 +6973,7 @@ export const tips = {
 		"deDe": "Befehl erfolgreich",
 		"jaJp": "コマンドに成功しました",
 		"koKr": "명령이 성공했습니다",
+		"frFr": "Commande réussie",
 	},
 	"BleControlBusy": {
 		"zhCn": "设备忙，请稍后重试",
@@ -6553,6 +6989,7 @@ export const tips = {
 		"deDe": "Gerät beschäftigt, bitte später erneut versuchen",
 		"jaJp": "端末がビジー状態です。後で再試行してください",
 		"koKr": "단말이 사용 중입니다. 잠시 후 다시 시도하세요",
+		"frFr": "Appareil occupé, réessayez plus tard",
 	},
 	"BleControlUnsupported": {
 		"zhCn": "设备不支持该指令",
@@ -6568,6 +7005,7 @@ export const tips = {
 		"deDe": "Das Gerät unterstützt diesen Befehl nicht",
 		"jaJp": "端末はこのコマンドに対応していません",
 		"koKr": "단말이 이 명령을 지원하지 않습니다",
+		"frFr": "L'appareil ne prend pas en charge cette commande",
 	},
 	"BleControlTimeMismatch": {
 		"zhCn": "设备时间不同步，请联网后重试",
@@ -6583,6 +7021,7 @@ export const tips = {
 		"deDe": "Gerätezeit nicht synchron, bitte mit Netzwerk verbinden und erneut versuchen",
 		"jaJp": "端末の時刻が同期していません。ネットワークに接続して再試行してください",
 		"koKr": "단말 시간이 동기화되지 않았습니다. 네트워크에 연결해 다시 시도하세요",
+		"frFr": "Heure de l'appareil désynchronisée, connectez-vous au réseau et réessayez",
 	},
 	"BleControlInvalidAuth": {
 		"zhCn": "无效授权，请重新绑定设备",
@@ -6598,6 +7037,7 @@ export const tips = {
 		"deDe": "Ungültige Autorisierung, bitte Gerät neu binden",
 		"jaJp": "認証が無効です。端末を再紐付けしてください",
 		"koKr": "인증이 유효하지 않습니다. 단말을 다시 연동하세요",
+		"frFr": "Autorisation invalide, réassociez l'appareil",
 	},
 	"BleControlDoorOpen": {
 		"zhCn": "车门未关，锁车失败",
@@ -6613,6 +7053,7 @@ export const tips = {
 		"deDe": "Tür nicht geschlossen, Verriegeln fehlgeschlagen",
 		"jaJp": "ドアが閉まっていないため施錠できません",
 		"koKr": "도어가 닫히지 않아 잠금에 실패했습니다",
+		"frFr": "Porte non fermée, verrouillage impossible",
 	},
 	"BleControlFailedCode": {
 		"zhCn": "控制失败（代码 {code}）",
@@ -6628,6 +7069,7 @@ export const tips = {
 		"deDe": "Befehl fehlgeschlagen (Code {code})",
 		"jaJp": "コマンドに失敗しました（コード{code}）",
 		"koKr": "명령 실패 (코드 {code})",
+		"frFr": "Échec de la commande (code {code})",
 	},
 	"ApnConfigLabel": {
 		"zhCn": "APN 配置",
@@ -6643,6 +7085,7 @@ export const tips = {
 		"deDe": "APN-Konfiguration",
 		"jaJp": "APN設定",
 		"koKr": "APN 설정",
+		"frFr": "Configuration APN",
 	},
 	"ApnFieldApn": {
 		"zhCn": "APN",
@@ -6658,6 +7101,7 @@ export const tips = {
 		"deDe": "APN",
 		"jaJp": "APN",
 		"koKr": "APN",
+		"frFr": "APN",
 	},
 	"ApnFieldUser": {
 		"zhCn": "用户名",
@@ -6673,6 +7117,7 @@ export const tips = {
 		"deDe": "Benutzername",
 		"jaJp": "ユーザー名",
 		"koKr": "사용자 이름",
+		"frFr": "Nom d'utilisateur",
 	},
 	"ApnFieldPwd": {
 		"zhCn": "密码",
@@ -6688,6 +7133,7 @@ export const tips = {
 		"deDe": "Passwort",
 		"jaJp": "パスワード",
 		"koKr": "비밀번호",
+		"frFr": "Mot de passe",
 	},
 	"ApnRequired": {
 		"zhCn": "请填写 APN",
@@ -6703,6 +7149,7 @@ export const tips = {
 		"deDe": "Bitte APN eingeben",
 		"jaJp": "APNを入力してください",
 		"koKr": "APN을 입력하세요",
+		"frFr": "Veuillez saisir l'APN",
 	},
 	"ApnSuccess": {
 		"zhCn": "APN 修改成功",
@@ -6718,6 +7165,7 @@ export const tips = {
 		"deDe": "APN erfolgreich geändert",
 		"jaJp": "APNを更新しました",
 		"koKr": "APN이 업데이트되었습니다",
+		"frFr": "APN mis à jour",
 	},
 	"ApnFail": {
 		"zhCn": "APN 修改失败",
@@ -6733,6 +7181,7 @@ export const tips = {
 		"deDe": "APN-Änderung fehlgeschlagen",
 		"jaJp": "APNの更新に失敗しました",
 		"koKr": "APN 업데이트에 실패했습니다",
+		"frFr": "Échec de la mise à jour de l'APN",
 	},
 	"LogCopy": {
 		"zhCn": "复制",
@@ -6748,6 +7197,7 @@ export const tips = {
 		"deDe": "Kopieren",
 		"jaJp": "コピー",
 		"koKr": "복사",
+		"frFr": "Copier",
 	},
 	"LogClear": {
 		"zhCn": "清空",
@@ -6763,6 +7213,7 @@ export const tips = {
 		"deDe": "Leeren",
 		"jaJp": "クリア",
 		"koKr": "지우기",
+		"frFr": "Effacer",
 	},
 	"LogCleared": {
 		"zhCn": "日志已清空",
@@ -6778,6 +7229,7 @@ export const tips = {
 		"deDe": "Protokoll geleert",
 		"jaJp": "ログをクリアしました",
 		"koKr": "로그를 지웠습니다",
+		"frFr": "Journal effacé",
 	},
 	"BleShort": {
 		"zhCn": "蓝牙",
@@ -6793,6 +7245,7 @@ export const tips = {
 		"deDe": "Bluetooth",
 		"jaJp": "Bluetooth",
 		"koKr": "블루투스",
+		"frFr": "Bluetooth",
 	},
 	"NetShort": {
 		"zhCn": "网络",
@@ -6808,6 +7261,7 @@ export const tips = {
 		"deDe": "Netzwerk",
 		"jaJp": "ネットワーク",
 		"koKr": "네트워크",
+		"frFr": "Réseau",
 	},
 	"SubmitNeedNetwork": {
 		"zhCn": "网络检测通过后即可提交",
@@ -6823,6 +7277,7 @@ export const tips = {
 		"deDe": "Nach bestandener Netzwerkprüfung senden",
 		"jaJp": "ネットワークチェック合格後に送信してください",
 		"koKr": "네트워크 점검 통과 후 제출하세요",
+		"frFr": "Soumettez après validation de la vérification réseau",
 	},
 	"ApnBleOnly": {
 		"zhCn": "必须通过蓝牙操作：手机需靠近设备并保持蓝牙开启",
@@ -6838,5 +7293,6 @@ export const tips = {
 		"deDe": "Nur per Bluetooth: Telefon nah am Gerät halten und Bluetooth aktivieren",
 		"jaJp": "Bluetoothのみ：スマートフォンを端末の近くに置き、Bluetoothをオンにしてください",
 		"koKr": "블루투스 전용: 휴대폰을 단말 가까이 두고 블루투스를 켜세요",
+		"frFr": "Bluetooth uniquement : gardez le téléphone près de l'appareil avec le Bluetooth activé",
 	},
 }
